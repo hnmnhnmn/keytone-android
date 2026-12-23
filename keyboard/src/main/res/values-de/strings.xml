@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_shift">Umschalttaste</string>
+    <string name="key_backspace">Löschen</string>
+    <string name="key_space">Leertaste</string>
+    <string name="key_language">Zwischen Englisch und Vietnamesisch wechseln</string>
+    <string name="key_letters">Buchstaben</string>
+    <string name="key_symbols">Symbole</string>
+    <string name="key_enter">Eingabe</string>
+    <string name="key_go">Los</string>
+    <string name="key_search">Suchen</string>
+    <string name="key_send">Senden</string>
+    <string name="key_next">Weiter</string>
+    <string name="key_done">Fertig</string>
+</resources>

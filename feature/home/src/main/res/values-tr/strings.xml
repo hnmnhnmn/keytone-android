@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Değiştir</string>
+    <string name="setup">Kurulum</string>
+    <string name="current_keyboard">Geçerli klavye</string>
+    <string name="try_typing">Dene</string>
+    <string name="sound">Ses</string>
+    <string name="typing_sounds">Yazma sesleri</string>
+    <string name="release_sounds">Tuş bırakma sesi</string>
+    <string name="muted_by_phone">Telefonun sessiz modda olduğu için ses kapalı. Bunu Ayarlar’dan değiştirebilirsin.</string>
+</resources>

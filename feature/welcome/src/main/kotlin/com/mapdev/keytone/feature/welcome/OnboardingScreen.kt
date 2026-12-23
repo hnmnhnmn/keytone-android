@@ -46,6 +46,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mapdev.keytone.core.model.Board
 import com.mapdev.keytone.core.ui.R as UiR
 import com.mapdev.keytone.core.ui.components.BoardImage
+import com.mapdev.keytone.core.ui.components.BoardPictureMaxWidth
 import com.mapdev.keytone.core.ui.components.FeatureRow
 import com.mapdev.keytone.core.ui.components.ImeStatus
 import com.mapdev.keytone.core.ui.components.SetupSteps
@@ -110,7 +111,11 @@ private fun SoundPage(
     onTogglePlay: () -> Unit,
 ) {
     Page {
-        BoardImage(board = board, shape = MaterialTheme.shapes.extraLarge)
+        BoardImage(
+            board = board,
+            shape = MaterialTheme.shapes.extraLarge,
+            modifier = Modifier.widthIn(max = BoardPictureMaxWidth),
+        )
         PageTitle(stringResource(R.string.onboarding_title))
         PageText(stringResource(R.string.onboarding_description))
         FilledTonalButton(onClick = onTogglePlay) {

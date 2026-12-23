@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_shift">शिफ़्ट</string>
+    <string name="key_backspace">मिटाएँ</string>
+    <string name="key_space">स्पेस</string>
+    <string name="key_language">अंग्रेज़ी और वियतनामी के बीच बदलें</string>
+    <string name="key_letters">अक्षर</string>
+    <string name="key_symbols">चिह्न</string>
+    <string name="key_enter">एंटर</string>
+    <string name="key_go">जाएँ</string>
+    <string name="key_search">खोजें</string>
+    <string name="key_send">भेजें</string>
+    <string name="key_next">आगे</string>
+    <string name="key_done">हो गया</string>
+</resources>

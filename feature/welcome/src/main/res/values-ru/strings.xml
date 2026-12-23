@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">Начать</string>
+    <string name="later">Не сейчас</string>
+    <string name="onboarding_title">Печатать приятно на слух</string>
+    <string name="onboarding_description">Каждое касание звучит как настоящий механический свитч в любом приложении.</string>
+    <string name="skip">Пропустить</string>
+    <string name="next">Далее</string>
+    <string name="onboarding_features_title">Настройте под себя</string>
+    <string name="feature_boards">Клавиатур: %1$d</string>
+    <string name="feature_boards_description">От тихих клавиш ноутбука до громких щёлкающих свитчей.</string>
+    <string name="feature_record">Запишите свою</string>
+    <string name="feature_record_description">Превратите клавиатуру на вашем столе в звуки печати.</string>
+    <string name="feature_telex">Вьетнамский Telex</string>
+    <string name="feature_telex_description">Печатайте по-вьетнамски и меняйте язык одной клавишей.</string>
+    <string name="feature_background">Фоновые звуки</string>
+    <string name="feature_background_description">Дождь, волны или лоу-фай, пока вы печатаете.</string>
+    <string name="onboarding_setup_title">Включите клавиатуру</string>
+    <string name="onboarding_page">Страница %1$d из %2$d</string>
+</resources>

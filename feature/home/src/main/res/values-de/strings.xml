@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Ändern</string>
+    <string name="setup">Einrichten</string>
+    <string name="current_keyboard">Aktuelle Tastatur</string>
+    <string name="try_typing">Ausprobieren</string>
+    <string name="sound">Klang</string>
+    <string name="typing_sounds">Tippgeräusche</string>
+    <string name="release_sounds">Klang beim Loslassen</string>
+    <string name="muted_by_phone">Stumm, weil dein Telefon im Lautlosmodus ist. Du kannst das in den Einstellungen ändern.</string>
+</resources>

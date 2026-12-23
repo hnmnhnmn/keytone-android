@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_shift">Shift</string>
+    <string name="key_backspace">删除</string>
+    <string name="key_space">空格</string>
+    <string name="key_language">在英语和越南语之间切换</string>
+    <string name="key_letters">字母</string>
+    <string name="key_symbols">符号</string>
+    <string name="key_enter">回车</string>
+    <string name="key_go">前往</string>
+    <string name="key_search">搜索</string>
+    <string name="key_send">发送</string>
+    <string name="key_next">下一步</string>
+    <string name="key_done">完成</string>
+</resources>

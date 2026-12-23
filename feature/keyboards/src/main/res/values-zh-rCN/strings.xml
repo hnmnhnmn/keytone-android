@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">按品牌、名称或轴体搜索</string>
+    <string name="no_keyboards">未找到键盘</string>
+    <string name="rename">重命名</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="delete_sound_title">删除“%1$s”？</string>
+    <string name="delete_sound_description">此录音将无法恢复。</string>
+    <string name="record_summary">把真实键盘变成打字声。</string>
+    <string name="show_feed">逐个显示</string>
+    <plurals name="switch_count">
+        <item quantity="other">%d 种轴体</item>
+    </plurals>
+</resources>

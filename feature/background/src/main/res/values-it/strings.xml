@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">Nessuno</string>
+    <string name="background_description">Un suono leggero che accompagna la scrittura.</string>
+    <string name="background_sound">Suono di sottofondo</string>
+    <string name="only_while_typing">Solo mentre scrivi</string>
+    <string name="only_while_typing_description">Sfuma quando ti fermi. Se disattivato, continua finché la tastiera è aperta.</string>
+    <string name="ambience_rain">Pioggia</string>
+    <string name="ambience_storm">Temporale</string>
+    <string name="ambience_ocean">Onde del mare</string>
+    <string name="ambience_fire">Caminetto</string>
+    <string name="ambience_night">Grilli notturni</string>
+    <string name="ambience_train">Treno notturno</string>
+    <string name="ambience_vinyl">Fruscio del vinile</string>
+    <string name="ambience_beat">Ritmo lofi</string>
+    <string name="ambience_keys">Piano lofi</string>
+    <string name="ambience_guitar">Chitarra lofi</string>
+    <string name="ambience_pad">Atmosfera sognante</string>
+</resources>

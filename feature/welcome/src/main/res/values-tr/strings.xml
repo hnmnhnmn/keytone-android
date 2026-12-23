@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">Başla</string>
+    <string name="later">Şimdi değil</string>
+    <string name="onboarding_title">Yazmanın sesi güzel olsun</string>
+    <string name="onboarding_description">Her dokunuş, her uygulamada gerçek bir mekanik switch sesi çalar.</string>
+    <string name="skip">Atla</string>
+    <string name="next">İleri</string>
+    <string name="onboarding_features_title">Kendine göre ayarla</string>
+    <string name="feature_boards">%1$d klavye</string>
+    <string name="feature_boards_description">Sessiz dizüstü tuşlarından gür sesli switch’lere.</string>
+    <string name="feature_record">Kendininkini kaydet</string>
+    <string name="feature_record_description">Masandaki klavyeyi yazma seslerine dönüştür.</string>
+    <string name="feature_telex">Vietnamca Telex</string>
+    <string name="feature_telex_description">Vietnamca yaz ve tek tuşla dil değiştir.</string>
+    <string name="feature_background">Arka plan sesleri</string>
+    <string name="feature_background_description">Yazarken yağmur, dalga veya lofi.</string>
+    <string name="onboarding_setup_title">Klavyeni aç</string>
+    <string name="onboarding_page">Sayfa %1$d / %2$d</string>
+</resources>

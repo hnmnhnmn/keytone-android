@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">Para ti</string>
+    <string name="liked">Me gusta</string>
+    <string name="liked_empty">Aún no hay sonidos. Toca el corazón de un sonido para guardarlo aquí.</string>
+    <string name="show_grid">Ver en cuadrícula</string>
+    <string name="like">Me gusta</string>
+    <string name="unlike">Ya no me gusta</string>
+    <string name="reviews">Reseñas</string>
+    <string name="use_sound">Usar este sonido</string>
+    <string name="in_use">En uso</string>
+    <string name="reviews_empty">Aún no hay reseñas. Escribe la primera.</string>
+    <string name="reviews_unavailable">No se pudieron cargar las reseñas. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="review_hint">Escribe una reseña anónima</string>
+    <string name="review_send">Enviar</string>
+    <string name="review_failed">No se pudo enviar. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="review_yours">Tú</string>
+    <string name="review_anonymous">Anónimo %1$d</string>
+    <string name="review_report">Denunciar</string>
+    <string name="review_stars">%1$d de 5 estrellas</string>
+    <string name="try_again">Reintentar</string>
+</resources>

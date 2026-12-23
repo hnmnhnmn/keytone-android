@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">ब्रैंड, नाम या स्विच खोजें</string>
+    <string name="no_keyboards">कोई कीबोर्ड नहीं मिला</string>
+    <string name="rename">नाम बदलें</string>
+    <string name="save">सेव करें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="delete_sound_title">“%1$s” मिटाएँ?</string>
+    <string name="delete_sound_description">यह रिकॉर्डिंग वापस नहीं लाई जा सकेगी।</string>
+    <string name="record_summary">असली कीबोर्ड को टाइपिंग की आवाज़ों में बदलें।</string>
+    <string name="show_feed">एक-एक करके दिखाएँ</string>
+    <plurals name="switch_count">
+        <item quantity="one">%d स्विच</item>
+        <item quantity="other">%d स्विच</item>
+    </plurals>
+</resources>

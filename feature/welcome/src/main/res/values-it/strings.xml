@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">Inizia</string>
+    <string name="later">Non ora</string>
+    <string name="onboarding_title">Scrivere suona bene</string>
+    <string name="onboarding_description">Ogni tocco riproduce un vero switch meccanico, in qualsiasi app.</string>
+    <string name="skip">Salta</string>
+    <string name="next">Avanti</string>
+    <string name="onboarding_features_title">Rendila tua</string>
+    <string name="feature_boards">%1$d tastiere</string>
+    <string name="feature_boards_description">Dai tasti silenziosi dei portatili agli switch dal clic deciso.</string>
+    <string name="feature_record">Registra la tua</string>
+    <string name="feature_record_description">Trasforma la tastiera sulla tua scrivania in suoni di digitazione.</string>
+    <string name="feature_telex">Telex vietnamita</string>
+    <string name="feature_telex_description">Scrivi in vietnamita e cambia lingua con un solo tasto.</string>
+    <string name="feature_background">Suoni di sottofondo</string>
+    <string name="feature_background_description">Pioggia, onde o lofi mentre scrivi.</string>
+    <string name="onboarding_setup_title">Attiva la tastiera</string>
+    <string name="onboarding_page">Pagina %1$d di %2$d</string>
+</resources>

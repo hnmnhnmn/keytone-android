@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Posez votre téléphone à côté d’un clavier, dans un endroit calme.</string>
+    <string name="record_step_tap">Appuyez sur une dizaine de touches, une par une, avec une courte pause entre chaque.</string>
+    <string name="record_step_result">Keytone repère chaque frappe et crée votre son.</string>
+    <string name="record_privacy">Le micro n’est utilisé que pendant l’enregistrement. Les enregistrements restent sur cet appareil.</string>
+    <string name="record_start">Enregistrer</string>
+    <string name="record_finish">Terminer</string>
+    <string name="record_again">Recommencer</string>
+    <string name="record_listening">À l’écoute… appuyez sur vos touches</string>
+    <string name="record_ready">Votre son est prêt</string>
+    <string name="record_picture">Image du clavier</string>
+    <string name="record_save">Garder et utiliser</string>
+    <string name="record_default_name">Mon clavier %1$d</string>
+    <string name="record_no_hits">Aucune frappe entendue. Rapprochez le téléphone et appuyez plus fort.</string>
+    <string name="record_failed">Impossible d’utiliser le micro. Fermez les applications qui l’utilisent et réessayez.</string>
+    <string name="record_save_failed">Impossible de garder le son. Libérez de l’espace et réessayez.</string>
+    <string name="record_denied">Keytone a besoin du micro pour enregistrer votre clavier.</string>
+    <string name="open_settings">Ouvrir les réglages</string>
+    <plurals name="press_count">
+        <item quantity="one">%d frappe</item>
+        <item quantity="many">%d de frappes</item>
+        <item quantity="other">%d frappes</item>
+    </plurals>
+</resources>

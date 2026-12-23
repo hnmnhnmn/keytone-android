@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">Cari merek, nama, atau switch</string>
+    <string name="no_keyboards">Keyboard tidak ditemukan</string>
+    <string name="rename">Ganti nama</string>
+    <string name="save">Simpan</string>
+    <string name="cancel">Batal</string>
+    <string name="delete_sound_title">Hapus “%1$s”?</string>
+    <string name="delete_sound_description">Rekaman ini tidak dapat dipulihkan.</string>
+    <string name="record_summary">Ubah keyboard asli menjadi suara ketikan.</string>
+    <string name="show_feed">Tampilkan satu per satu</string>
+    <plurals name="switch_count">
+        <item quantity="other">%d switch</item>
+    </plurals>
+</resources>

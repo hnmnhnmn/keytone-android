@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">없음</string>
+    <string name="background_description">입력하는 동안 잔잔하게 흐르는 소리입니다.</string>
+    <string name="background_sound">배경음</string>
+    <string name="only_while_typing">입력할 때만</string>
+    <string name="only_while_typing_description">입력을 멈추면 서서히 작아집니다. 끄면 키보드가 열려 있는 동안 계속 재생됩니다.</string>
+    <string name="ambience_rain">빗소리</string>
+    <string name="ambience_storm">뇌우</string>
+    <string name="ambience_ocean">파도</string>
+    <string name="ambience_fire">벽난로</string>
+    <string name="ambience_night">밤 귀뚜라미</string>
+    <string name="ambience_train">밤 기차</string>
+    <string name="ambience_vinyl">LP 잡음</string>
+    <string name="ambience_beat">로파이 비트</string>
+    <string name="ambience_keys">로파이 피아노</string>
+    <string name="ambience_guitar">로파이 기타</string>
+    <string name="ambience_pad">몽환적인 패드</string>
+</resources>

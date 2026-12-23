@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">Busca por marca, nombre o switch</string>
+    <string name="no_keyboards">No se encontraron teclados</string>
+    <string name="rename">Cambiar nombre</string>
+    <string name="save">Guardar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete_sound_title">¿Eliminar “%1$s”?</string>
+    <string name="delete_sound_description">Esta grabación no se podrá recuperar.</string>
+    <string name="record_summary">Convierte un teclado real en sonidos al escribir.</string>
+    <string name="show_feed">Ver uno a uno</string>
+    <plurals name="switch_count">
+        <item quantity="one">%d switch</item>
+        <item quantity="many">%d de switches</item>
+        <item quantity="other">%d switches</item>
+    </plurals>
+</resources>

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
@@ -35,6 +36,7 @@ import com.mapdev.keytone.core.model.Board
 import com.mapdev.keytone.core.model.SoundCatalog
 import com.mapdev.keytone.core.ui.R as UiR
 import com.mapdev.keytone.core.ui.components.BoardImage
+import com.mapdev.keytone.core.ui.components.BoardPictureMaxWidth
 import com.mapdev.keytone.core.ui.components.SectionTitle
 import com.mapdev.keytone.core.ui.components.SetupSteps
 import com.mapdev.keytone.core.ui.components.SwitchDot
@@ -134,7 +136,12 @@ private fun CurrentBoardCard(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.padding(12.dp),
         ) {
-            BoardImage(board = board)
+            BoardImage(
+                board = board,
+                modifier = Modifier
+                    .align(Alignment.CenterHorizontally)
+                    .widthIn(max = BoardPictureMaxWidth),
+            )
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),

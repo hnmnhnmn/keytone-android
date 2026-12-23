@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">आपके लिए</string>
+    <string name="liked">पसंदीदा</string>
+    <string name="liked_empty">अभी कोई पसंदीदा आवाज़ नहीं है। किसी आवाज़ को यहाँ रखने के लिए उसके दिल पर टैप करें।</string>
+    <string name="show_grid">ग्रिड में दिखाएँ</string>
+    <string name="like">पसंद करें</string>
+    <string name="unlike">पसंद से हटाएँ</string>
+    <string name="reviews">रिव्यू</string>
+    <string name="use_sound">यह आवाज़ इस्तेमाल करें</string>
+    <string name="in_use">इस्तेमाल में</string>
+    <string name="reviews_empty">अभी कोई रिव्यू नहीं है। पहला रिव्यू लिखें।</string>
+    <string name="reviews_unavailable">रिव्यू लोड नहीं हो सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="review_hint">गुमनाम रिव्यू लिखें</string>
+    <string name="review_send">भेजें</string>
+    <string name="review_failed">भेजा नहीं जा सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
+    <string name="review_yours">आप</string>
+    <string name="review_anonymous">गुमनाम %1$d</string>
+    <string name="review_report">शिकायत करें</string>
+    <string name="review_stars">5 में से %1$d स्टार</string>
+    <string name="try_again">फिर से कोशिश करें</string>
+</resources>

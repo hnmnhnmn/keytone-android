@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">कोई नहीं</string>
+    <string name="background_description">टाइप करते समय बजने वाली हल्की आवाज़।</string>
+    <string name="background_sound">बैकग्राउंड की आवाज़</string>
+    <string name="only_while_typing">सिर्फ़ टाइप करते समय</string>
+    <string name="only_while_typing_description">रुकने पर धीरे-धीरे बंद हो जाती है। यह विकल्प बंद होने पर, कीबोर्ड खुला रहने तक बजती है।</string>
+    <string name="ambience_rain">बारिश</string>
+    <string name="ambience_storm">आँधी-तूफ़ान</string>
+    <string name="ambience_ocean">समुद्र की लहरें</string>
+    <string name="ambience_fire">अलाव</string>
+    <string name="ambience_night">रात के झींगुर</string>
+    <string name="ambience_train">रात की ट्रेन</string>
+    <string name="ambience_vinyl">विनाइल की चरचराहट</string>
+    <string name="ambience_beat">लो-फ़ाई बीट</string>
+    <string name="ambience_keys">लो-फ़ाई पियानो</string>
+    <string name="ambience_guitar">लो-फ़ाई गिटार</string>
+    <string name="ambience_pad">सपनीली धुन</string>
+</resources>

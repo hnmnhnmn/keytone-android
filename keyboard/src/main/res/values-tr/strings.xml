@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_shift">Shift</string>
+    <string name="key_backspace">Sil</string>
+    <string name="key_space">Boşluk</string>
+    <string name="key_language">İngilizce ve Vietnamca arasında geçiş yap</string>
+    <string name="key_letters">Harfler</string>
+    <string name="key_symbols">Semboller</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_go">Git</string>
+    <string name="key_search">Ara</string>
+    <string name="key_send">Gönder</string>
+    <string name="key_next">İleri</string>
+    <string name="key_done">Bitti</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Ganti</string>
+    <string name="setup">Penyiapan</string>
+    <string name="current_keyboard">Keyboard saat ini</string>
+    <string name="try_typing">Coba ketik</string>
+    <string name="sound">Suara</string>
+    <string name="typing_sounds">Suara ketikan</string>
+    <string name="release_sounds">Suara saat tombol dilepas</string>
+    <string name="muted_by_phone">Dibisukan karena ponselmu dalam mode senyap. Kamu bisa mengubahnya di Setelan.</string>
+</resources>

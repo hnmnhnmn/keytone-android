@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Metti il telefono accanto a una tastiera, in un posto silenzioso.</string>
+    <string name="record_step_tap">Premi circa 10 tasti, uno alla volta, con una breve pausa tra l’uno e l’altro.</string>
+    <string name="record_step_result">Keytone riconosce ogni tasto premuto e crea il tuo suono.</string>
+    <string name="record_privacy">Il microfono è attivo solo mentre registri. Le registrazioni restano su questo dispositivo.</string>
+    <string name="record_start">Inizia a registrare</string>
+    <string name="record_finish">Termina</string>
+    <string name="record_again">Registra di nuovo</string>
+    <string name="record_listening">In ascolto… premi i tasti</string>
+    <string name="record_ready">Il tuo suono è pronto</string>
+    <string name="record_picture">Immagine della tastiera</string>
+    <string name="record_save">Salva e usa</string>
+    <string name="record_default_name">La mia tastiera %1$d</string>
+    <string name="record_no_hits">Nessun tasto rilevato. Avvicina il telefono e premi più forte.</string>
+    <string name="record_failed">Impossibile usare il microfono. Chiudi le altre app che lo usano e riprova.</string>
+    <string name="record_save_failed">Impossibile salvare il suono. Libera spazio e riprova.</string>
+    <string name="record_denied">Keytone ha bisogno del microfono per registrare la tua tastiera.</string>
+    <string name="open_settings">Apri impostazioni</string>
+    <plurals name="press_count">
+        <item quantity="one">%d tasto premuto</item>
+        <item quantity="many">%d di tasti premuti</item>
+        <item quantity="other">%d tasti premuti</item>
+    </plurals>
+</resources>

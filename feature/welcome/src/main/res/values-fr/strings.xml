@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">Commencer</string>
+    <string name="later">Plus tard</string>
+    <string name="onboarding_title">Le plaisir de taper</string>
+    <string name="onboarding_description">Chaque touche joue un vrai switch mécanique, dans toutes les applications.</string>
+    <string name="skip">Passer</string>
+    <string name="next">Suivant</string>
+    <string name="onboarding_features_title">À votre goût</string>
+    <string name="feature_boards">%1$d claviers</string>
+    <string name="feature_boards_description">Des touches discrètes d’ordinateur portable aux switchs bien sonores.</string>
+    <string name="feature_record">Enregistrez le vôtre</string>
+    <string name="feature_record_description">Transformez le clavier de votre bureau en sons de frappe.</string>
+    <string name="feature_telex">Telex vietnamien</string>
+    <string name="feature_telex_description">Tapez en vietnamien et changez de langue avec une seule touche.</string>
+    <string name="feature_background">Sons d’ambiance</string>
+    <string name="feature_background_description">Pluie, vagues ou lofi pendant que vous tapez.</string>
+    <string name="onboarding_setup_title">Activez votre clavier</string>
+    <string name="onboarding_page">Page %1$d sur %2$d</string>
+</resources>

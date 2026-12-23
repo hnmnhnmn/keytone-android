@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Changer</string>
+    <string name="setup">Configurer</string>
+    <string name="current_keyboard">Clavier actuel</string>
+    <string name="try_typing">Essayez</string>
+    <string name="sound">Son</string>
+    <string name="typing_sounds">Sons de frappe</string>
+    <string name="release_sounds">Son au relâchement</string>
+    <string name="muted_by_phone">Son coupé car le téléphone est en mode silencieux. Vous pouvez changer cela dans les Réglages.</string>
+</resources>

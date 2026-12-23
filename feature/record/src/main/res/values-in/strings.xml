@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Letakkan ponsel di samping keyboard, di tempat yang tenang.</string>
+    <string name="record_step_tap">Tekan sekitar 10 tombol satu per satu, dengan jeda singkat di antaranya.</string>
+    <string name="record_step_result">Keytone menemukan setiap ketukan dan membuat suaramu.</string>
+    <string name="record_privacy">Mikrofon hanya dipakai saat kamu merekam. Rekaman tetap di perangkat ini.</string>
+    <string name="record_start">Mulai merekam</string>
+    <string name="record_finish">Selesai</string>
+    <string name="record_again">Rekam ulang</string>
+    <string name="record_listening">Mendengarkan… tekan tombolmu</string>
+    <string name="record_ready">Suaramu sudah siap</string>
+    <string name="record_picture">Gambar keyboard</string>
+    <string name="record_save">Simpan dan pakai</string>
+    <string name="record_default_name">Keyboard saya %1$d</string>
+    <string name="record_no_hits">Tidak ada ketukan yang terdengar. Dekatkan ponsel dan tekan lebih keras.</string>
+    <string name="record_failed">Mikrofon tidak dapat digunakan. Tutup aplikasi lain yang memakainya lalu coba lagi.</string>
+    <string name="record_save_failed">Suara tidak dapat disimpan. Kosongkan sebagian penyimpanan lalu coba lagi.</string>
+    <string name="record_denied">Keytone memerlukan mikrofon untuk merekam keyboardmu.</string>
+    <string name="open_settings">Buka setelan</string>
+    <plurals name="press_count">
+        <item quantity="other">%d ketukan</item>
+    </plurals>
+</resources>

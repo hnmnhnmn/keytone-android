@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">बदलें</string>
+    <string name="setup">सेट अप करें</string>
+    <string name="current_keyboard">मौजूदा कीबोर्ड</string>
+    <string name="try_typing">आज़माएँ</string>
+    <string name="sound">आवाज़</string>
+    <string name="typing_sounds">टाइपिंग की आवाज़ें</string>
+    <string name="release_sounds">बटन छोड़ने की आवाज़</string>
+    <string name="muted_by_phone">फ़ोन साइलेंट मोड में है, इसलिए आवाज़ बंद है। आप इसे सेटिंग में बदल सकते हैं।</string>
+</resources>

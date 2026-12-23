@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_shift">Shift</string>
+    <string name="key_backspace">ลบ</string>
+    <string name="key_space">เว้นวรรค</string>
+    <string name="key_language">สลับระหว่างภาษาอังกฤษกับภาษาเวียดนาม</string>
+    <string name="key_letters">ตัวอักษร</string>
+    <string name="key_symbols">สัญลักษณ์</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_go">ไป</string>
+    <string name="key_search">ค้นหา</string>
+    <string name="key_send">ส่ง</string>
+    <string name="key_next">ถัดไป</string>
+    <string name="key_done">เสร็จสิ้น</string>
+</resources>

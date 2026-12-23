@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Coloque o celular ao lado de um teclado, em um lugar silencioso.</string>
+    <string name="record_step_tap">Pressione cerca de 10 teclas, uma por vez, com uma pequena pausa entre elas.</string>
+    <string name="record_step_result">O Keytone encontra cada toque e cria o seu som.</string>
+    <string name="record_privacy">O microfone só é usado durante a gravação. As gravações ficam neste aparelho.</string>
+    <string name="record_start">Começar a gravar</string>
+    <string name="record_finish">Terminar</string>
+    <string name="record_again">Gravar de novo</string>
+    <string name="record_listening">Ouvindo… pressione as teclas</string>
+    <string name="record_ready">Seu som está pronto</string>
+    <string name="record_picture">Imagem do teclado</string>
+    <string name="record_save">Salvar e usar</string>
+    <string name="record_default_name">Meu teclado %1$d</string>
+    <string name="record_no_hits">Nenhum toque foi ouvido. Aproxime o celular e pressione com mais força.</string>
+    <string name="record_failed">Não foi possível usar o microfone. Feche outros apps que o estejam usando e tente de novo.</string>
+    <string name="record_save_failed">Não foi possível salvar o som. Libere espaço e tente de novo.</string>
+    <string name="record_denied">O Keytone precisa do microfone para gravar seu teclado.</string>
+    <string name="open_settings">Abrir configurações</string>
+    <plurals name="press_count">
+        <item quantity="one">%d toque</item>
+        <item quantity="many">%d de toques</item>
+        <item quantity="other">%d toques</item>
+    </plurals>
+</resources>

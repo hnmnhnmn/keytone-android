@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Положите телефон рядом с клавиатурой в тихом месте.</string>
+    <string name="record_step_tap">Нажмите около 10 клавиш по одной, делая между ними короткую паузу.</string>
+    <string name="record_step_result">Keytone найдёт каждое нажатие и создаст ваш звук.</string>
+    <string name="record_privacy">Микрофон работает только во время записи. Записи остаются на этом устройстве.</string>
+    <string name="record_start">Начать запись</string>
+    <string name="record_finish">Закончить</string>
+    <string name="record_again">Записать заново</string>
+    <string name="record_listening">Слушаю… нажимайте клавиши</string>
+    <string name="record_ready">Ваш звук готов</string>
+    <string name="record_picture">Картинка клавиатуры</string>
+    <string name="record_save">Сохранить и выбрать</string>
+    <string name="record_default_name">Моя клавиатура %1$d</string>
+    <string name="record_no_hits">Нажатий не слышно. Положите телефон ближе и нажимайте сильнее.</string>
+    <string name="record_failed">Не удалось включить микрофон. Закройте приложения, которые его используют, и попробуйте снова.</string>
+    <string name="record_save_failed">Не удалось сохранить звук. Освободите место и попробуйте снова.</string>
+    <string name="record_denied">Keytone нужен микрофон, чтобы записать вашу клавиатуру.</string>
+    <string name="open_settings">Открыть настройки</string>
+    <plurals name="press_count">
+        <item quantity="one">%d нажатие</item>
+        <item quantity="few">%d нажатия</item>
+        <item quantity="many">%d нажатий</item>
+        <item quantity="other">%d нажатия</item>
+    </plurals>
+</resources>

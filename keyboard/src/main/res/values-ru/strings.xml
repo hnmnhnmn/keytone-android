@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_shift">Shift</string>
+    <string name="key_backspace">Стереть</string>
+    <string name="key_space">Пробел</string>
+    <string name="key_language">Переключить английский и вьетнамский</string>
+    <string name="key_letters">Буквы</string>
+    <string name="key_symbols">Символы</string>
+    <string name="key_enter">Ввод</string>
+    <string name="key_go">Перейти</string>
+    <string name="key_search">Найти</string>
+    <string name="key_send">Отправить</string>
+    <string name="key_next">Далее</string>
+    <string name="key_done">Готово</string>
+</resources>

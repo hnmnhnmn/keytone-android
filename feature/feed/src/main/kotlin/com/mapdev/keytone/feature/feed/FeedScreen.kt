@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -81,6 +82,7 @@ import com.mapdev.keytone.core.ui.components.BoardImage
 import com.mapdev.keytone.core.ui.components.SwitchDot
 import com.mapdev.keytone.core.ui.components.bouncySpring
 import com.mapdev.keytone.core.ui.components.brandName
+import com.mapdev.keytone.core.ui.components.isShortWindow
 import com.mapdev.keytone.core.ui.components.pressScale
 import com.mapdev.keytone.core.ui.components.smoothSpring
 import kotlin.math.absoluteValue
@@ -150,6 +152,9 @@ fun FeedScreen(
             isLikedOnly = isLikedOnly,
             onLikedOnlyChange = { isLikedOnly = it },
             onShowGrid = onShowGrid,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .fillMaxWidth(paneFraction()),
         )
     }
     reviewsBoardId?.let { id ->
@@ -163,14 +168,17 @@ fun FeedScreen(
 }
 
 @Composable
+private fun paneFraction(): Float = if (isShortWindow()) 0.5f else 1f
+
+@Composable
 private fun FeedTopBar(
     isLikedOnly: Boolean,
     onLikedOnlyChange: (Boolean) -> Unit,
     onShowGrid: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = modifier
             .statusBarsPadding()
             .padding(horizontal = 8.dp),
     ) {
@@ -222,6 +230,8 @@ private fun FeedPage(
         mutableStateOf(selectedBankId ?: board.banks.first())
     }
     var burst by remember { mutableIntStateOf(0) }
+    val isShort = isShortWindow()
+    val detailsPadding = contentPadding.calculateBottomPadding() + 8.dp
     val isCurrent = pagerState.settledPage == page
     val haptics = LocalHapticFeedback.current
     val onLike by rememberUpdatedState {
@@ -268,7 +278,8 @@ private fun FeedPage(
             isCovered = isCovered,
             viewModel = viewModel,
             modifier = Modifier
-                .align(Alignment.Center)
+                .align(if (isShort) Alignment.CenterStart else Alignment.Center)
+                .fillMaxWidth(paneFraction())
                 .padding(horizontal = 16.dp)
                 .padding(bottom = contentPadding.calculateBottomPadding())
                 .graphicsLayer {
@@ -283,10 +294,9 @@ private fun FeedPage(
             verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(start = 16.dp, end = 8.dp)
-                .padding(bottom = contentPadding.calculateBottomPadding() + 8.dp),
+                .align(if (isShort) Alignment.BottomEnd else Alignment.BottomCenter)
+                .fillMaxWidth(paneFraction())
+                .padding(start = 16.dp, end = 8.dp),
         ) {
             FeedDetails(
                 board = board,
@@ -295,7 +305,9 @@ private fun FeedPage(
                 isInUse = bankId == selectedBankId,
                 onSelectBank = { bankId = it },
                 onUse = { onUse(bankId) },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(bottom = detailsPadding),
             )
             FeedActions(
                 board = board,
@@ -305,6 +317,11 @@ private fun FeedPage(
                 onLike = { onLike() },
                 onOpenReviews = onOpenReviews,
                 onTogglePlay = { onTogglePlay() },
+                modifier = if (isShort) {
+                    Modifier.navigationBarsPadding()
+                } else {
+                    Modifier.padding(bottom = detailsPadding)
+                },
             )
         }
     }
@@ -457,6 +474,7 @@ private fun FeedActions(
     onLike: () -> Unit,
     onOpenReviews: () -> Unit,
     onTogglePlay: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val allStats by viewModel.stats.collectAsStateWithLifecycle()
     val isPlaying by viewModel.isPlaying.collectAsStateWithLifecycle()
@@ -469,6 +487,7 @@ private fun FeedActions(
     val heartScale = remember { Animatable(1f) }
     val scope = rememberCoroutineScope()
     Column(
+        modifier = modifier,
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

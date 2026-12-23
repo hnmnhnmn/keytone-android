@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">फ़ोन को किसी शांत जगह पर कीबोर्ड के पास रखें।</string>
+    <string name="record_step_tap">करीब 10 बटन एक-एक करके दबाएँ और बीच में थोड़ा रुकें।</string>
+    <string name="record_step_result">Keytone हर बटन की आवाज़ पहचानकर आपकी आवाज़ बनाता है।</string>
+    <string name="record_privacy">माइक्रोफ़ोन सिर्फ़ रिकॉर्ड करते समय इस्तेमाल होता है। रिकॉर्डिंग इसी डिवाइस पर रहती हैं।</string>
+    <string name="record_start">रिकॉर्डिंग शुरू करें</string>
+    <string name="record_finish">पूरा करें</string>
+    <string name="record_again">फिर से रिकॉर्ड करें</string>
+    <string name="record_listening">सुन रहा है… बटन दबाएँ</string>
+    <string name="record_ready">आपकी आवाज़ तैयार है</string>
+    <string name="record_picture">कीबोर्ड की तस्वीर</string>
+    <string name="record_save">सेव करके इस्तेमाल करें</string>
+    <string name="record_default_name">मेरा कीबोर्ड %1$d</string>
+    <string name="record_no_hits">बटन दबने की कोई आवाज़ नहीं सुनाई दी। फ़ोन को और पास रखें और ज़ोर से दबाएँ।</string>
+    <string name="record_failed">माइक्रोफ़ोन इस्तेमाल नहीं हो सका। इसे इस्तेमाल कर रहे दूसरे ऐप बंद करें और फिर से कोशिश करें।</string>
+    <string name="record_save_failed">आवाज़ सेव नहीं हो सकी। थोड़ा स्टोरेज खाली करें और फिर से कोशिश करें।</string>
+    <string name="record_denied">आपका कीबोर्ड रिकॉर्ड करने के लिए Keytone को माइक्रोफ़ोन चाहिए।</string>
+    <string name="open_settings">सेटिंग खोलें</string>
+    <plurals name="press_count">
+        <item quantity="one">%d बार बटन दबा</item>
+        <item quantity="other">%d बार बटन दबे</item>
+    </plurals>
+</resources>

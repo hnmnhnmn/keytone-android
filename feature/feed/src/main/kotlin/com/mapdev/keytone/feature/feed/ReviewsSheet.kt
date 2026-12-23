@@ -6,20 +6,27 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.Star
+import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
@@ -55,11 +62,12 @@ import com.mapdev.keytone.core.model.SoundStats
 import com.mapdev.keytone.core.ui.R as UiR
 import com.mapdev.keytone.core.ui.components.BoardImage
 import com.mapdev.keytone.core.ui.components.bouncySpring
+import com.mapdev.keytone.core.ui.components.isShortWindow
 import java.util.Locale
 
 private const val SheetPictureRatio = 2.6f
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ReviewsSheet(
     board: Board,
@@ -72,39 +80,59 @@ fun ReviewsSheet(
         viewModel.openReviews(board.id)
         onDispose(viewModel::closeReviews)
     }
+    val isShort = isShortWindow()
+    val about = @Composable {
+        if (!isShort || !WindowInsets.isImeVisible) ReviewsHeader(board, stats)
+        BoardStageView(
+            stage = viewModel.stage,
+            board = board,
+            shape = MaterialTheme.shapes.large,
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+        ) {
+            BoardImage(board, aspectRatio = SheetPictureRatio)
+        }
+    }
+    val discussion: @Composable ColumnScope.() -> Unit = {
+        ReviewList(
+            state = state,
+            onRetry = { viewModel.openReviews(board.id) },
+            onDelete = { viewModel.deleteReview(board.id) },
+            onReport = { viewModel.reportReview(board.id, it) },
+            modifier = Modifier.weight(1f),
+        )
+        ReviewComposer(
+            state = state,
+            onType = viewModel::showTyping,
+            onSend = { stars, text, onSent ->
+                viewModel.sendReview(board.id, stars, text, onSent)
+            },
+        )
+    }
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        dragHandle = if (isShort) null else { { BottomSheetDefaults.DragHandle() } },
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxHeight(0.9f)
-                .imePadding(),
-        ) {
-            ReviewsHeader(board, stats)
-            BoardStageView(
-                stage = viewModel.stage,
-                board = board,
-                shape = MaterialTheme.shapes.large,
-                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
-            ) {
-                BoardImage(board, aspectRatio = SheetPictureRatio)
+        val sheetModifier = Modifier
+            .fillMaxHeight(0.9f)
+            .imePadding()
+        if (isShort) {
+            Row(modifier = sheetModifier.padding(top = 4.dp)) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    about()
+                }
+                Column(modifier = Modifier.weight(1f), content = discussion)
             }
-            ReviewList(
-                state = state,
-                onRetry = { viewModel.openReviews(board.id) },
-                onDelete = { viewModel.deleteReview(board.id) },
-                onReport = { viewModel.reportReview(board.id, it) },
-                modifier = Modifier.weight(1f),
-            )
-            ReviewComposer(
-                state = state,
-                onType = viewModel::showTyping,
-                onSend = { stars, text, onSent ->
-                    viewModel.sendReview(board.id, stars, text, onSent)
-                },
-            )
+        } else {
+            Column(modifier = sheetModifier) {
+                about()
+                discussion()
+            }
         }
     }
 }

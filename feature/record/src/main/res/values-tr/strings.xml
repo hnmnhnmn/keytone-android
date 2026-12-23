@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Telefonunu sessiz bir yerde bir klavyenin yanına koy.</string>
+    <string name="record_step_tap">Yaklaşık 10 tuşa, aralarda kısa bir süre bekleyerek tek tek bas.</string>
+    <string name="record_step_result">Keytone her tuş vuruşunu bulur ve sesini oluşturur.</string>
+    <string name="record_privacy">Mikrofon yalnızca kayıt sırasında kullanılır. Kayıtlar bu cihazda kalır.</string>
+    <string name="record_start">Kaydı başlat</string>
+    <string name="record_finish">Bitir</string>
+    <string name="record_again">Yeniden kaydet</string>
+    <string name="record_listening">Dinleniyor… tuşlara bas</string>
+    <string name="record_ready">Sesin hazır</string>
+    <string name="record_picture">Klavye resmi</string>
+    <string name="record_save">Kaydet ve kullan</string>
+    <string name="record_default_name">Klavyem %1$d</string>
+    <string name="record_no_hits">Hiç tuş sesi duyulmadı. Telefonu yaklaştır ve daha sert bas.</string>
+    <string name="record_failed">Mikrofon kullanılamadı. Mikrofonu kullanan diğer uygulamaları kapatıp tekrar dene.</string>
+    <string name="record_save_failed">Ses kaydedilemedi. Biraz yer açıp tekrar dene.</string>
+    <string name="record_denied">Keytone’un klavyeni kaydetmek için mikrofona ihtiyacı var.</string>
+    <string name="open_settings">Ayarları aç</string>
+    <plurals name="press_count">
+        <item quantity="one">%d tuş vuruşu</item>
+        <item quantity="other">%d tuş vuruşu</item>
+    </plurals>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">Para você</string>
+    <string name="liked">Curtidos</string>
+    <string name="liked_empty">Nenhum som curtido ainda. Toque no coração de um som para guardá-lo aqui.</string>
+    <string name="show_grid">Ver em grade</string>
+    <string name="like">Curtir</string>
+    <string name="unlike">Descurtir</string>
+    <string name="reviews">Avaliações</string>
+    <string name="use_sound">Usar este som</string>
+    <string name="in_use">Em uso</string>
+    <string name="reviews_empty">Nenhuma avaliação ainda. Seja a primeira pessoa a avaliar.</string>
+    <string name="reviews_unavailable">Não foi possível carregar as avaliações. Verifique sua conexão e tente de novo.</string>
+    <string name="review_hint">Escreva uma avaliação anônima</string>
+    <string name="review_send">Enviar</string>
+    <string name="review_failed">Não foi possível enviar. Verifique sua conexão e tente de novo.</string>
+    <string name="review_yours">Você</string>
+    <string name="review_anonymous">Anônimo %1$d</string>
+    <string name="review_report">Denunciar</string>
+    <string name="review_stars">%1$d de 5 estrelas</string>
+    <string name="try_again">Tentar de novo</string>
+</resources>

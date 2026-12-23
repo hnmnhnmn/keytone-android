@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">始める</string>
+    <string name="later">後で</string>
+    <string name="onboarding_title">打つ音が気持ちいい</string>
+    <string name="onboarding_description">どのアプリでも、タップするたびに本物のメカニカルスイッチの音が鳴ります。</string>
+    <string name="skip">スキップ</string>
+    <string name="next">次へ</string>
+    <string name="onboarding_features_title">自分好みに</string>
+    <string name="feature_boards">%1$d 種類のキーボード</string>
+    <string name="feature_boards_description">静かなノートパソコンのキーから、カチカチと響くスイッチまで。</string>
+    <string name="feature_record">自分の音を録音</string>
+    <string name="feature_record_description">机の上のキーボードを打鍵音に変えます。</string>
+    <string name="feature_telex">ベトナム語 Telex</string>
+    <string name="feature_telex_description">ベトナム語を入力でき、キー 1 つで言語を切り替えられます。</string>
+    <string name="feature_background">環境音</string>
+    <string name="feature_background_description">入力中に雨や波の音、ローファイを流せます。</string>
+    <string name="onboarding_setup_title">キーボードをオンにする</string>
+    <string name="onboarding_page">%2$d ページ中 %1$d ページ目</string>
+</resources>

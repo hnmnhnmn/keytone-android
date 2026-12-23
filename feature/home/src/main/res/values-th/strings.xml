@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">เปลี่ยน</string>
+    <string name="setup">ตั้งค่าเริ่มต้น</string>
+    <string name="current_keyboard">คีย์บอร์ดที่ใช้อยู่</string>
+    <string name="try_typing">ลองพิมพ์</string>
+    <string name="sound">เสียง</string>
+    <string name="typing_sounds">เสียงพิมพ์</string>
+    <string name="release_sounds">เสียงตอนปล่อยปุ่ม</string>
+    <string name="muted_by_phone">ปิดเสียงอยู่เพราะโทรศัพท์อยู่ในโหมดเงียบ คุณเปลี่ยนได้ในการตั้งค่า</string>
+</resources>

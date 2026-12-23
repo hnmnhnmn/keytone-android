@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">ค้นหายี่ห้อ ชื่อ หรือสวิตช์</string>
+    <string name="no_keyboards">ไม่พบคีย์บอร์ด</string>
+    <string name="rename">เปลี่ยนชื่อ</string>
+    <string name="save">บันทึก</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="delete_sound_title">ลบ “%1$s” ไหม</string>
+    <string name="delete_sound_description">เสียงที่อัดนี้จะกู้คืนไม่ได้</string>
+    <string name="record_summary">เปลี่ยนคีย์บอร์ดจริงให้เป็นเสียงพิมพ์</string>
+    <string name="show_feed">แสดงทีละรายการ</string>
+    <plurals name="switch_count">
+        <item quantity="other">%d สวิตช์</item>
+    </plurals>
+</resources>

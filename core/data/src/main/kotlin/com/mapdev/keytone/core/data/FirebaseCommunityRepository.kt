@@ -9,20 +9,27 @@ import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.DocumentSnapshot
 import com.google.firebase.firestore.FieldValue
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.MetadataChanges
 import com.google.firebase.firestore.Query
+import com.google.firebase.firestore.Transaction
 import com.mapdev.keytone.core.model.SoundReview
 import com.mapdev.keytone.core.model.SoundStats
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.io.IOException
+import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withTimeoutOrNull
 
 @Singleton
 class FirebaseCommunityRepository @Inject constructor(
@@ -52,13 +59,22 @@ class FirebaseCommunityRepository @Inject constructor(
     }
 
     override fun reviews(boardId: String): Flow<List<SoundReview>> = callbackFlow {
+        val offlineTimeout = launch {
+            delay(ServerTimeoutMs)
+            close(IOException("The server did not answer"))
+        }
         val listener = comments(boardId)
             .orderBy(CreatedAt, Query.Direction.DESCENDING)
             .limit(MaxReviews)
-            .addSnapshotListener { snapshot, error ->
+            .addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
                 when {
                     error != null -> close(error)
-                    snapshot != null -> trySend(snapshot.documents.mapNotNull(::review))
+                    snapshot == null -> Unit
+                    snapshot.isEmpty && snapshot.metadata.isFromCache -> Unit
+                    else -> {
+                        offlineTimeout.cancel()
+                        trySend(snapshot.documents.mapNotNull(::review))
+                    }
                 }
             }
         awaitClose(listener::remove)
@@ -70,22 +86,39 @@ class FirebaseCommunityRepository @Inject constructor(
     }
 
     override suspend fun sendReview(boardId: String, stars: Int, text: String) {
-        write(comments(boardId).document(signIn()), stamp() + mapOf(Stars to stars, Text to text))
+        val review = comments(boardId).document(signIn())
+        commit(review) { it.set(review, stamp() + mapOf(Stars to stars, Text to text)) }
     }
 
     override suspend fun deleteReview(boardId: String) {
         val review = comments(boardId).document(signIn())
-        firestore.runTransaction { it.delete(review) }.await()
+        commit(review) { it.delete(review) }
     }
 
     override suspend fun reportReview(boardId: String, authorId: String) {
         val user = signIn()
-        write(comments(boardId).document(authorId).collection("reports").document(user), stamp())
+        val review = comments(boardId).document(authorId)
+        val report = review.collection("reports").document(user)
+        commit(review) { it.set(report, stamp()) }
     }
 
-    // A transaction fails while offline; a plain set would wait forever and send later.
-    private suspend fun write(document: DocumentReference, data: Map<String, Any>) {
-        firestore.runTransaction { it.set(document, data) }.await()
+    // Writes started while offline are sent later, even after the user was told they failed.
+    // Reading first needs an answer from the server, so nothing is written after the timeout.
+    private suspend fun commit(review: DocumentReference, change: (Transaction) -> Unit) {
+        val isExpired = AtomicBoolean(false)
+        val task = firestore.runTransaction {
+            it.get(review)
+            check(!isExpired.get()) { "The change timed out" }
+            change(it)
+        }
+        val isDone = withTimeoutOrNull(ServerTimeoutMs) {
+            task.await()
+            true
+        }
+        if (isDone == null) {
+            isExpired.set(true)
+            throw IOException("The server did not answer")
+        }
     }
 
     private fun review(document: DocumentSnapshot): SoundReview? {
@@ -120,5 +153,6 @@ class FirebaseCommunityRepository @Inject constructor(
         const val Stars = "stars"
         const val Text = "text"
         const val MaxReviews = 100L
+        const val ServerTimeoutMs = 10_000L
     }
 }

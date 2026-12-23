@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">Começar</string>
+    <string name="later">Agora não</string>
+    <string name="onboarding_title">Digitar com um som incrível</string>
+    <string name="onboarding_description">Cada toque reproduz um switch mecânico gravado, em qualquer app.</string>
+    <string name="skip">Pular</string>
+    <string name="next">Avançar</string>
+    <string name="onboarding_features_title">Deixe do seu jeito</string>
+    <string name="feature_boards">%1$d teclados</string>
+    <string name="feature_boards_description">De teclas silenciosas de notebook a switches de clique alto.</string>
+    <string name="feature_record">Grave o seu</string>
+    <string name="feature_record_description">Transforme o teclado da sua mesa em sons de digitação.</string>
+    <string name="feature_telex">Telex vietnamita</string>
+    <string name="feature_telex_description">Digite em vietnamita e troque de idioma com uma tecla.</string>
+    <string name="feature_background">Sons de fundo</string>
+    <string name="feature_background_description">Chuva, ondas ou lofi enquanto você digita.</string>
+    <string name="onboarding_setup_title">Ative seu teclado</string>
+    <string name="onboarding_page">Página %1$d de %2$d</string>
+</resources>

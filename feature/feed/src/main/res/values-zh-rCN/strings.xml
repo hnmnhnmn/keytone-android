@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">推荐</string>
+    <string name="liked">喜欢</string>
+    <string name="liked_empty">还没有喜欢的声音。点按声音上的爱心，即可收藏到这里。</string>
+    <string name="show_grid">以网格显示</string>
+    <string name="like">喜欢</string>
+    <string name="unlike">取消喜欢</string>
+    <string name="reviews">评价</string>
+    <string name="use_sound">使用此声音</string>
+    <string name="in_use">使用中</string>
+    <string name="reviews_empty">还没有评价，来写第一条吧。</string>
+    <string name="reviews_unavailable">无法加载评价。请检查网络连接，然后重试。</string>
+    <string name="review_hint">写一条匿名评价</string>
+    <string name="review_send">发送</string>
+    <string name="review_failed">无法发送。请检查网络连接，然后重试。</string>
+    <string name="review_yours">您</string>
+    <string name="review_anonymous">匿名用户 %1$d</string>
+    <string name="review_report">举报</string>
+    <string name="review_stars">%1$d 星（满分 5 星）</string>
+    <string name="try_again">重试</string>
+</resources>

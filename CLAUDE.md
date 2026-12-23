@@ -15,7 +15,7 @@ Built on the shared base in `../android-product-base` (tag `v0.2.0-alpha01`), in
 
 Versions: `libs` is the base's catalog and must stay identical to it; Keytone's own go in `gradle/keytone.versions.toml`.
 3D boards: source in `board3d/`, `cd board3d && bun run build` to rebuild, `node board3d/check.mjs` to check designs.
-Strings: always in both `values` and `values-vi`.
+Strings: always in `values` and all 14 `values-*` locales; `scripts/strings.py` finds missing ones.
 
 Commands
 - `scripts/check.sh [tasks]`: tests and debug build, prints PASS or FAIL

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">Marka, ad veya switch ara</string>
+    <string name="no_keyboards">Klavye bulunamadı</string>
+    <string name="rename">Yeniden adlandır</string>
+    <string name="save">Kaydet</string>
+    <string name="cancel">İptal</string>
+    <string name="delete_sound_title">“%1$s” silinsin mi?</string>
+    <string name="delete_sound_description">Bu kayıt geri getirilemez.</string>
+    <string name="record_summary">Gerçek bir klavyeyi yazma seslerine dönüştür.</string>
+    <string name="show_feed">Tek tek göster</string>
+    <plurals name="switch_count">
+        <item quantity="one">%d switch</item>
+        <item quantity="other">%d switch</item>
+    </plurals>
+</resources>

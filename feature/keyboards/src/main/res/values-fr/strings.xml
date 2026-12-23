@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">Marque, nom ou switch</string>
+    <string name="no_keyboards">Aucun clavier trouvé</string>
+    <string name="rename">Renommer</string>
+    <string name="save">Enregistrer</string>
+    <string name="cancel">Annuler</string>
+    <string name="delete_sound_title">Supprimer « %1$s » ?</string>
+    <string name="delete_sound_description">Cet enregistrement ne pourra pas être récupéré.</string>
+    <string name="record_summary">Transformez un vrai clavier en sons de frappe.</string>
+    <string name="show_feed">Afficher un par un</string>
+    <plurals name="switch_count">
+        <item quantity="one">%d switch</item>
+        <item quantity="many">%d de switchs</item>
+        <item quantity="other">%d switchs</item>
+    </plurals>
+</resources>

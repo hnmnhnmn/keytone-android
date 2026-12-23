@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">Keiner</string>
+    <string name="background_description">Ein leiser Klang, der beim Tippen im Hintergrund läuft.</string>
+    <string name="background_sound">Hintergrundklang</string>
+    <string name="only_while_typing">Nur beim Tippen</string>
+    <string name="only_while_typing_description">Wird leiser, wenn du aufhörst. Wenn ausgeschaltet, läuft er, solange die Tastatur offen ist.</string>
+    <string name="ambience_rain">Regen</string>
+    <string name="ambience_storm">Gewitter</string>
+    <string name="ambience_ocean">Meereswellen</string>
+    <string name="ambience_fire">Kaminfeuer</string>
+    <string name="ambience_night">Grillen bei Nacht</string>
+    <string name="ambience_train">Nachtzug</string>
+    <string name="ambience_vinyl">Vinylknistern</string>
+    <string name="ambience_beat">Lofi-Beat</string>
+    <string name="ambience_keys">Lofi-Klavier</string>
+    <string name="ambience_guitar">Lofi-Gitarre</string>
+    <string name="ambience_pad">Verträumte Flächen</string>
+</resources>

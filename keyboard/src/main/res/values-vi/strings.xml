@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="typing_english">English</string>
-    <string name="typing_vietnamese">Tiếng Việt</string>
     <string name="key_shift">Shift</string>
     <string name="key_backspace">Xóa</string>
     <string name="key_space">Dấu cách</string>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">キーボード</string>
+    <string name="background">環境音</string>
+    <string name="settings">設定</string>
+    <string name="back">戻る</string>
+    <string name="listen">試聴</string>
+    <string name="stop">停止</string>
+    <string name="done">完了</string>
+    <string name="setup_enable">1. Keytone をオンにする</string>
+    <string name="setup_enable_description">キーボードの一覧で Keytone をオンにします。</string>
+    <string name="setup_enable_action">オンにする</string>
+    <string name="setup_select">2. Keytone に切り替える</string>
+    <string name="setup_select_description">使用中のキーボードとして Keytone を選びます。</string>
+    <string name="setup_select_action">選ぶ</string>
+    <string name="privacy_note">入力した内容がこの端末の外に出ることはありません。オンラインに送られるのは、あなたが送信した「いいね」とレビューだけです。</string>
+    <string name="try_placeholder">ここに入力してみましょう</string>
+    <string name="volume">音量</string>
+    <string name="clear_search">検索をクリア</string>
+    <string name="follow_system">システムに合わせる</string>
+    <string name="my_sounds">マイサウンド</string>
+    <string name="delete">削除</string>
+    <string name="sound_name">名前</string>
+    <string name="record_title">自分のキーボードを録音</string>
+</resources>

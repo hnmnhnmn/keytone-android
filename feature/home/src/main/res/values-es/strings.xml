@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Cambiar</string>
+    <string name="setup">Configurar</string>
+    <string name="current_keyboard">Teclado actual</string>
+    <string name="try_typing">Pruébalo</string>
+    <string name="sound">Sonido</string>
+    <string name="typing_sounds">Sonidos al escribir</string>
+    <string name="release_sounds">Sonido al soltar la tecla</string>
+    <string name="muted_by_phone">Silenciado porque el teléfono está en modo silencio. Puedes cambiarlo en Ajustes.</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_shift">Shift</string>
+    <string name="key_backspace">Apagar</string>
+    <string name="key_space">Espaço</string>
+    <string name="key_language">Alternar entre inglês e vietnamita</string>
+    <string name="key_letters">Letras</string>
+    <string name="key_symbols">Símbolos</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_go">Ir</string>
+    <string name="key_search">Pesquisar</string>
+    <string name="key_send">Enviar</string>
+    <string name="key_next">Avançar</string>
+    <string name="key_done">Concluído</string>
+</resources>

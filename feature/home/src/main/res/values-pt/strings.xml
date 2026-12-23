@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Trocar</string>
+    <string name="setup">Configurar</string>
+    <string name="current_keyboard">Teclado atual</string>
+    <string name="try_typing">Experimente</string>
+    <string name="sound">Som</string>
+    <string name="typing_sounds">Sons ao digitar</string>
+    <string name="release_sounds">Som ao soltar a tecla</string>
+    <string name="muted_by_phone">Sem som porque o celular está no modo silencioso. Você pode mudar isso em Configurações.</string>
+</resources>

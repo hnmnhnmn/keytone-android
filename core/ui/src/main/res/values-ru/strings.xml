@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">Клавиатуры</string>
+    <string name="background">Фон</string>
+    <string name="settings">Настройки</string>
+    <string name="back">Назад</string>
+    <string name="listen">Слушать</string>
+    <string name="stop">Стоп</string>
+    <string name="done">Готово</string>
+    <string name="setup_enable">1. Включите Keytone</string>
+    <string name="setup_enable_description">Включите Keytone в списке клавиатур.</string>
+    <string name="setup_enable_action">Включить</string>
+    <string name="setup_select">2. Переключитесь на Keytone</string>
+    <string name="setup_select_description">Выберите Keytone текущей клавиатурой.</string>
+    <string name="setup_select_action">Выбрать</string>
+    <string name="privacy_note">Всё, что вы печатаете, остаётся на этом устройстве. В интернет попадают только отправленные вами лайки и отзывы.</string>
+    <string name="try_placeholder">Напечатайте что-нибудь</string>
+    <string name="volume">Громкость</string>
+    <string name="clear_search">Очистить поиск</string>
+    <string name="follow_system">Как в системе</string>
+    <string name="my_sounds">Мои звуки</string>
+    <string name="delete">Удалить</string>
+    <string name="sound_name">Название</string>
+    <string name="record_title">Запишите свою клавиатуру</string>
+</resources>

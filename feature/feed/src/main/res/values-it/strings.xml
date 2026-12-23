@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">Per te</string>
+    <string name="liked">Preferiti</string>
+    <string name="liked_empty">Ancora nessun preferito. Tocca il cuore di un suono per conservarlo qui.</string>
+    <string name="show_grid">Mostra come griglia</string>
+    <string name="like">Mi piace</string>
+    <string name="unlike">Non mi piace più</string>
+    <string name="reviews">Recensioni</string>
+    <string name="use_sound">Usa questo suono</string>
+    <string name="in_use">In uso</string>
+    <string name="reviews_empty">Ancora nessuna recensione. Scrivi la prima.</string>
+    <string name="reviews_unavailable">Impossibile caricare le recensioni. Controlla la connessione e riprova.</string>
+    <string name="review_hint">Scrivi una recensione anonima</string>
+    <string name="review_send">Invia</string>
+    <string name="review_failed">Invio non riuscito. Controlla la connessione e riprova.</string>
+    <string name="review_yours">Tu</string>
+    <string name="review_anonymous">Anonimo %1$d</string>
+    <string name="review_report">Segnala</string>
+    <string name="review_stars">%1$d stelle su 5</string>
+    <string name="try_again">Riprova</string>
+</resources>

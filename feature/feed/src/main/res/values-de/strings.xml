@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">Für dich</string>
+    <string name="liked">Favoriten</string>
+    <string name="liked_empty">Noch keine Favoriten. Tippe bei einem Klang auf das Herz, um ihn hier zu behalten.</string>
+    <string name="show_grid">Als Raster anzeigen</string>
+    <string name="like">Gefällt mir</string>
+    <string name="unlike">Gefällt mir nicht mehr</string>
+    <string name="reviews">Bewertungen</string>
+    <string name="use_sound">Diesen Klang nutzen</string>
+    <string name="in_use">Aktiv</string>
+    <string name="reviews_empty">Noch keine Bewertungen. Schreib die erste.</string>
+    <string name="reviews_unavailable">Bewertungen konnten nicht geladen werden. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="review_hint">Anonyme Bewertung schreiben</string>
+    <string name="review_send">Senden</string>
+    <string name="review_failed">Senden fehlgeschlagen. Prüfe deine Verbindung und versuche es noch einmal.</string>
+    <string name="review_yours">Du</string>
+    <string name="review_anonymous">Anonym %1$d</string>
+    <string name="review_report">Melden</string>
+    <string name="review_stars">%1$d von 5 Sternen</string>
+    <string name="try_again">Noch einmal versuchen</string>
+</resources>

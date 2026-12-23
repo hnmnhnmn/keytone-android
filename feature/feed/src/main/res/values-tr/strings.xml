@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">Senin için</string>
+    <string name="liked">Beğenilenler</string>
+    <string name="liked_empty">Henüz beğendiğin ses yok. Bir sesi burada tutmak için kalbine dokun.</string>
+    <string name="show_grid">Izgara olarak göster</string>
+    <string name="like">Beğen</string>
+    <string name="unlike">Beğenmekten vazgeç</string>
+    <string name="reviews">Yorumlar</string>
+    <string name="use_sound">Bu sesi kullan</string>
+    <string name="in_use">Kullanımda</string>
+    <string name="reviews_empty">Henüz yorum yok. İlk yorumu sen yaz.</string>
+    <string name="reviews_unavailable">Yorumlar yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="review_hint">Anonim bir yorum yaz</string>
+    <string name="review_send">Gönder</string>
+    <string name="review_failed">Gönderilemedi. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="review_yours">Sen</string>
+    <string name="review_anonymous">Anonim %1$d</string>
+    <string name="review_report">Bildir</string>
+    <string name="review_stars">5 üzerinden %1$d yıldız</string>
+    <string name="try_again">Tekrar dene</string>
+</resources>

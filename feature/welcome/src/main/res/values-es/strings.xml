@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">Empezar</string>
+    <string name="later">Ahora no</string>
+    <string name="onboarding_title">Escribir suena genial</string>
+    <string name="onboarding_description">Cada toque reproduce un switch mecánico grabado, en cualquier aplicación.</string>
+    <string name="skip">Omitir</string>
+    <string name="next">Siguiente</string>
+    <string name="onboarding_features_title">Hazlo tuyo</string>
+    <string name="feature_boards">%1$d teclados</string>
+    <string name="feature_boards_description">Desde teclas de portátil silenciosas hasta switches con clic sonoro.</string>
+    <string name="feature_record">Graba el tuyo</string>
+    <string name="feature_record_description">Convierte el teclado de tu escritorio en sonidos al escribir.</string>
+    <string name="feature_telex">Telex vietnamita</string>
+    <string name="feature_telex_description">Escribe en vietnamita y cambia de idioma con una tecla.</string>
+    <string name="feature_background">Sonidos de fondo</string>
+    <string name="feature_background_description">Lluvia, olas o lofi mientras escribes.</string>
+    <string name="onboarding_setup_title">Activa tu teclado</string>
+    <string name="onboarding_page">Página %1$d de %2$d</string>
+</resources>

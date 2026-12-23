@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">Aucune</string>
+    <string name="background_description">Un son doux joué en boucle pendant que vous tapez.</string>
+    <string name="background_sound">Son d’ambiance</string>
+    <string name="only_while_typing">Seulement en tapant</string>
+    <string name="only_while_typing_description">S’estompe quand vous arrêtez. Si désactivé, le son est joué tant que le clavier est ouvert.</string>
+    <string name="ambience_rain">Pluie</string>
+    <string name="ambience_storm">Orage</string>
+    <string name="ambience_ocean">Vagues</string>
+    <string name="ambience_fire">Feu de cheminée</string>
+    <string name="ambience_night">Grillons nocturnes</string>
+    <string name="ambience_train">Train de nuit</string>
+    <string name="ambience_vinyl">Craquement de vinyle</string>
+    <string name="ambience_beat">Rythme lofi</string>
+    <string name="ambience_keys">Piano lofi</string>
+    <string name="ambience_guitar">Guitare lofi</string>
+    <string name="ambience_pad">Nappes rêveuses</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">Yok</string>
+    <string name="background_description">Sen yazarken hafifçe çalan bir ses.</string>
+    <string name="background_sound">Arka plan sesi</string>
+    <string name="only_while_typing">Yalnızca yazarken</string>
+    <string name="only_while_typing_description">Yazmayı bırakınca yavaşça kısılır. Kapalıyken, klavye açık olduğu sürece çalar.</string>
+    <string name="ambience_rain">Yağmur</string>
+    <string name="ambience_storm">Fırtına</string>
+    <string name="ambience_ocean">Okyanus dalgaları</string>
+    <string name="ambience_fire">Şömine</string>
+    <string name="ambience_night">Gece cırcır böcekleri</string>
+    <string name="ambience_train">Gece treni</string>
+    <string name="ambience_vinyl">Plak cızırtısı</string>
+    <string name="ambience_beat">Lofi ritim</string>
+    <string name="ambience_keys">Lofi piyano</string>
+    <string name="ambience_guitar">Lofi gitar</string>
+    <string name="ambience_pad">Düşsel tınılar</string>
+</resources>

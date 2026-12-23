@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">Ninguno</string>
+    <string name="background_description">Un sonido suave que se repite mientras escribes.</string>
+    <string name="background_sound">Sonido de fondo</string>
+    <string name="only_while_typing">Solo al escribir</string>
+    <string name="only_while_typing_description">Se desvanece cuando paras. Si está desactivado, suena mientras el teclado está abierto.</string>
+    <string name="ambience_rain">Lluvia</string>
+    <string name="ambience_storm">Tormenta</string>
+    <string name="ambience_ocean">Olas del mar</string>
+    <string name="ambience_fire">Chimenea</string>
+    <string name="ambience_night">Grillos nocturnos</string>
+    <string name="ambience_train">Tren nocturno</string>
+    <string name="ambience_vinyl">Crujido de vinilo</string>
+    <string name="ambience_beat">Ritmo lofi</string>
+    <string name="ambience_keys">Piano lofi</string>
+    <string name="ambience_guitar">Guitarra lofi</string>
+    <string name="ambience_pad">Ambiente de ensueño</string>
+</resources>

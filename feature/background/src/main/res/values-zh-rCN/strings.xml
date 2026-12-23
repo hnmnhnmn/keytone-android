@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">无</string>
+    <string name="background_description">打字时循环播放的轻柔声音。</string>
+    <string name="background_sound">背景音</string>
+    <string name="only_while_typing">仅在打字时</string>
+    <string name="only_while_typing_description">停止打字后逐渐淡出。关闭此项后，只要键盘打开就会播放。</string>
+    <string name="ambience_rain">雨声</string>
+    <string name="ambience_storm">雷雨</string>
+    <string name="ambience_ocean">海浪</string>
+    <string name="ambience_fire">壁炉</string>
+    <string name="ambience_night">夜晚蟋蟀</string>
+    <string name="ambience_train">夜行列车</string>
+    <string name="ambience_vinyl">黑胶杂音</string>
+    <string name="ambience_beat">Lofi 节拍</string>
+    <string name="ambience_keys">Lofi 钢琴</string>
+    <string name="ambience_guitar">Lofi 吉他</string>
+    <string name="ambience_pad">梦幻氛围</string>
+</resources>

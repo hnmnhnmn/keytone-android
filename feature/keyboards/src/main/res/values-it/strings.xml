@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">Cerca per marca, nome o switch</string>
+    <string name="no_keyboards">Nessuna tastiera trovata</string>
+    <string name="rename">Rinomina</string>
+    <string name="save">Salva</string>
+    <string name="cancel">Annulla</string>
+    <string name="delete_sound_title">Eliminare “%1$s”?</string>
+    <string name="delete_sound_description">Questa registrazione non potrà essere recuperata.</string>
+    <string name="record_summary">Trasforma una tastiera vera in suoni di digitazione.</string>
+    <string name="show_feed">Mostra una alla volta</string>
+    <plurals name="switch_count">
+        <item quantity="one">%d switch</item>
+        <item quantity="many">%d di switch</item>
+        <item quantity="other">%d switch</item>
+    </plurals>
+</resources>

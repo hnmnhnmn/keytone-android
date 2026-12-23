@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">Для вас</string>
+    <string name="liked">Избранное</string>
+    <string name="liked_empty">Здесь пока пусто. Нажмите на сердечко у звука, чтобы сохранить его здесь.</string>
+    <string name="show_grid">Показать сеткой</string>
+    <string name="like">Нравится</string>
+    <string name="unlike">Больше не нравится</string>
+    <string name="reviews">Отзывы</string>
+    <string name="use_sound">Выбрать этот звук</string>
+    <string name="in_use">Используется</string>
+    <string name="reviews_empty">Отзывов пока нет. Напишите первый.</string>
+    <string name="reviews_unavailable">Не удалось загрузить отзывы. Проверьте подключение и попробуйте снова.</string>
+    <string name="review_hint">Напишите анонимный отзыв</string>
+    <string name="review_send">Отправить</string>
+    <string name="review_failed">Не удалось отправить. Проверьте подключение и попробуйте снова.</string>
+    <string name="review_yours">Вы</string>
+    <string name="review_anonymous">Аноним %1$d</string>
+    <string name="review_report">Пожаловаться</string>
+    <string name="review_stars">Оценка: %1$d из 5</string>
+    <string name="try_again">Повторить</string>
+</resources>

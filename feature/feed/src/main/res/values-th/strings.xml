@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">สำหรับคุณ</string>
+    <string name="liked">ที่ถูกใจ</string>
+    <string name="liked_empty">ยังไม่มีเสียงที่ถูกใจ แตะหัวใจที่เสียงเพื่อเก็บไว้ที่นี่</string>
+    <string name="show_grid">แสดงเป็นตาราง</string>
+    <string name="like">ถูกใจ</string>
+    <string name="unlike">เลิกถูกใจ</string>
+    <string name="reviews">รีวิว</string>
+    <string name="use_sound">ใช้เสียงนี้</string>
+    <string name="in_use">กำลังใช้</string>
+    <string name="reviews_empty">ยังไม่มีรีวิว มาเขียนเป็นคนแรกกัน</string>
+    <string name="reviews_unavailable">โหลดรีวิวไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="review_hint">เขียนรีวิวแบบไม่ระบุชื่อ</string>
+    <string name="review_send">ส่ง</string>
+    <string name="review_failed">ส่งไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <string name="review_yours">คุณ</string>
+    <string name="review_anonymous">ไม่ระบุชื่อ %1$d</string>
+    <string name="review_report">รายงาน</string>
+    <string name="review_stars">%1$d จาก 5 ดาว</string>
+    <string name="try_again">ลองอีกครั้ง</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">शुरू करें</string>
+    <string name="later">अभी नहीं</string>
+    <string name="onboarding_title">टाइपिंग की बढ़िया आवाज़</string>
+    <string name="onboarding_description">हर टैप पर असली मैकेनिकल स्विच की आवाज़, हर ऐप में।</string>
+    <string name="skip">छोड़ें</string>
+    <string name="next">आगे</string>
+    <string name="onboarding_features_title">अपने हिसाब से बनाएँ</string>
+    <string name="feature_boards">%1$d कीबोर्ड</string>
+    <string name="feature_boards_description">लैपटॉप के शांत बटनों से लेकर तेज़ क्लिक वाले स्विच तक।</string>
+    <string name="feature_record">अपना रिकॉर्ड करें</string>
+    <string name="feature_record_description">अपनी मेज़ के कीबोर्ड को टाइपिंग की आवाज़ों में बदलें।</string>
+    <string name="feature_telex">वियतनामी Telex</string>
+    <string name="feature_telex_description">वियतनामी में टाइप करें और एक बटन से भाषा बदलें।</string>
+    <string name="feature_background">बैकग्राउंड की आवाज़ें</string>
+    <string name="feature_background_description">टाइप करते समय बारिश, लहरें या लो-फ़ाई।</string>
+    <string name="onboarding_setup_title">अपना कीबोर्ड चालू करें</string>
+    <string name="onboarding_page">%2$d में से पेज %1$d</string>
+</resources>

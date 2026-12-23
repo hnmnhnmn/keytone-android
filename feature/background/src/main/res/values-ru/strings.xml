@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">Нет</string>
+    <string name="background_description">Тихий звук, который играет, пока вы печатаете.</string>
+    <string name="background_sound">Фоновый звук</string>
+    <string name="only_while_typing">Только при печати</string>
+    <string name="only_while_typing_description">Затихает, когда вы перестаёте печатать. Если выключено, играет, пока открыта клавиатура.</string>
+    <string name="ambience_rain">Дождь</string>
+    <string name="ambience_storm">Гроза</string>
+    <string name="ambience_ocean">Морские волны</string>
+    <string name="ambience_fire">Камин</string>
+    <string name="ambience_night">Ночные сверчки</string>
+    <string name="ambience_train">Ночной поезд</string>
+    <string name="ambience_vinyl">Треск винила</string>
+    <string name="ambience_beat">Лоу-фай бит</string>
+    <string name="ambience_keys">Лоу-фай пианино</string>
+    <string name="ambience_guitar">Лоу-фай гитара</string>
+    <string name="ambience_pad">Мечтательный фон</string>
+</resources>

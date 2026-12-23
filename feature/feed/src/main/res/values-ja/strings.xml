@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">おすすめ</string>
+    <string name="liked">いいね</string>
+    <string name="liked_empty">まだありません。サウンドのハートをタップすると、ここに保存されます。</string>
+    <string name="show_grid">グリッドで表示</string>
+    <string name="like">いいね</string>
+    <string name="unlike">いいねを取り消す</string>
+    <string name="reviews">レビュー</string>
+    <string name="use_sound">このサウンドを使う</string>
+    <string name="in_use">使用中</string>
+    <string name="reviews_empty">レビューはまだありません。最初のレビューを書いてみましょう。</string>
+    <string name="reviews_unavailable">レビューを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="review_hint">匿名でレビューを書く</string>
+    <string name="review_send">送信</string>
+    <string name="review_failed">送信できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="review_yours">あなた</string>
+    <string name="review_anonymous">匿名 %1$d</string>
+    <string name="review_report">報告</string>
+    <string name="review_stars">5 つ星中 %1$d</string>
+    <string name="try_again">再試行</string>
+</resources>

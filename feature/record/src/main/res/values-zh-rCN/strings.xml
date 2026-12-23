@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">在安静的地方，把手机放在键盘旁边。</string>
+    <string name="record_step_tap">逐个按下约 10 个按键，每次之间稍作停顿。</string>
+    <string name="record_step_result">Keytone 会找出每次按键声，生成您的声音。</string>
+    <string name="record_privacy">仅在录制时使用麦克风。录音只保存在此设备上。</string>
+    <string name="record_start">开始录制</string>
+    <string name="record_finish">结束</string>
+    <string name="record_again">重新录制</string>
+    <string name="record_listening">正在聆听… 请按下按键</string>
+    <string name="record_ready">您的声音已准备好</string>
+    <string name="record_picture">键盘图片</string>
+    <string name="record_save">保存并使用</string>
+    <string name="record_default_name">我的键盘 %1$d</string>
+    <string name="record_no_hits">没有听到按键声。请把手机放近一些，并用力按键。</string>
+    <string name="record_failed">无法使用麦克风。请关闭正在使用麦克风的其他应用，然后重试。</string>
+    <string name="record_save_failed">无法保存声音。请释放一些存储空间，然后重试。</string>
+    <string name="record_denied">Keytone 需要使用麦克风来录制您的键盘。</string>
+    <string name="open_settings">打开设置</string>
+    <plurals name="press_count">
+        <item quantity="other">%d 次按键</item>
+    </plurals>
+</resources>

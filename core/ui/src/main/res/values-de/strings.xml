@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">Tastaturen</string>
+    <string name="background">Hintergrund</string>
+    <string name="settings">Einstellungen</string>
+    <string name="back">Zurück</string>
+    <string name="listen">Anhören</string>
+    <string name="stop">Stopp</string>
+    <string name="done">Fertig</string>
+    <string name="setup_enable">1. Keytone aktivieren</string>
+    <string name="setup_enable_description">Aktiviere Keytone in der Liste der Tastaturen.</string>
+    <string name="setup_enable_action">Aktivieren</string>
+    <string name="setup_select">2. Zu Keytone wechseln</string>
+    <string name="setup_select_description">Wähle Keytone als aktuelle Tastatur.</string>
+    <string name="setup_select_action">Auswählen</string>
+    <string name="privacy_note">Was du tippst, bleibt immer auf diesem Gerät. Nur Herzen und Bewertungen, die du sendest, gehen online.</string>
+    <string name="try_placeholder">Tippe hier etwas ein</string>
+    <string name="volume">Lautstärke</string>
+    <string name="clear_search">Suche löschen</string>
+    <string name="follow_system">Wie das System</string>
+    <string name="my_sounds">Meine Klänge</string>
+    <string name="delete">Löschen</string>
+    <string name="sound_name">Name</string>
+    <string name="record_title">Eigene Tastatur aufnehmen</string>
+</resources>

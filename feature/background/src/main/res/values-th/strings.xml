@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">ไม่มี</string>
+    <string name="background_description">เสียงเบา ๆ ที่เล่นคลอขณะคุณพิมพ์</string>
+    <string name="background_sound">เสียงพื้นหลัง</string>
+    <string name="only_while_typing">เฉพาะตอนพิมพ์</string>
+    <string name="only_while_typing_description">ค่อย ๆ เบาลงเมื่อคุณหยุดพิมพ์ หากปิดไว้ เสียงจะเล่นตลอดที่คีย์บอร์ดเปิดอยู่</string>
+    <string name="ambience_rain">เสียงฝน</string>
+    <string name="ambience_storm">พายุฝนฟ้าคะนอง</string>
+    <string name="ambience_ocean">คลื่นทะเล</string>
+    <string name="ambience_fire">เตาผิง</string>
+    <string name="ambience_night">จิ้งหรีดยามค่ำคืน</string>
+    <string name="ambience_train">รถไฟกลางคืน</string>
+    <string name="ambience_vinyl">เสียงแผ่นไวนิล</string>
+    <string name="ambience_beat">จังหวะโลไฟ</string>
+    <string name="ambience_keys">เปียโนโลไฟ</string>
+    <string name="ambience_guitar">กีตาร์โลไฟ</string>
+    <string name="ambience_pad">เสียงชวนฝัน</string>
+</resources>

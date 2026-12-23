@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Lege dein Telefon an einem ruhigen Ort neben eine Tastatur.</string>
+    <string name="record_step_tap">Drücke etwa 10 Tasten nacheinander, mit einer kurzen Pause dazwischen.</string>
+    <string name="record_step_result">Keytone erkennt jeden Anschlag und erstellt deinen Klang.</string>
+    <string name="record_privacy">Das Mikrofon wird nur während der Aufnahme genutzt. Aufnahmen bleiben auf diesem Gerät.</string>
+    <string name="record_start">Aufnahme starten</string>
+    <string name="record_finish">Beenden</string>
+    <string name="record_again">Neu aufnehmen</string>
+    <string name="record_listening">Hört zu… drück deine Tasten</string>
+    <string name="record_ready">Dein Klang ist fertig</string>
+    <string name="record_picture">Tastaturbild</string>
+    <string name="record_save">Speichern und nutzen</string>
+    <string name="record_default_name">Meine Tastatur %1$d</string>
+    <string name="record_no_hits">Es wurden keine Anschläge gehört. Lege das Telefon näher heran und drücke fester.</string>
+    <string name="record_failed">Das Mikrofon ist nicht verfügbar. Schließe andere Apps, die es nutzen, und versuche es noch einmal.</string>
+    <string name="record_save_failed">Der Klang konnte nicht gespeichert werden. Gib Speicherplatz frei und versuche es noch einmal.</string>
+    <string name="record_denied">Keytone braucht das Mikrofon, um deine Tastatur aufzunehmen.</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+    <plurals name="press_count">
+        <item quantity="one">%d Anschlag</item>
+        <item quantity="other">%d Anschläge</item>
+    </plurals>
+</resources>

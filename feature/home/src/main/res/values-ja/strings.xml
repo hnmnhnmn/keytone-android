@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">変更</string>
+    <string name="setup">セットアップ</string>
+    <string name="current_keyboard">使用中のキーボード</string>
+    <string name="try_typing">試してみる</string>
+    <string name="sound">サウンド</string>
+    <string name="typing_sounds">打鍵音</string>
+    <string name="release_sounds">キーを離したときの音</string>
+    <string name="muted_by_phone">マナーモード中のため消音しています。設定で変更できます。</string>
+</resources>

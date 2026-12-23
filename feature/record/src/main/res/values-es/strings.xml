@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Pon el teléfono junto a un teclado, en un lugar silencioso.</string>
+    <string name="record_step_tap">Pulsa unas 10 teclas, una a una, con una breve pausa entre ellas.</string>
+    <string name="record_step_result">Keytone detecta cada pulsación y crea tu sonido.</string>
+    <string name="record_privacy">El micrófono solo se usa mientras grabas. Las grabaciones se quedan en este dispositivo.</string>
+    <string name="record_start">Empezar a grabar</string>
+    <string name="record_finish">Terminar</string>
+    <string name="record_again">Grabar de nuevo</string>
+    <string name="record_listening">Escuchando… pulsa tus teclas</string>
+    <string name="record_ready">Tu sonido está listo</string>
+    <string name="record_picture">Imagen del teclado</string>
+    <string name="record_save">Guardar y usar</string>
+    <string name="record_default_name">Mi teclado %1$d</string>
+    <string name="record_no_hits">No se oyó ninguna pulsación. Acerca el teléfono y pulsa más fuerte.</string>
+    <string name="record_failed">No se pudo usar el micrófono. Cierra las aplicaciones que lo estén usando e inténtalo de nuevo.</string>
+    <string name="record_save_failed">No se pudo guardar el sonido. Libera espacio e inténtalo de nuevo.</string>
+    <string name="record_denied">Keytone necesita el micrófono para grabar tu teclado.</string>
+    <string name="open_settings">Abrir ajustes</string>
+    <plurals name="press_count">
+        <item quantity="one">%d pulsación</item>
+        <item quantity="many">%d de pulsaciones</item>
+        <item quantity="other">%d pulsaciones</item>
+    </plurals>
+</resources>

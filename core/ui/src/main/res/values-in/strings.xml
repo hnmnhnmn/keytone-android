@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">Keyboard</string>
+    <string name="background">Latar</string>
+    <string name="settings">Setelan</string>
+    <string name="back">Kembali</string>
+    <string name="listen">Dengarkan</string>
+    <string name="stop">Berhenti</string>
+    <string name="done">Selesai</string>
+    <string name="setup_enable">1. Aktifkan Keytone</string>
+    <string name="setup_enable_description">Aktifkan Keytone di daftar keyboard.</string>
+    <string name="setup_enable_action">Aktifkan</string>
+    <string name="setup_select">2. Beralih ke Keytone</string>
+    <string name="setup_select_description">Pilih Keytone sebagai keyboard yang dipakai.</string>
+    <string name="setup_select_action">Pilih</string>
+    <string name="privacy_note">Yang kamu ketik tidak pernah keluar dari perangkat ini. Hanya suka dan ulasan yang kamu kirim yang masuk ke internet.</string>
+    <string name="try_placeholder">Ketik sesuatu di sini</string>
+    <string name="volume">Volume</string>
+    <string name="clear_search">Hapus pencarian</string>
+    <string name="follow_system">Ikuti sistem</string>
+    <string name="my_sounds">Suara saya</string>
+    <string name="delete">Hapus</string>
+    <string name="sound_name">Nama</string>
+    <string name="record_title">Rekam keyboard milikmu</string>
+</resources>

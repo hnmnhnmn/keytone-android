@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">키보드</string>
+    <string name="background">배경음</string>
+    <string name="settings">설정</string>
+    <string name="back">뒤로</string>
+    <string name="listen">듣기</string>
+    <string name="stop">정지</string>
+    <string name="done">완료</string>
+    <string name="setup_enable">1. Keytone 켜기</string>
+    <string name="setup_enable_description">키보드 목록에서 Keytone을 켜세요.</string>
+    <string name="setup_enable_action">켜기</string>
+    <string name="setup_select">2. Keytone으로 전환</string>
+    <string name="setup_select_description">Keytone을 현재 키보드로 선택하세요.</string>
+    <string name="setup_select_action">선택</string>
+    <string name="privacy_note">입력한 내용은 이 기기 밖으로 나가지 않습니다. 직접 보낸 하트와 리뷰만 온라인에 올라갑니다.</string>
+    <string name="try_placeholder">여기에 입력해 보세요</string>
+    <string name="volume">음량</string>
+    <string name="clear_search">검색어 지우기</string>
+    <string name="follow_system">시스템 설정 따르기</string>
+    <string name="my_sounds">내 소리</string>
+    <string name="delete">삭제</string>
+    <string name="sound_name">이름</string>
+    <string name="record_title">내 키보드 녹음하기</string>
+</resources>

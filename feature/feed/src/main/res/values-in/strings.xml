@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">Untukmu</string>
+    <string name="liked">Disukai</string>
+    <string name="liked_empty">Belum ada suara yang disukai. Ketuk hati pada sebuah suara untuk menyimpannya di sini.</string>
+    <string name="show_grid">Tampilkan sebagai kisi</string>
+    <string name="like">Suka</string>
+    <string name="unlike">Batal suka</string>
+    <string name="reviews">Ulasan</string>
+    <string name="use_sound">Pakai suara ini</string>
+    <string name="in_use">Dipakai</string>
+    <string name="reviews_empty">Belum ada ulasan. Jadilah yang pertama.</string>
+    <string name="reviews_unavailable">Ulasan tidak dapat dimuat. Periksa koneksimu lalu coba lagi.</string>
+    <string name="review_hint">Tulis ulasan anonim</string>
+    <string name="review_send">Kirim</string>
+    <string name="review_failed">Tidak dapat dikirim. Periksa koneksimu lalu coba lagi.</string>
+    <string name="review_yours">Kamu</string>
+    <string name="review_anonymous">Anonim %1$d</string>
+    <string name="review_report">Laporkan</string>
+    <string name="review_stars">%1$d dari 5 bintang</string>
+    <string name="try_again">Coba lagi</string>
+</resources>

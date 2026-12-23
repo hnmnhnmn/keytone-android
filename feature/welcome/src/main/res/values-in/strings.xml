@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">Mulai</string>
+    <string name="later">Nanti saja</string>
+    <string name="onboarding_title">Mengetik jadi enak didengar</string>
+    <string name="onboarding_description">Setiap ketukan memutar rekaman switch mekanis, di aplikasi apa pun.</string>
+    <string name="skip">Lewati</string>
+    <string name="next">Berikutnya</string>
+    <string name="onboarding_features_title">Sesuai seleramu</string>
+    <string name="feature_boards">%1$d keyboard</string>
+    <string name="feature_boards_description">Dari tombol laptop yang senyap hingga switch yang nyaring.</string>
+    <string name="feature_record">Rekam milikmu</string>
+    <string name="feature_record_description">Ubah keyboard di mejamu menjadi suara ketikan.</string>
+    <string name="feature_telex">Telex Vietnam</string>
+    <string name="feature_telex_description">Ketik bahasa Vietnam dan ganti bahasa dengan satu tombol.</string>
+    <string name="feature_background">Suara latar</string>
+    <string name="feature_background_description">Hujan, ombak, atau lofi saat kamu mengetik.</string>
+    <string name="onboarding_setup_title">Aktifkan keyboardmu</string>
+    <string name="onboarding_page">Halaman %1$d dari %2$d</string>
+</resources>

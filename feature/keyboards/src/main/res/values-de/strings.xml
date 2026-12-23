@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">Marke, Name oder Switch suchen</string>
+    <string name="no_keyboards">Keine Tastaturen gefunden</string>
+    <string name="rename">Umbenennen</string>
+    <string name="save">Speichern</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="delete_sound_title">„%1$s“ löschen?</string>
+    <string name="delete_sound_description">Diese Aufnahme kann nicht wiederhergestellt werden.</string>
+    <string name="record_summary">Mach aus einer echten Tastatur Tippgeräusche.</string>
+    <string name="show_feed">Einzeln anzeigen</string>
+    <plurals name="switch_count">
+        <item quantity="one">%d Switch</item>
+        <item quantity="other">%d Switches</item>
+    </plurals>
+</resources>

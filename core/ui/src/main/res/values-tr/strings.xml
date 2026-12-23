@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">Klavyeler</string>
+    <string name="background">Arka plan</string>
+    <string name="settings">Ayarlar</string>
+    <string name="back">Geri</string>
+    <string name="listen">Dinle</string>
+    <string name="stop">Durdur</string>
+    <string name="done">Bitti</string>
+    <string name="setup_enable">1. Keytone’u aç</string>
+    <string name="setup_enable_description">Klavye listesinde Keytone’u aç.</string>
+    <string name="setup_enable_action">Aç</string>
+    <string name="setup_select">2. Keytone’a geç</string>
+    <string name="setup_select_description">Kullandığın klavye olarak Keytone’u seç.</string>
+    <string name="setup_select_action">Seç</string>
+    <string name="privacy_note">Yazdıkların bu cihazdan hiç çıkmaz. Yalnızca gönderdiğin beğeniler ve yorumlar internete gider.</string>
+    <string name="try_placeholder">Buraya bir şeyler yaz</string>
+    <string name="volume">Ses düzeyi</string>
+    <string name="clear_search">Aramayı temizle</string>
+    <string name="follow_system">Sistemle aynı</string>
+    <string name="my_sounds">Seslerim</string>
+    <string name="delete">Sil</string>
+    <string name="sound_name">Ad</string>
+    <string name="record_title">Kendi klavyeni kaydet</string>
+</resources>

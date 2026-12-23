@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_shift">Shift</string>
+    <string name="key_backspace">Hapus</string>
+    <string name="key_space">Spasi</string>
+    <string name="key_language">Beralih antara bahasa Inggris dan Vietnam</string>
+    <string name="key_letters">Huruf</string>
+    <string name="key_symbols">Simbol</string>
+    <string name="key_enter">Enter</string>
+    <string name="key_go">Buka</string>
+    <string name="key_search">Cari</string>
+    <string name="key_send">Kirim</string>
+    <string name="key_next">Berikutnya</string>
+    <string name="key_done">Selesai</string>
+</resources>

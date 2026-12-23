@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">Los geht’s</string>
+    <string name="later">Nicht jetzt</string>
+    <string name="onboarding_title">Tippen, das gut klingt</string>
+    <string name="onboarding_description">Jeder Tipp spielt einen echten mechanischen Switch ab, in jeder App.</string>
+    <string name="skip">Überspringen</string>
+    <string name="next">Weiter</string>
+    <string name="onboarding_features_title">Ganz nach deinem Geschmack</string>
+    <string name="feature_boards">%1$d Tastaturen</string>
+    <string name="feature_boards_description">Von leisen Laptoptasten bis zu lauten Klick-Switches.</string>
+    <string name="feature_record">Eigene aufnehmen</string>
+    <string name="feature_record_description">Mach aus der Tastatur auf deinem Tisch Tippgeräusche.</string>
+    <string name="feature_telex">Vietnamesisch (Telex)</string>
+    <string name="feature_telex_description">Tippe Vietnamesisch und wechsle die Sprache mit einer Taste.</string>
+    <string name="feature_background">Hintergrundklänge</string>
+    <string name="feature_background_description">Regen, Wellen oder Lofi beim Tippen.</string>
+    <string name="onboarding_setup_title">Tastatur aktivieren</string>
+    <string name="onboarding_page">Seite %1$d von %2$d</string>
+</resources>

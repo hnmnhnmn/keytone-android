@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">Teclados</string>
+    <string name="background">Fundo</string>
+    <string name="settings">Configurações</string>
+    <string name="back">Voltar</string>
+    <string name="listen">Ouvir</string>
+    <string name="stop">Parar</string>
+    <string name="done">Concluído</string>
+    <string name="setup_enable">1. Ative o Keytone</string>
+    <string name="setup_enable_description">Ative o Keytone na lista de teclados.</string>
+    <string name="setup_enable_action">Ativar</string>
+    <string name="setup_select">2. Mude para o Keytone</string>
+    <string name="setup_select_description">Escolha o Keytone como teclado atual.</string>
+    <string name="setup_select_action">Escolher</string>
+    <string name="privacy_note">O que você digita nunca sai deste aparelho. Só as curtidas e avaliações que você envia vão para a internet.</string>
+    <string name="try_placeholder">Digite algo aqui</string>
+    <string name="volume">Volume</string>
+    <string name="clear_search">Limpar pesquisa</string>
+    <string name="follow_system">Seguir o sistema</string>
+    <string name="my_sounds">Meus sons</string>
+    <string name="delete">Excluir</string>
+    <string name="sound_name">Nome</string>
+    <string name="record_title">Grave seu próprio teclado</string>
+</resources>

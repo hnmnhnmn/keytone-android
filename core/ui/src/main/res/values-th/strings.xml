@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">คีย์บอร์ด</string>
+    <string name="background">เสียงพื้นหลัง</string>
+    <string name="settings">การตั้งค่า</string>
+    <string name="back">กลับ</string>
+    <string name="listen">ฟัง</string>
+    <string name="stop">หยุด</string>
+    <string name="done">เสร็จสิ้น</string>
+    <string name="setup_enable">1. เปิดใช้ Keytone</string>
+    <string name="setup_enable_description">เปิด Keytone ในรายการคีย์บอร์ด</string>
+    <string name="setup_enable_action">เปิดใช้</string>
+    <string name="setup_select">2. เปลี่ยนไปใช้ Keytone</string>
+    <string name="setup_select_description">เลือก Keytone เป็นคีย์บอร์ดที่ใช้อยู่</string>
+    <string name="setup_select_action">เลือก</string>
+    <string name="privacy_note">สิ่งที่คุณพิมพ์จะไม่ออกจากอุปกรณ์นี้ มีเพียงหัวใจและรีวิวที่คุณส่งเท่านั้นที่ขึ้นออนไลน์</string>
+    <string name="try_placeholder">พิมพ์อะไรสักอย่างที่นี่</string>
+    <string name="volume">ระดับเสียง</string>
+    <string name="clear_search">ล้างการค้นหา</string>
+    <string name="follow_system">ตามระบบ</string>
+    <string name="my_sounds">เสียงของฉัน</string>
+    <string name="delete">ลบ</string>
+    <string name="sound_name">ชื่อ</string>
+    <string name="record_title">อัดเสียงคีย์บอร์ดของคุณ</string>
+</resources>

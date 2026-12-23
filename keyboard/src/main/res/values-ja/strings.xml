@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="key_shift">Shift</string>
+    <string name="key_backspace">削除</string>
+    <string name="key_space">スペース</string>
+    <string name="key_language">英語とベトナム語を切り替える</string>
+    <string name="key_letters">文字</string>
+    <string name="key_symbols">記号</string>
+    <string name="key_enter">改行</string>
+    <string name="key_go">移動</string>
+    <string name="key_search">検索</string>
+    <string name="key_send">送信</string>
+    <string name="key_next">次へ</string>
+    <string name="key_done">完了</string>
+</resources>

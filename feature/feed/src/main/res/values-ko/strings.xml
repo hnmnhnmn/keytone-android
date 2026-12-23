@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">추천</string>
+    <string name="liked">좋아요</string>
+    <string name="liked_empty">아직 좋아하는 소리가 없습니다. 소리의 하트를 탭하면 여기에 보관됩니다.</string>
+    <string name="show_grid">격자로 보기</string>
+    <string name="like">좋아요</string>
+    <string name="unlike">좋아요 취소</string>
+    <string name="reviews">리뷰</string>
+    <string name="use_sound">이 소리 사용</string>
+    <string name="in_use">사용 중</string>
+    <string name="reviews_empty">아직 리뷰가 없습니다. 첫 리뷰를 남겨 보세요.</string>
+    <string name="reviews_unavailable">리뷰를 불러오지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="review_hint">익명 리뷰 쓰기</string>
+    <string name="review_send">보내기</string>
+    <string name="review_failed">보내지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="review_yours">나</string>
+    <string name="review_anonymous">익명 %1$d</string>
+    <string name="review_report">신고</string>
+    <string name="review_stars">별 5개 중 %1$d개</string>
+    <string name="try_again">다시 시도</string>
+</resources>

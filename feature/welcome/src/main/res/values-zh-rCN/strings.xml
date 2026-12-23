@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">开始</string>
+    <string name="later">以后再说</string>
+    <string name="onboarding_title">让打字更悦耳</string>
+    <string name="onboarding_description">在任何应用中，每次点按都会播放真实录制的机械轴声。</string>
+    <string name="skip">跳过</string>
+    <string name="next">下一步</string>
+    <string name="onboarding_features_title">随心定制</string>
+    <string name="feature_boards">%1$d 款键盘</string>
+    <string name="feature_boards_description">从安静的笔记本按键到清脆响亮的段落轴。</string>
+    <string name="feature_record">录制自己的声音</string>
+    <string name="feature_record_description">把桌上的键盘变成打字声。</string>
+    <string name="feature_telex">越南语 Telex</string>
+    <string name="feature_telex_description">输入越南语，一键切换语言。</string>
+    <string name="feature_background">背景音</string>
+    <string name="feature_background_description">打字时听雨声、海浪或 Lofi。</string>
+    <string name="onboarding_setup_title">启用键盘</string>
+    <string name="onboarding_page">第 %1$d 页，共 %2$d 页</string>
+</resources>

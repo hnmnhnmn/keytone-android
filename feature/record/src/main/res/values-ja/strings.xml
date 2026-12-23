@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">静かな場所で、スマートフォンをキーボードの横に置きます。</string>
+    <string name="record_step_tap">少し間をあけながら、10 個ほどのキーを 1 つずつ押します。</string>
+    <string name="record_step_result">Keytone が打鍵音を 1 つずつ見つけて、サウンドを作ります。</string>
+    <string name="record_privacy">マイクは録音中にのみ使用します。録音はこの端末に保存されます。</string>
+    <string name="record_start">録音を開始</string>
+    <string name="record_finish">終了</string>
+    <string name="record_again">録音し直す</string>
+    <string name="record_listening">聞き取り中… キーを押してください</string>
+    <string name="record_ready">サウンドができました</string>
+    <string name="record_picture">キーボードの画像</string>
+    <string name="record_save">保存して使う</string>
+    <string name="record_default_name">マイキーボード %1$d</string>
+    <string name="record_no_hits">打鍵音が聞こえませんでした。スマートフォンを近づけて、もっと強く押してください。</string>
+    <string name="record_failed">マイクを使用できませんでした。マイクを使っている他のアプリを閉じて、もう一度お試しください。</string>
+    <string name="record_save_failed">サウンドを保存できませんでした。空き容量を増やして、もう一度お試しください。</string>
+    <string name="record_denied">キーボードを録音するには、マイクへのアクセスが必要です。</string>
+    <string name="open_settings">設定を開く</string>
+    <plurals name="press_count">
+        <item quantity="other">打鍵 %d 回</item>
+    </plurals>
+</resources>

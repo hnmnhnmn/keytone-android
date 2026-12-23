@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Cambia</string>
+    <string name="setup">Configura</string>
+    <string name="current_keyboard">Tastiera in uso</string>
+    <string name="try_typing">Provala</string>
+    <string name="sound">Suono</string>
+    <string name="typing_sounds">Suoni di digitazione</string>
+    <string name="release_sounds">Suono al rilascio del tasto</string>
+    <string name="muted_by_phone">Audio disattivato perché il telefono è in modalità silenziosa. Puoi cambiarlo in Impostazioni.</string>
+</resources>

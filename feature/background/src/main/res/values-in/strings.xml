@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">Tidak ada</string>
+    <string name="background_description">Suara lembut yang diputar saat kamu mengetik.</string>
+    <string name="background_sound">Suara latar</string>
+    <string name="only_while_typing">Hanya saat mengetik</string>
+    <string name="only_while_typing_description">Memudar saat kamu berhenti. Jika nonaktif, suara diputar selama keyboard terbuka.</string>
+    <string name="ambience_rain">Hujan</string>
+    <string name="ambience_storm">Badai petir</string>
+    <string name="ambience_ocean">Ombak laut</string>
+    <string name="ambience_fire">Perapian</string>
+    <string name="ambience_night">Jangkrik malam</string>
+    <string name="ambience_train">Kereta malam</string>
+    <string name="ambience_vinyl">Derak piringan hitam</string>
+    <string name="ambience_beat">Irama lofi</string>
+    <string name="ambience_keys">Piano lofi</string>
+    <string name="ambience_guitar">Gitar lofi</string>
+    <string name="ambience_pad">Suasana melamun</string>
+</resources>

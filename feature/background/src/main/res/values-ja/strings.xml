@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">なし</string>
+    <string name="background_description">入力中に静かに流れる音です。</string>
+    <string name="background_sound">環境音</string>
+    <string name="only_while_typing">入力中のみ</string>
+    <string name="only_while_typing_description">入力をやめると徐々に小さくなります。オフにすると、キーボードが開いている間ずっと流れます。</string>
+    <string name="ambience_rain">雨</string>
+    <string name="ambience_storm">雷雨</string>
+    <string name="ambience_ocean">波の音</string>
+    <string name="ambience_fire">暖炉</string>
+    <string name="ambience_night">夜の虫の声</string>
+    <string name="ambience_train">夜行列車</string>
+    <string name="ambience_vinyl">レコードのノイズ</string>
+    <string name="ambience_beat">ローファイ ビート</string>
+    <string name="ambience_keys">ローファイ ピアノ</string>
+    <string name="ambience_guitar">ローファイ ギター</string>
+    <string name="ambience_pad">夢見るパッド</string>
+</resources>

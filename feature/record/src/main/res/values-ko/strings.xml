@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">조용한 곳에서 휴대전화를 키보드 옆에 두세요.</string>
+    <string name="record_step_tap">키 10개 정도를 잠깐씩 쉬면서 하나씩 누르세요.</string>
+    <string name="record_step_result">Keytone이 키 소리를 하나하나 찾아 내 소리로 만듭니다.</string>
+    <string name="record_privacy">마이크는 녹음할 때만 사용합니다. 녹음은 이 기기에만 저장됩니다.</string>
+    <string name="record_start">녹음 시작</string>
+    <string name="record_finish">끝내기</string>
+    <string name="record_again">다시 녹음</string>
+    <string name="record_listening">듣는 중… 키를 누르세요</string>
+    <string name="record_ready">소리가 준비되었습니다</string>
+    <string name="record_picture">키보드 이미지</string>
+    <string name="record_save">저장하고 사용</string>
+    <string name="record_default_name">내 키보드 %1$d</string>
+    <string name="record_no_hits">키 소리가 들리지 않았습니다. 휴대전화를 더 가까이 두고 더 세게 누르세요.</string>
+    <string name="record_failed">마이크를 사용할 수 없습니다. 마이크를 쓰는 다른 앱을 닫고 다시 시도하세요.</string>
+    <string name="record_save_failed">소리를 저장하지 못했습니다. 저장 공간을 확보하고 다시 시도하세요.</string>
+    <string name="record_denied">키보드를 녹음하려면 마이크 권한이 필요합니다.</string>
+    <string name="open_settings">설정 열기</string>
+    <plurals name="press_count">
+        <item quantity="other">키 입력 %d회</item>
+    </plurals>
+</resources>

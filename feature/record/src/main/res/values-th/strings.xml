@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">วางโทรศัพท์ไว้ข้างคีย์บอร์ดในที่เงียบ ๆ</string>
+    <string name="record_step_tap">กดประมาณ 10 ปุ่ม ทีละปุ่ม โดยเว้นช่วงสั้น ๆ ระหว่างปุ่ม</string>
+    <string name="record_step_result">Keytone จะหาเสียงกดแต่ละครั้งแล้วสร้างเป็นเสียงของคุณ</string>
+    <string name="record_privacy">ไมโครโฟนใช้เฉพาะตอนอัดเสียงเท่านั้น เสียงที่อัดจะอยู่ในอุปกรณ์นี้</string>
+    <string name="record_start">เริ่มอัดเสียง</string>
+    <string name="record_finish">เสร็จ</string>
+    <string name="record_again">อัดใหม่</string>
+    <string name="record_listening">กำลังฟัง… กดปุ่มได้เลย</string>
+    <string name="record_ready">เสียงของคุณพร้อมแล้ว</string>
+    <string name="record_picture">รูปคีย์บอร์ด</string>
+    <string name="record_save">บันทึกและใช้</string>
+    <string name="record_default_name">คีย์บอร์ดของฉัน %1$d</string>
+    <string name="record_no_hits">ไม่ได้ยินเสียงกดปุ่ม ขยับโทรศัพท์ให้ใกล้ขึ้นแล้วกดแรงขึ้น</string>
+    <string name="record_failed">ใช้ไมโครโฟนไม่ได้ ปิดแอปอื่นที่ใช้ไมโครโฟนอยู่แล้วลองอีกครั้ง</string>
+    <string name="record_save_failed">บันทึกเสียงไม่ได้ เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
+    <string name="record_denied">Keytone ต้องใช้ไมโครโฟนเพื่ออัดเสียงคีย์บอร์ดของคุณ</string>
+    <string name="open_settings">เปิดการตั้งค่า</string>
+    <plurals name="press_count">
+        <item quantity="other">กด %d ครั้ง</item>
+    </plurals>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">ブランド、名前、スイッチで検索</string>
+    <string name="no_keyboards">キーボードが見つかりません</string>
+    <string name="rename">名前を変更</string>
+    <string name="save">保存</string>
+    <string name="cancel">キャンセル</string>
+    <string name="delete_sound_title">「%1$s」を削除しますか？</string>
+    <string name="delete_sound_description">この録音は元に戻せません。</string>
+    <string name="record_summary">本物のキーボードを打鍵音に変えます。</string>
+    <string name="show_feed">1 つずつ表示</string>
+    <plurals name="switch_count">
+        <item quantity="other">スイッチ %d 種類</item>
+    </plurals>
+</resources>

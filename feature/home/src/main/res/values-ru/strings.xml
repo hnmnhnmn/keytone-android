@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Сменить</string>
+    <string name="setup">Настройка</string>
+    <string name="current_keyboard">Текущая клавиатура</string>
+    <string name="try_typing">Попробуйте</string>
+    <string name="sound">Звук</string>
+    <string name="typing_sounds">Звуки печати</string>
+    <string name="release_sounds">Звук отпускания клавиши</string>
+    <string name="muted_by_phone">Звук выключен: телефон в беззвучном режиме. Это можно изменить в настройках.</string>
+</resources>

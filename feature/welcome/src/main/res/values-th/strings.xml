@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">เริ่ม</string>
+    <string name="later">ไว้ทีหลัง</string>
+    <string name="onboarding_title">พิมพ์แล้วเสียงดี</string>
+    <string name="onboarding_description">ทุกการแตะเล่นเสียงสวิตช์แมคคานิคอลจริง ในทุกแอป</string>
+    <string name="skip">ข้าม</string>
+    <string name="next">ถัดไป</string>
+    <string name="onboarding_features_title">ปรับให้เป็นแบบคุณ</string>
+    <string name="feature_boards">คีย์บอร์ด %1$d แบบ</string>
+    <string name="feature_boards_description">ตั้งแต่ปุ่มแล็ปท็อปเสียงเบาไปจนถึงสวิตช์เสียงคลิกดัง</string>
+    <string name="feature_record">อัดเสียงของคุณเอง</string>
+    <string name="feature_record_description">เปลี่ยนคีย์บอร์ดบนโต๊ะให้เป็นเสียงพิมพ์</string>
+    <string name="feature_telex">Telex ภาษาเวียดนาม</string>
+    <string name="feature_telex_description">พิมพ์ภาษาเวียดนามและสลับภาษาด้วยปุ่มเดียว</string>
+    <string name="feature_background">เสียงพื้นหลัง</string>
+    <string name="feature_background_description">เสียงฝน เสียงคลื่น หรือโลไฟขณะคุณพิมพ์</string>
+    <string name="onboarding_setup_title">เปิดใช้คีย์บอร์ดของคุณ</string>
+    <string name="onboarding_page">หน้า %1$d จาก %2$d</string>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">Бренд, название или свитч</string>
+    <string name="no_keyboards">Клавиатуры не найдены</string>
+    <string name="rename">Переименовать</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete_sound_title">Удалить «%1$s»?</string>
+    <string name="delete_sound_description">Эту запись нельзя будет восстановить.</string>
+    <string name="record_summary">Превратите настоящую клавиатуру в звуки печати.</string>
+    <string name="show_feed">Показать лентой</string>
+    <plurals name="switch_count">
+        <item quantity="one">%d свитч</item>
+        <item quantity="few">%d свитча</item>
+        <item quantity="many">%d свитчей</item>
+        <item quantity="other">%d свитча</item>
+    </plurals>
+</resources>

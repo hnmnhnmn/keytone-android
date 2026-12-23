@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">Tastiere</string>
+    <string name="background">Sottofondo</string>
+    <string name="settings">Impostazioni</string>
+    <string name="back">Indietro</string>
+    <string name="listen">Ascolta</string>
+    <string name="stop">Ferma</string>
+    <string name="done">Fine</string>
+    <string name="setup_enable">1. Attiva Keytone</string>
+    <string name="setup_enable_description">Attiva Keytone nell’elenco delle tastiere.</string>
+    <string name="setup_enable_action">Attiva</string>
+    <string name="setup_select">2. Passa a Keytone</string>
+    <string name="setup_select_description">Scegli Keytone come tastiera in uso.</string>
+    <string name="setup_select_action">Scegli</string>
+    <string name="privacy_note">Quello che scrivi non lascia mai questo dispositivo. Vanno online solo i cuori e le recensioni che invii.</string>
+    <string name="try_placeholder">Scrivi qualcosa qui</string>
+    <string name="volume">Volume</string>
+    <string name="clear_search">Cancella ricerca</string>
+    <string name="follow_system">Come il sistema</string>
+    <string name="my_sounds">I miei suoni</string>
+    <string name="delete">Elimina</string>
+    <string name="sound_name">Nome</string>
+    <string name="record_title">Registra la tua tastiera</string>
+</resources>
