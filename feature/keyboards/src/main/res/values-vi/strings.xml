@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">Tìm theo hãng, tên hoặc switch</string>
+    <string name="no_keyboards">Không tìm thấy bàn phím nào</string>
+    <string name="rename">Đổi tên</string>
+    <string name="save">Lưu</string>
+    <string name="cancel">Hủy</string>
+    <string name="delete_sound_title">Xóa “%1$s”?</string>
+    <string name="delete_sound_description">Bản thu này sẽ không khôi phục được.</string>
+    <string name="record_summary">Biến bàn phím thật thành tiếng gõ.</string>
+    <string name="show_feed">Xem dạng lướt</string>
+    <plurals name="switch_count">
+        <item quantity="other">%d switch</item>
+    </plurals>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">None</string>
+    <string name="background_description">A quiet loop that plays under your typing.</string>
+    <string name="background_sound">Background sound</string>
+    <string name="only_while_typing">Only while typing</string>
+    <string name="only_while_typing_description">Fades out when you stop. When off, it plays while the keyboard is open.</string>
+    <string name="ambience_rain">Rain</string>
+    <string name="ambience_storm">Thunderstorm</string>
+    <string name="ambience_ocean">Ocean waves</string>
+    <string name="ambience_fire">Fireplace</string>
+    <string name="ambience_night">Night crickets</string>
+    <string name="ambience_train">Night train</string>
+    <string name="ambience_vinyl">Vinyl crackle</string>
+    <string name="ambience_beat">Lofi beat</string>
+    <string name="ambience_keys">Lofi piano</string>
+    <string name="ambience_guitar">Lofi guitar</string>
+    <string name="ambience_pad">Dreamy pads</string>
+</resources>

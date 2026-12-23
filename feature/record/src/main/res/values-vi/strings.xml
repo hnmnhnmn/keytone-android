@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Đặt điện thoại cạnh bàn phím, ở nơi yên tĩnh.</string>
+    <string name="record_step_tap">Gõ khoảng 10 phím, từng phím một, nghỉ một chút giữa các phím.</string>
+    <string name="record_step_result">Keytone tự tách từng tiếng gõ và tạo thành tiếng của bạn.</string>
+    <string name="record_privacy">Micro chỉ bật khi bạn ghi. Bản thu chỉ lưu trên máy này.</string>
+    <string name="record_start">Bắt đầu ghi</string>
+    <string name="record_finish">Xong</string>
+    <string name="record_again">Ghi lại</string>
+    <string name="record_listening">Đang nghe… hãy gõ phím</string>
+    <string name="record_ready">Tiếng của bạn đã sẵn sàng</string>
+    <string name="record_picture">Ảnh bàn phím</string>
+    <string name="record_save">Lưu và dùng</string>
+    <string name="record_default_name">Bàn phím của tôi %1$d</string>
+    <string name="record_no_hits">Không nghe thấy tiếng gõ nào. Hãy đặt máy gần hơn và gõ mạnh hơn.</string>
+    <string name="record_failed">Không dùng được micro. Hãy đóng ứng dụng khác đang dùng micro rồi thử lại.</string>
+    <string name="record_save_failed">Không lưu được tiếng này. Hãy giải phóng bộ nhớ rồi thử lại.</string>
+    <string name="record_denied">Keytone cần micro để ghi tiếng bàn phím.</string>
+    <string name="open_settings">Mở cài đặt</string>
+    <plurals name="press_count">
+        <item quantity="other">%d tiếng gõ</item>
+    </plurals>
+</resources>

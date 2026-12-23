@@ -1,0 +1,24 @@
+# Keytone
+
+Android keyboard (IME) with mechanical keyboard sounds. Kotlin, Compose, Hilt, multi-module. Rules: `AGENTS.md`. State: `HANDOFF.md`.
+
+Built on the shared base in `../android-product-base` (tag `v0.2.0-alpha01`), included by `settings.gradle.kts`. Never edit or copy its source.
+
+- `app/`: entry point, navigation, bottom bar, `MainViewModel`, Logger binding
+- `keyboard/`: IME service, layout, touch, Telex, `KeyboardView`, `KeyboardStyle`
+- `core/model`: settings, catalog, keyboard theme presets
+- `core/data`: settings and appearance repositories, sound catalog, community (Firebase)
+- `core/audio`: `SoundController`, `SoundEngine`, `SoundRenderer`, recording to bank
+- `core/ui`: `KeytoneTheme` (wraps `ProductBaseTheme`), shared components, `Motion.kt`
+- `feature/*`: one module per screen group, each with its own ViewModels; `feed` has the swipe feed, reviews and 3D board
+- From the base: `core:common`, `core:designsystem`, `core:datastore` (app theme, onboarding seen), `core:testing`, `feature:onboarding`
+
+Versions: `libs` is the base's catalog and must stay identical to it; Keytone's own go in `gradle/keytone.versions.toml`.
+3D boards: source in `board3d/`, `cd board3d && bun run build` to rebuild, `node board3d/check.mjs` to check designs.
+Strings: always in both `values` and `values-vi`.
+
+Commands
+- `scripts/check.sh [tasks]`: tests and debug build, prints PASS or FAIL
+- `scripts/check.sh :app:installFast`: R8 build signed with the debug key; use it to judge speed
+- `scripts/perf.sh "Bàn phím"`: start time and dropped frames on the phone
+- `scripts/ui.sh list|tap "<text>"|shot <name>`: drive the app over adb

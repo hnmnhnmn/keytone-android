@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Change</string>
+    <string name="setup">Set up</string>
+    <string name="current_keyboard">Current keyboard</string>
+    <string name="try_typing">Try it</string>
+    <string name="sound">Sound</string>
+    <string name="typing_sounds">Typing sounds</string>
+    <string name="release_sounds">Key release sound</string>
+    <string name="muted_by_phone">Muted while your phone is in silent mode. You can change this in Settings.</string>
+</resources>

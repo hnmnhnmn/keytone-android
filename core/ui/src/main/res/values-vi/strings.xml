@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="keyboards">Bàn phím</string>
+    <string name="background">Âm nền</string>
+    <string name="settings">Cài đặt</string>
+    <string name="back">Quay lại</string>
+    <string name="listen">Nghe thử</string>
+    <string name="stop">Dừng</string>
+    <string name="done">Xong</string>
+    <string name="setup_enable">1. Bật Keytone</string>
+    <string name="setup_enable_description">Bật Keytone trong danh sách bàn phím.</string>
+    <string name="setup_enable_action">Bật</string>
+    <string name="setup_select">2. Chuyển sang Keytone</string>
+    <string name="setup_select_description">Chọn Keytone làm bàn phím đang dùng.</string>
+    <string name="setup_select_action">Chọn</string>
+    <string name="privacy_note">Nội dung bạn gõ không rời khỏi máy này. Chỉ tim và đánh giá bạn gửi mới lên mạng.</string>
+    <string name="try_placeholder">Gõ gì đó vào đây</string>
+    <string name="volume">Âm lượng</string>
+    <string name="clear_search">Xóa tìm kiếm</string>
+    <string name="follow_system">Theo hệ thống</string>
+    <string name="my_sounds">Tiếng của tôi</string>
+    <string name="delete">Xóa</string>
+    <string name="sound_name">Tên</string>
+    <string name="record_title">Ghi tiếng bàn phím của bạn</string>
+</resources>

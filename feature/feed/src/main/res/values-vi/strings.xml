@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">Dành cho bạn</string>
+    <string name="liked">Đã thích</string>
+    <string name="liked_empty">Chưa có tiếng nào. Chạm vào tim ở một tiếng để lưu vào đây.</string>
+    <string name="show_grid">Xem dạng lưới</string>
+    <string name="like">Thả tim</string>
+    <string name="unlike">Bỏ tim</string>
+    <string name="reviews">Đánh giá</string>
+    <string name="use_sound">Dùng tiếng này</string>
+    <string name="in_use">Đang dùng</string>
+    <string name="reviews_empty">Chưa có đánh giá. Hãy là người đầu tiên.</string>
+    <string name="reviews_unavailable">Không tải được đánh giá. Kiểm tra mạng rồi thử lại.</string>
+    <string name="review_hint">Viết đánh giá ẩn danh</string>
+    <string name="review_send">Gửi</string>
+    <string name="review_failed">Chưa gửi được. Kiểm tra mạng rồi thử lại.</string>
+    <string name="review_yours">Bạn</string>
+    <string name="review_anonymous">Ẩn danh %1$d</string>
+    <string name="review_report">Báo cáo</string>
+    <string name="review_stars">%1$d trên 5 sao</string>
+    <string name="try_again">Thử lại</string>
+</resources>

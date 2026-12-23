@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="typing_english">English</string>
+    <string name="typing_vietnamese">Tiếng Việt</string>
+    <string name="key_shift">Shift</string>
+    <string name="key_backspace">Xóa</string>
+    <string name="key_space">Dấu cách</string>
+    <string name="key_language">Đổi giữa tiếng Anh và tiếng Việt</string>
+    <string name="key_letters">Chữ cái</string>
+    <string name="key_symbols">Ký hiệu</string>
+    <string name="key_enter">Xuống dòng</string>
+    <string name="key_go">Đi</string>
+    <string name="key_search">Tìm kiếm</string>
+    <string name="key_send">Gửi</string>
+    <string name="key_next">Tiếp</string>
+    <string name="key_done">Xong</string>
+</resources>

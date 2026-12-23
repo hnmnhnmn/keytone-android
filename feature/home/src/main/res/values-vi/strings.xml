@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change">Đổi</string>
+    <string name="setup">Thiết lập</string>
+    <string name="current_keyboard">Bàn phím đang dùng</string>
+    <string name="try_typing">Gõ thử</string>
+    <string name="sound">Âm thanh</string>
+    <string name="typing_sounds">Bật tiếng phím</string>
+    <string name="release_sounds">Tiếng khi nhả phím</string>
+    <string name="muted_by_phone">Đang tắt tiếng vì máy ở chế độ im lặng. Bạn có thể đổi trong Cài đặt.</string>
+</resources>

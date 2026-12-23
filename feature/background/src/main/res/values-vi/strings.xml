@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="none">Không</string>
+    <string name="background_description">Âm thanh nhẹ chạy nền khi bạn gõ.</string>
+    <string name="background_sound">Chọn âm nền</string>
+    <string name="only_while_typing">Chỉ khi gõ</string>
+    <string name="only_while_typing_description">Nhỏ dần khi bạn ngừng gõ. Nếu tắt, âm nền phát suốt khi bàn phím đang mở.</string>
+    <string name="ambience_rain">Tiếng mưa</string>
+    <string name="ambience_storm">Mưa giông</string>
+    <string name="ambience_ocean">Sóng biển</string>
+    <string name="ambience_fire">Lò sưởi</string>
+    <string name="ambience_night">Dế đêm</string>
+    <string name="ambience_train">Tàu đêm</string>
+    <string name="ambience_vinyl">Đĩa than</string>
+    <string name="ambience_beat">Nhịp lofi</string>
+    <string name="ambience_keys">Piano lofi</string>
+    <string name="ambience_guitar">Guitar lofi</string>
+    <string name="ambience_pad">Nền mơ màng</string>
+</resources>

@@ -1,0 +1,11 @@
+{
+  "name": "keytone-board3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun build src/main.js --minify --format=iife --target=browser --outfile=../feature/feed/src/main/assets/board3d/board3d.js"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  }
+}

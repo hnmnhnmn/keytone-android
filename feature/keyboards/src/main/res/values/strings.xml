@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_keyboards">Search by brand, name or switch</string>
+    <string name="no_keyboards">No keyboards found</string>
+    <string name="rename">Rename</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_sound_title">Delete “%1$s”?</string>
+    <string name="delete_sound_description">This recording can’t be recovered.</string>
+    <string name="record_summary">Turn a real keyboard into typing sounds.</string>
+    <string name="show_feed">Show as feed</string>
+    <plurals name="switch_count">
+        <item quantity="one">%d switch</item>
+        <item quantity="other">%d switches</item>
+    </plurals>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="start">Start</string>
+    <string name="later">Not now</string>
+    <string name="onboarding_title">Make typing sound good</string>
+    <string name="onboarding_description">Every tap plays a recorded mechanical switch, in any app.</string>
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="onboarding_features_title">Make it yours</string>
+    <string name="feature_boards">%1$d keyboards</string>
+    <string name="feature_boards_description">From quiet laptop keys to loud clicky switches.</string>
+    <string name="feature_record">Record your own</string>
+    <string name="feature_record_description">Turn the keyboard on your desk into typing sounds.</string>
+    <string name="feature_telex">Vietnamese Telex</string>
+    <string name="feature_telex_description">Type Vietnamese and switch languages with one key.</string>
+    <string name="feature_background">Background sounds</string>
+    <string name="feature_background_description">Rain, waves or lofi under your typing.</string>
+    <string name="onboarding_setup_title">Turn on your keyboard</string>
+    <string name="onboarding_page">Page %1$d of %2$d</string>
+</resources>

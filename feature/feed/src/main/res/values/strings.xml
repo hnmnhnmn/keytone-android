@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="for_you">For you</string>
+    <string name="liked">Liked</string>
+    <string name="liked_empty">No liked sounds yet. Tap the heart on a sound to keep it here.</string>
+    <string name="show_grid">Show as grid</string>
+    <string name="like">Like</string>
+    <string name="unlike">Unlike</string>
+    <string name="reviews">Reviews</string>
+    <string name="use_sound">Use this sound</string>
+    <string name="in_use">In use</string>
+    <string name="reviews_empty">No reviews yet. Be the first.</string>
+    <string name="reviews_unavailable">Couldn’t load reviews. Check your connection and try again.</string>
+    <string name="review_hint">Write an anonymous review</string>
+    <string name="review_send">Send</string>
+    <string name="review_failed">Couldn’t send. Check your connection and try again.</string>
+    <string name="review_yours">You</string>
+    <string name="review_anonymous">Anonymous %1$d</string>
+    <string name="review_report">Report</string>
+    <string name="review_stars">%1$d of 5 stars</string>
+    <string name="try_again">Try again</string>
+</resources>

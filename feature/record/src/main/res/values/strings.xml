@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="record_step_place">Put your phone next to a keyboard, somewhere quiet.</string>
+    <string name="record_step_tap">Press about 10 keys one at a time, with a short pause between them.</string>
+    <string name="record_step_result">Keytone finds each key press and makes your sound.</string>
+    <string name="record_privacy">The microphone is only used while you record. Recordings stay on this device.</string>
+    <string name="record_start">Start recording</string>
+    <string name="record_finish">Finish</string>
+    <string name="record_again">Record again</string>
+    <string name="record_listening">Listening… press your keys</string>
+    <string name="record_ready">Your sound is ready</string>
+    <string name="record_picture">Keyboard picture</string>
+    <string name="record_save">Save and use</string>
+    <string name="record_default_name">My keyboard %1$d</string>
+    <string name="record_no_hits">No key presses were heard. Move the phone closer and press harder.</string>
+    <string name="record_failed">Couldn’t use the microphone. Close other apps that are using it and try again.</string>
+    <string name="record_save_failed">Couldn’t save the sound. Free up some storage and try again.</string>
+    <string name="record_denied">Keytone needs the microphone to record your keyboard.</string>
+    <string name="open_settings">Open settings</string>
+    <plurals name="press_count">
+        <item quantity="one">%d key press</item>
+        <item quantity="other">%d key presses</item>
+    </plurals>
+</resources>
