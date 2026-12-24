@@ -1,0 +1,16 @@
+Keytone
+Copyright 2026 Nguyen Van Huy
+
+The Apache License 2.0 in LICENSE covers the source code of this project.
+
+It does not cover the following files, which belong to their owners:
+- Key sounds in sounds/audio and core/data/src/main/assets/audio. Their
+  sources are listed in core/data/src/main/assets/catalog.json. The 13
+  kbsim sounds (kbs-*) are under the MIT license, see
+  feature/preferences/src/main/assets/licenses/kbsim.md.
+- Keyboard pictures in core/data/src/main/assets/previews.
+- Fonts in core/ui/src/main/res/font.
+- Three.js, bundled in the built 3D scripts, under the MIT license, see
+  feature/preferences/src/main/assets/licenses/three.txt.
+
+Keyboard names and brands belong to their owners.
