@@ -8,9 +8,9 @@ Built on the shared base in `../android-product-base` (tag `v0.2.0-alpha01`), in
 - `keyboard/`: IME service, layout, touch, Telex, `KeyboardView`, `KeyboardStyle`
 - `core/model`: settings, catalog, keyboard theme presets
 - `core/data`: settings and appearance repositories, sound catalog, community (Firebase)
-- `core/audio`: `SoundController`, `SoundEngine`, `SoundRenderer`, recording to bank
+- `core/audio`: `SoundController`, `SoundEngine`, `SoundRenderer`, recording to bank, `BuildSound`/`BuildAcoustics` (parts to bank)
 - `core/ui`: `KeytoneTheme` (wraps `ProductBaseTheme`), shared components, `Motion.kt`
-- `feature/*`: one module per screen group, each with its own ViewModels; `feed` has the swipe feed, reviews and 3D board
+- `feature/*`: one module per screen group, each with its own ViewModels; `feed` has the swipe feed, reviews and 3D board; `builds` has the Community tab and the keyboard builder
 - From the base: `core:common`, `core:designsystem`, `core:datastore` (app theme, onboarding seen), `core:testing`, `feature:onboarding`
 
 Versions: `libs` is the base's catalog and must stay identical to it; Keytone's own go in `gradle/keytone.versions.toml`.

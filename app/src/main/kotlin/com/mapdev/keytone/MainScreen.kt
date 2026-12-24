@@ -23,6 +23,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.mapdev.keytone.core.ui.components.smoothSpring
 import com.mapdev.keytone.feature.background.BackgroundScreen
+import com.mapdev.keytone.feature.builds.CommunityScreen
 import com.mapdev.keytone.feature.feed.FeedScreen
 import com.mapdev.keytone.feature.home.HomeScreen
 import com.mapdev.keytone.feature.keyboards.KeyboardsScreen
@@ -106,6 +107,16 @@ fun MainScreen(
                 }
                 entry<MainRoute.Background> {
                     BackgroundScreen(contentPadding = contentPadding)
+                }
+                entry<MainRoute.Community> {
+                    CommunityScreen(
+                        contentPadding = contentPadding,
+                        onNewBuild = { onNavigate(AppRoute.Build()) },
+                        onEditSound = { onNavigate(AppRoute.Build(soundId = it)) },
+                        onOpenBuild = {
+                            onNavigate(AppRoute.Build(code = it.build.toCode(), name = it.name))
+                        },
+                    )
                 }
                 entry<MainRoute.Settings> {
                     SettingsScreen(

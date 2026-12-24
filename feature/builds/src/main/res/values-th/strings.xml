@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">ประกอบคีย์บอร์ด</string>
+    <string name="build_description">เลือกชิ้นส่วนแล้วฟังเสียงเมื่อประกอบกัน</string>
+    <string name="build_paste">วางบิลด์ที่แชร์มา</string>
+    <string name="build_paste_failed">ไม่มีบิลด์ในคลิปบอร์ด</string>
+    <string name="my_builds">บิลด์ของฉัน</string>
+    <string name="build_recipes">บิลด์สำเร็จรูป</string>
+    <string name="community_builds">จากชุมชน</string>
+    <string name="community_empty">ยังไม่มีบิลด์ มาเผยแพร่เป็นคนแรกกัน</string>
+    <string name="community_failed">โหลดบิลด์จากชุมชนไม่ได้</string>
+    <string name="community_change_failed">ส่งการเปลี่ยนแปลงไม่สำเร็จ</string>
+    <string name="try_again">ลองอีกครั้ง</string>
+    <string name="build_report">รายงานและซ่อน</string>
+    <string name="part_switch">สวิตช์</string>
+    <string name="part_keycap">คีย์แคป</string>
+    <string name="part_case">เคส</string>
+    <string name="part_plate">เพลต</string>
+    <string name="part_mount">การยึดเพลต</string>
+    <string name="part_foam">โฟม</string>
+    <string name="part_lube">หล่อลื่น</string>
+    <string name="equalizer">อีควอไลเซอร์</string>
+    <string name="tone_low">เสียงต่ำ</string>
+    <string name="tone_mid">เสียงกลาง</string>
+    <string name="tone_high">เสียงสูง</string>
+    <string name="sound_character">ศูนย์กลางที่ %1$d Hz จางหายใน %2$d ms</string>
+    <string name="assemble">ประกอบ</string>
+    <string name="take_apart">แยกชิ้นส่วน</string>
+    <string name="build_default_name">บิลด์ของฉัน</string>
+    <string name="build_save">บันทึกและใช้</string>
+    <string name="build_save_failed">บันทึกบิลด์ไม่ได้</string>
+    <string name="build_share">แชร์</string>
+    <string name="build_share_text">บิลด์ Keytone ของฉัน: %1$s\nคัดลอกข้อความนี้ แล้วเลือก “วางบิลด์ที่แชร์มา” ใน Keytone\n%2$s</string>
+    <string name="build_publish">เผยแพร่</string>
+    <string name="build_publish_note">ทุกคนเห็นชื่อและชิ้นส่วนได้ อย่าใส่ข้อมูลส่วนตัวในชื่อ</string>
+    <string name="build_published">เผยแพร่แล้ว</string>
+    <string name="build_publish_failed">ยังเผยแพร่ไม่ได้ในขณะนี้</string>
+    <string name="build_model_note">จำลองจากเสียงสวิตช์จริงและฟิสิกส์ของแต่ละชิ้นส่วน คีย์บอร์ดจริงอาจให้เสียงต่างไป</string>
+    <string name="material_plastic">พลาสติก</string>
+    <string name="material_acrylic">อะคริลิก</string>
+    <string name="material_wood">ไม้</string>
+    <string name="material_aluminium">อะลูมิเนียม</string>
+    <string name="material_brass">ทองเหลือง</string>
+    <string name="material_steel">เหล็กกล้า</string>
+    <string name="material_carbon">คาร์บอนไฟเบอร์</string>
+    <string name="material_ceramic">เซรามิก</string>
+</resources>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">Montar un teclado</string>
+    <string name="build_description">Elige las piezas y escucha cómo suenan juntas</string>
+    <string name="build_paste">Pegar un montaje compartido</string>
+    <string name="build_paste_failed">No hay ningún montaje en el portapapeles</string>
+    <string name="my_builds">Mis montajes</string>
+    <string name="build_recipes">Montajes listos</string>
+    <string name="community_builds">De la comunidad</string>
+    <string name="community_empty">Aún no hay montajes. Publica el primero.</string>
+    <string name="community_failed">No se pueden cargar los montajes de la comunidad</string>
+    <string name="community_change_failed">No se envió el cambio</string>
+    <string name="try_again">Reintentar</string>
+    <string name="build_report">Denunciar y ocultar</string>
+    <string name="part_switch">Switches</string>
+    <string name="part_keycap">Teclas</string>
+    <string name="part_case">Carcasa</string>
+    <string name="part_plate">Placa</string>
+    <string name="part_mount">Montaje</string>
+    <string name="part_foam">Espuma</string>
+    <string name="part_lube">Lubricante</string>
+    <string name="equalizer">Ecualizador</string>
+    <string name="tone_low">Graves</string>
+    <string name="tone_mid">Medios</string>
+    <string name="tone_high">Agudos</string>
+    <string name="sound_character">Centro en %1$d Hz, se apaga en %2$d ms</string>
+    <string name="assemble">Montar</string>
+    <string name="take_apart">Desmontar</string>
+    <string name="build_default_name">Mi montaje</string>
+    <string name="build_save">Guardar y usar</string>
+    <string name="build_save_failed">No se puede guardar el montaje</string>
+    <string name="build_share">Compartir</string>
+    <string name="build_share_text">Mi montaje de Keytone: %1$s\nCopia este mensaje y elige «Pegar un montaje compartido» en Keytone.\n%2$s</string>
+    <string name="build_publish">Publicar</string>
+    <string name="build_publish_note">Todos pueden ver el nombre y las piezas. No pongas datos personales en el nombre.</string>
+    <string name="build_published">Publicado</string>
+    <string name="build_publish_failed">No se puede publicar ahora</string>
+    <string name="build_model_note">Simulado con grabaciones reales de switches y la física de cada pieza. Un teclado real puede sonar distinto.</string>
+    <string name="material_plastic">Plástico</string>
+    <string name="material_acrylic">Acrílico</string>
+    <string name="material_wood">Madera</string>
+    <string name="material_aluminium">Aluminio</string>
+    <string name="material_brass">Latón</string>
+    <string name="material_steel">Acero</string>
+    <string name="material_carbon">Fibra de carbono</string>
+    <string name="material_ceramic">Cerámica</string>
+</resources>

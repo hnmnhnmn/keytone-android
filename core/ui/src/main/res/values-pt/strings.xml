@@ -2,6 +2,7 @@
 <resources>
     <string name="keyboards">Teclados</string>
     <string name="background">Fundo</string>
+    <string name="community">Comunidade</string>
     <string name="settings">Configurações</string>
     <string name="back">Voltar</string>
     <string name="listen">Ouvir</string>
@@ -13,7 +14,7 @@
     <string name="setup_select">2. Mude para o Keytone</string>
     <string name="setup_select_description">Escolha o Keytone como teclado atual.</string>
     <string name="setup_select_action">Escolher</string>
-    <string name="privacy_note">O que você digita nunca sai deste aparelho. Só as curtidas e avaliações que você envia vão para a internet.</string>
+    <string name="privacy_note">O que você digita nunca sai deste aparelho. Só as curtidas, avaliações e montagens que você envia vão para a internet.</string>
     <string name="try_placeholder">Digite algo aqui</string>
     <string name="volume">Volume</string>
     <string name="clear_search">Limpar pesquisa</string>

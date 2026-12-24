@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">Lắp bàn phím</string>
+    <string name="build_description">Chọn linh kiện và nghe chúng kêu ra sao khi ghép lại</string>
+    <string name="build_paste">Dán bản build được chia sẻ</string>
+    <string name="build_paste_failed">Bộ nhớ tạm không có bản build nào</string>
+    <string name="my_builds">Bản build của tôi</string>
+    <string name="build_recipes">Bản build có sẵn</string>
+    <string name="community_builds">Từ cộng đồng</string>
+    <string name="community_empty">Chưa có bản build nào. Hãy đăng bản đầu tiên.</string>
+    <string name="community_failed">Không tải được bản build cộng đồng</string>
+    <string name="community_change_failed">Chưa gửi được thay đổi</string>
+    <string name="try_again">Thử lại</string>
+    <string name="build_report">Báo cáo và ẩn</string>
+    <string name="part_switch">Switch</string>
+    <string name="part_keycap">Keycap</string>
+    <string name="part_case">Vỏ case</string>
+    <string name="part_plate">Plate</string>
+    <string name="part_mount">Kiểu mount</string>
+    <string name="part_foam">Foam</string>
+    <string name="part_lube">Lube</string>
+    <string name="equalizer">Chỉnh EQ</string>
+    <string name="tone_low">Trầm</string>
+    <string name="tone_mid">Trung</string>
+    <string name="tone_high">Cao</string>
+    <string name="sound_character">Trọng tâm %1$d Hz, tắt sau %2$d ms</string>
+    <string name="assemble">Lắp ráp</string>
+    <string name="take_apart">Tháo rời</string>
+    <string name="build_default_name">Bản build của tôi</string>
+    <string name="build_save">Lưu và dùng</string>
+    <string name="build_save_failed">Không lưu được bản build</string>
+    <string name="build_share">Chia sẻ</string>
+    <string name="build_share_text">Bản build Keytone của mình: %1$s\nChép tin nhắn này rồi chọn “Dán bản build được chia sẻ” trong Keytone.\n%2$s</string>
+    <string name="build_publish">Đăng</string>
+    <string name="build_publish_note">Mọi người đều thấy tên và linh kiện. Đừng ghi thông tin cá nhân vào tên.</string>
+    <string name="build_published">Đã đăng</string>
+    <string name="build_publish_failed">Hiện chưa đăng được</string>
+    <string name="build_model_note">Mô phỏng từ bản thu switch thật và tính chất vật lý của từng linh kiện. Bàn phím thật có thể nghe khác.</string>
+    <string name="material_plastic">Nhựa</string>
+    <string name="material_acrylic">Acrylic</string>
+    <string name="material_wood">Gỗ</string>
+    <string name="material_aluminium">Nhôm</string>
+    <string name="material_brass">Đồng thau</string>
+    <string name="material_steel">Thép</string>
+    <string name="material_carbon">Sợi carbon</string>
+    <string name="material_ceramic">Gốm</string>
+</resources>

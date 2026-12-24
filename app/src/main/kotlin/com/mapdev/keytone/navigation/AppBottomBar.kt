@@ -60,10 +60,11 @@ private val tabs = listOf(
     BottomTab(MainRoute.Home, R.string.home, R.drawable.ic_nav_home),
     BottomTab(MainRoute.Keyboards, UiR.string.keyboards, R.drawable.ic_nav_keyboard),
     BottomTab(MainRoute.Background, UiR.string.background, R.drawable.ic_nav_wave),
+    BottomTab(MainRoute.Community, UiR.string.community, R.drawable.ic_nav_community),
     BottomTab(MainRoute.Settings, UiR.string.settings, R.drawable.ic_nav_setting),
 )
 
-private val ToolbarTabWidth = 64.dp
+private val ToolbarTabWidth = 52.dp
 private val ToolbarTabHeight = 50.dp
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
@@ -196,7 +197,7 @@ private fun CompactToolbarTab(
             pressedShape = CircleShape,
             checkedShape = CircleShape,
         ),
-        contentPadding = PaddingValues(horizontal = 20.dp),
+        contentPadding = PaddingValues(horizontal = 14.dp),
         modifier = Modifier
             .width(ToolbarTabWidth)
             .height(ToolbarTabHeight),

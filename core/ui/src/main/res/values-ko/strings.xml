@@ -2,6 +2,7 @@
 <resources>
     <string name="keyboards">키보드</string>
     <string name="background">배경음</string>
+    <string name="community">커뮤니티</string>
     <string name="settings">설정</string>
     <string name="back">뒤로</string>
     <string name="listen">듣기</string>
@@ -13,7 +14,7 @@
     <string name="setup_select">2. Keytone으로 전환</string>
     <string name="setup_select_description">Keytone을 현재 키보드로 선택하세요.</string>
     <string name="setup_select_action">선택</string>
-    <string name="privacy_note">입력한 내용은 이 기기 밖으로 나가지 않습니다. 직접 보낸 하트와 리뷰만 온라인에 올라갑니다.</string>
+    <string name="privacy_note">입력한 내용은 이 기기 밖으로 나가지 않습니다. 직접 보낸 하트, 리뷰, 빌드만 온라인에 올라갑니다.</string>
     <string name="try_placeholder">여기에 입력해 보세요</string>
     <string name="volume">음량</string>
     <string name="clear_search">검색어 지우기</string>

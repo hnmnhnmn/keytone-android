@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">키보드 조립하기</string>
+    <string name="build_description">부품을 골라 함께 내는 소리를 들어 보세요</string>
+    <string name="build_paste">공유받은 빌드 붙여넣기</string>
+    <string name="build_paste_failed">클립보드에 빌드가 없습니다</string>
+    <string name="my_builds">내 빌드</string>
+    <string name="build_recipes">추천 빌드</string>
+    <string name="community_builds">커뮤니티 빌드</string>
+    <string name="community_empty">아직 빌드가 없습니다. 첫 빌드를 올려 보세요.</string>
+    <string name="community_failed">커뮤니티 빌드를 불러올 수 없습니다</string>
+    <string name="community_change_failed">변경 사항을 보내지 못했습니다</string>
+    <string name="try_again">다시 시도</string>
+    <string name="build_report">신고하고 숨기기</string>
+    <string name="part_switch">스위치</string>
+    <string name="part_keycap">키캡</string>
+    <string name="part_case">케이스</string>
+    <string name="part_plate">보강판</string>
+    <string name="part_mount">마운트 방식</string>
+    <string name="part_foam">폼</string>
+    <string name="part_lube">윤활</string>
+    <string name="equalizer">이퀄라이저</string>
+    <string name="tone_low">저음</string>
+    <string name="tone_mid">중음</string>
+    <string name="tone_high">고음</string>
+    <string name="sound_character">중심 %1$d Hz, %2$d ms 동안 감쇠</string>
+    <string name="assemble">조립</string>
+    <string name="take_apart">분해</string>
+    <string name="build_default_name">내 빌드</string>
+    <string name="build_save">저장하고 사용</string>
+    <string name="build_save_failed">빌드를 저장할 수 없습니다</string>
+    <string name="build_share">공유</string>
+    <string name="build_share_text">내 Keytone 빌드: %1$s\n이 메시지를 복사한 뒤 Keytone에서 “공유받은 빌드 붙여넣기”를 선택하세요.\n%2$s</string>
+    <string name="build_publish">게시</string>
+    <string name="build_publish_note">이름과 부품은 모두에게 공개됩니다. 이름에 개인 정보를 넣지 마세요.</string>
+    <string name="build_published">게시했습니다</string>
+    <string name="build_publish_failed">지금은 게시할 수 없습니다</string>
+    <string name="build_model_note">실제 스위치 녹음과 부품의 물리 특성으로 시뮬레이션했습니다. 실제 키보드 소리와 다를 수 있습니다.</string>
+    <string name="material_plastic">플라스틱</string>
+    <string name="material_acrylic">아크릴</string>
+    <string name="material_wood">나무</string>
+    <string name="material_aluminium">알루미늄</string>
+    <string name="material_brass">황동</string>
+    <string name="material_steel">스틸</string>
+    <string name="material_carbon">카본</string>
+    <string name="material_ceramic">세라믹</string>
+</resources>

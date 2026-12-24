@@ -1,5 +1,6 @@
 package com.mapdev.keytone
 
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -67,6 +68,32 @@ class ScreensTest {
         rule.onNodeWithContentDescription("Back").performClick()
         openTab("Background")
         capture("4-background")
+        openTab("Community")
+        waitFor("Deep Thock")
+        capture("9-community")
+        rule.onNodeWithText("Deep Thock").performClick()
+        waitFor("Take apart")
+        rule.waitUntil(20_000) {
+            rule.onAllNodes(hasContentDescription("Centered at", substring = true))
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        capture("9-build")
+        rule.onNodeWithText("Take apart").performClick()
+        waitFor("Assemble")
+        capture("9-build-apart")
+        val reading = hasContentDescription("Centered at", substring = true)
+        fun character() = rule.onAllNodes(reading).fetchSemanticsNodes().firstOrNull()
+            ?.config?.get(SemanticsProperties.ContentDescription)
+        val before = character()
+        rule.onNodeWithText("Assemble").performClick()
+        rule.onNodeWithText("Wood").performScrollTo().performClick()
+        rule.waitUntil(20_000) { character().let { it != null && it != before } }
+        capture("9-build-parts")
+        rule.onNodeWithText("Save and use").performScrollTo()
+        capture("9-build-save")
+        rule.onNodeWithText("Save and use").performClick()
+        waitFor("My builds")
+        capture("9-community-saved")
         openTab("Settings")
         capture("5-settings")
         rule.onNodeWithText("Appearance").performScrollTo().performClick()

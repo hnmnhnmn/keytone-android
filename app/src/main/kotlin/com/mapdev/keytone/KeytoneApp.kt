@@ -21,6 +21,7 @@ import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.ui.NavDisplay
 import com.mapdev.keytone.core.ui.components.smoothSpring
+import com.mapdev.keytone.feature.builds.BuildScreen
 import com.mapdev.keytone.feature.preferences.AppearanceScreen
 import com.mapdev.keytone.feature.preferences.CreditsScreen
 import com.mapdev.keytone.feature.preferences.KeyboardThemeScreen
@@ -38,6 +39,7 @@ private fun popTransition() =
 @Composable
 fun KeytoneApp(viewModel: MainViewModel) {
     val onboardingCompleted by viewModel.onboardingCompleted.collectAsStateWithLifecycle()
+    val sharedBuild by viewModel.sharedBuild.collectAsStateWithLifecycle()
     val backStack = rememberNavBackStack(AppRoute.Main)
     val goBack: () -> Unit = {
         if (backStack.size > 1) backStack.removeLastOrNull()
@@ -49,6 +51,14 @@ fun KeytoneApp(viewModel: MainViewModel) {
             true -> backStack.removeAll { it is AppRoute.Onboarding }
             null -> Unit
         }
+    }
+
+    LaunchedEffect(onboardingCompleted, sharedBuild) {
+        val shared = sharedBuild ?: return@LaunchedEffect
+        if (onboardingCompleted != true) return@LaunchedEffect
+        backStack.removeAll { it is AppRoute.Build }
+        backStack.add(AppRoute.Build(code = shared.build.toCode(), name = shared.name))
+        viewModel.onLinkOpened()
     }
 
     NavDisplay(
@@ -69,6 +79,14 @@ fun KeytoneApp(viewModel: MainViewModel) {
             }
             entry<AppRoute.Record> {
                 RecordScreen(onBack = goBack)
+            }
+            entry<AppRoute.Build> { route ->
+                BuildScreen(
+                    soundId = route.soundId,
+                    code = route.code,
+                    name = route.name,
+                    onBack = goBack,
+                )
             }
             entry<AppRoute.Appearance> {
                 AppearanceScreen(onBack = goBack)

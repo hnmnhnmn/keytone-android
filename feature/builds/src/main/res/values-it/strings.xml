@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">Assembla una tastiera</string>
+    <string name="build_description">Scegli i componenti e ascolta come suonano insieme</string>
+    <string name="build_paste">Incolla una build condivisa</string>
+    <string name="build_paste_failed">Nessuna build negli appunti</string>
+    <string name="my_builds">Le mie build</string>
+    <string name="build_recipes">Build pronte</string>
+    <string name="community_builds">Dalla community</string>
+    <string name="community_empty">Ancora nessuna build. Pubblica la prima.</string>
+    <string name="community_failed">Impossibile caricare le build della community</string>
+    <string name="community_change_failed">La modifica non è stata inviata</string>
+    <string name="try_again">Riprova</string>
+    <string name="build_report">Segnala e nascondi</string>
+    <string name="part_switch">Switch</string>
+    <string name="part_keycap">Keycap</string>
+    <string name="part_case">Case</string>
+    <string name="part_plate">Plate</string>
+    <string name="part_mount">Montaggio</string>
+    <string name="part_foam">Foam</string>
+    <string name="part_lube">Lubrificante</string>
+    <string name="equalizer">Equalizzatore</string>
+    <string name="tone_low">Bassi</string>
+    <string name="tone_mid">Medi</string>
+    <string name="tone_high">Alti</string>
+    <string name="sound_character">Centrato a %1$d Hz, svanisce in %2$d ms</string>
+    <string name="assemble">Assembla</string>
+    <string name="take_apart">Smonta</string>
+    <string name="build_default_name">La mia build</string>
+    <string name="build_save">Salva e usa</string>
+    <string name="build_save_failed">Impossibile salvare la build</string>
+    <string name="build_share">Condividi</string>
+    <string name="build_share_text">La mia build Keytone: %1$s\nCopia questo messaggio, poi scegli “Incolla una build condivisa” in Keytone.\n%2$s</string>
+    <string name="build_publish">Pubblica</string>
+    <string name="build_publish_note">Tutti possono vedere il nome e i componenti. Non inserire dati personali nel nome.</string>
+    <string name="build_published">Pubblicata</string>
+    <string name="build_publish_failed">Impossibile pubblicare ora</string>
+    <string name="build_model_note">Simulato da registrazioni reali e dalla fisica dei componenti. Una tastiera vera può suonare diversamente.</string>
+    <string name="material_plastic">Plastica</string>
+    <string name="material_acrylic">Acrilico</string>
+    <string name="material_wood">Legno</string>
+    <string name="material_aluminium">Alluminio</string>
+    <string name="material_brass">Ottone</string>
+    <string name="material_steel">Acciaio</string>
+    <string name="material_carbon">Fibra di carbonio</string>
+    <string name="material_ceramic">Ceramica</string>
+</resources>

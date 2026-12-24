@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">Klavye kur</string>
+    <string name="build_description">Parçaları seç ve birlikte nasıl ses verdiklerini dinle</string>
+    <string name="build_paste">Paylaşılan kurulumu yapıştır</string>
+    <string name="build_paste_failed">Panoda kurulum yok</string>
+    <string name="my_builds">Kurulumlarım</string>
+    <string name="build_recipes">Hazır kurulumlar</string>
+    <string name="community_builds">Topluluktan</string>
+    <string name="community_empty">Henüz kurulum yok. İlkini sen yayınla.</string>
+    <string name="community_failed">Topluluk kurulumları yüklenemiyor</string>
+    <string name="community_change_failed">Değişiklik gönderilemedi</string>
+    <string name="try_again">Tekrar dene</string>
+    <string name="build_report">Bildir ve gizle</string>
+    <string name="part_switch">Switchler</string>
+    <string name="part_keycap">Tuş kapakları</string>
+    <string name="part_case">Kasa</string>
+    <string name="part_plate">Plaka</string>
+    <string name="part_mount">Montaj</string>
+    <string name="part_foam">Köpük</string>
+    <string name="part_lube">Yağlama</string>
+    <string name="equalizer">Ekolayzer</string>
+    <string name="tone_low">Bas</string>
+    <string name="tone_mid">Orta</string>
+    <string name="tone_high">Tiz</string>
+    <string name="sound_character">Merkezi %1$d Hz, %2$d ms içinde söner</string>
+    <string name="assemble">Birleştir</string>
+    <string name="take_apart">Sök</string>
+    <string name="build_default_name">Kurulumum</string>
+    <string name="build_save">Kaydet ve kullan</string>
+    <string name="build_save_failed">Kurulum kaydedilemiyor</string>
+    <string name="build_share">Paylaş</string>
+    <string name="build_share_text">Keytone kurulumum: %1$s\nBu mesajı kopyala, sonra Keytone’da “Paylaşılan kurulumu yapıştır”ı seç.\n%2$s</string>
+    <string name="build_publish">Yayınla</string>
+    <string name="build_publish_note">Adı ve parçaları herkes görebilir. Ada kişisel bilgi yazma.</string>
+    <string name="build_published">Yayınlandı</string>
+    <string name="build_publish_failed">Şu anda yayınlanamıyor</string>
+    <string name="build_model_note">Gerçek switch kayıtlarından ve parçaların fiziğinden simüle edilir. Gerçek klavye farklı ses verebilir.</string>
+    <string name="material_plastic">Plastik</string>
+    <string name="material_acrylic">Akrilik</string>
+    <string name="material_wood">Ahşap</string>
+    <string name="material_aluminium">Alüminyum</string>
+    <string name="material_brass">Pirinç</string>
+    <string name="material_steel">Çelik</string>
+    <string name="material_carbon">Karbon fiber</string>
+    <string name="material_ceramic">Seramik</string>
+</resources>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">Build a keyboard</string>
+    <string name="build_description">Choose the parts and hear how they sound together</string>
+    <string name="build_paste">Paste a shared build</string>
+    <string name="build_paste_failed">There is no build on the clipboard</string>
+    <string name="my_builds">My builds</string>
+    <string name="build_recipes">Ready-made builds</string>
+    <string name="community_builds">From the community</string>
+    <string name="community_empty">No builds yet. Publish the first one.</string>
+    <string name="community_failed">Cannot load community builds</string>
+    <string name="community_change_failed">The change was not sent</string>
+    <string name="try_again">Try again</string>
+    <string name="build_report">Report and hide</string>
+    <string name="part_switch">Switches</string>
+    <string name="part_keycap">Keycaps</string>
+    <string name="part_case">Case</string>
+    <string name="part_plate">Plate</string>
+    <string name="part_mount">Mounting</string>
+    <string name="part_foam">Foam</string>
+    <string name="part_lube">Lube</string>
+    <string name="equalizer">Equalizer</string>
+    <string name="tone_low">Low</string>
+    <string name="tone_mid">Mid</string>
+    <string name="tone_high">High</string>
+    <string name="sound_character">Centered at %1$d Hz, fades in %2$d ms</string>
+    <string name="assemble">Assemble</string>
+    <string name="take_apart">Take apart</string>
+    <string name="build_default_name">My build</string>
+    <string name="build_save">Save and use</string>
+    <string name="build_save_failed">Cannot save the build</string>
+    <string name="build_share">Share</string>
+    <string name="build_share_text">My Keytone build: %1$s\nCopy this message, then choose “Paste a shared build” in Keytone.\n%2$s</string>
+    <string name="build_publish">Publish</string>
+    <string name="build_publish_note">Everyone can see the name and the parts. Do not put personal details in the name.</string>
+    <string name="build_published">Published</string>
+    <string name="build_publish_failed">Cannot publish right now</string>
+    <string name="build_model_note">Simulated from real switch recordings and the physics of each part. A real keyboard may sound different.</string>
+    <string name="material_plastic">Plastic</string>
+    <string name="material_acrylic">Acrylic</string>
+    <string name="material_wood">Wood</string>
+    <string name="material_aluminium">Aluminum</string>
+    <string name="material_brass">Brass</string>
+    <string name="material_steel">Steel</string>
+    <string name="material_carbon">Carbon fiber</string>
+    <string name="material_ceramic">Ceramic</string>
+    <string name="material_polycarbonate" translatable="false">Polycarbonate</string>
+    <string name="material_pom" translatable="false">POM</string>
+    <string name="material_fr4" translatable="false">FR4</string>
+    <string name="mount_tray" translatable="false">Tray</string>
+    <string name="mount_top" translatable="false">Top</string>
+    <string name="mount_gasket" translatable="false">Gasket</string>
+    <string name="keycap_abs_cherry" translatable="false">ABS Cherry</string>
+    <string name="keycap_pbt_cherry" translatable="false">PBT Cherry</string>
+    <string name="keycap_pbt_low" translatable="false">PBT Low</string>
+    <string name="keycap_abs_sa" translatable="false">ABS SA</string>
+    <string name="keycap_pbt_sa" translatable="false">PBT SA</string>
+    <string name="thock" translatable="false">Thock</string>
+    <string name="clack" translatable="false">Clack</string>
+</resources>

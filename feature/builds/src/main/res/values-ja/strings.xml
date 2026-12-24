@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">キーボードを組み立てる</string>
+    <string name="build_description">パーツを選んで、組み合わせた音を聴けます</string>
+    <string name="build_paste">共有されたビルドを貼り付け</string>
+    <string name="build_paste_failed">クリップボードにビルドがありません</string>
+    <string name="my_builds">マイビルド</string>
+    <string name="build_recipes">おすすめビルド</string>
+    <string name="community_builds">コミュニティから</string>
+    <string name="community_empty">まだビルドがありません。最初のひとつを公開しましょう。</string>
+    <string name="community_failed">コミュニティのビルドを読み込めません</string>
+    <string name="community_change_failed">変更を送信できませんでした</string>
+    <string name="try_again">再試行</string>
+    <string name="build_report">報告して非表示</string>
+    <string name="part_switch">スイッチ</string>
+    <string name="part_keycap">キーキャップ</string>
+    <string name="part_case">ケース</string>
+    <string name="part_plate">プレート</string>
+    <string name="part_mount">マウント方式</string>
+    <string name="part_foam">フォーム</string>
+    <string name="part_lube">ルブ</string>
+    <string name="equalizer">イコライザー</string>
+    <string name="tone_low">低音</string>
+    <string name="tone_mid">中音</string>
+    <string name="tone_high">高音</string>
+    <string name="sound_character">中心 %1$d Hz、減衰 %2$d ms</string>
+    <string name="assemble">組み立てる</string>
+    <string name="take_apart">分解する</string>
+    <string name="build_default_name">マイビルド</string>
+    <string name="build_save">保存して使う</string>
+    <string name="build_save_failed">ビルドを保存できません</string>
+    <string name="build_share">共有</string>
+    <string name="build_share_text">Keytone のビルド: %1$s\nこのメッセージをコピーして、Keytone で「共有されたビルドを貼り付け」を選んでください。\n%2$s</string>
+    <string name="build_publish">公開</string>
+    <string name="build_publish_note">名前とパーツは全員に公開されます。名前に個人情報を入れないでください。</string>
+    <string name="build_published">公開しました</string>
+    <string name="build_publish_failed">現在公開できません</string>
+    <string name="build_model_note">実際のスイッチの録音と各パーツの物理特性から再現しています。実物の音とは異なる場合があります。</string>
+    <string name="material_plastic">プラスチック</string>
+    <string name="material_acrylic">アクリル</string>
+    <string name="material_wood">木材</string>
+    <string name="material_aluminium">アルミ</string>
+    <string name="material_brass">真鍮</string>
+    <string name="material_steel">スチール</string>
+    <string name="material_carbon">カーボン</string>
+    <string name="material_ceramic">セラミック</string>
+</resources>

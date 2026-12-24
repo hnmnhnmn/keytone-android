@@ -3,6 +3,7 @@
     <string name="app_name" translatable="false">Keytone</string>
     <string name="keyboards">Keyboards</string>
     <string name="background">Background</string>
+    <string name="community">Community</string>
     <string name="settings">Settings</string>
     <string name="back">Back</string>
     <string name="listen">Listen</string>
@@ -14,7 +15,7 @@
     <string name="setup_select">2. Switch to Keytone</string>
     <string name="setup_select_description">Choose Keytone as your current keyboard.</string>
     <string name="setup_select_action">Choose</string>
-    <string name="privacy_note">What you type never leaves this device. Only the hearts and reviews you send go online.</string>
+    <string name="privacy_note">What you type never leaves this device. Only the hearts, reviews and builds you send go online.</string>
     <string name="try_placeholder">Type something here</string>
     <string name="volume">Volume</string>
     <string name="clear_search">Clear search</string>

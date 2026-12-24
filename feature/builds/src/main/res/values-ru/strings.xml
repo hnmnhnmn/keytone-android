@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">Собрать клавиатуру</string>
+    <string name="build_description">Выберите детали и послушайте, как они звучат вместе</string>
+    <string name="build_paste">Вставить чужую сборку</string>
+    <string name="build_paste_failed">В буфере обмена нет сборки</string>
+    <string name="my_builds">Мои сборки</string>
+    <string name="build_recipes">Готовые сборки</string>
+    <string name="community_builds">От сообщества</string>
+    <string name="community_empty">Сборок пока нет. Опубликуйте первую.</string>
+    <string name="community_failed">Не удалось загрузить сборки</string>
+    <string name="community_change_failed">Изменение не отправлено</string>
+    <string name="try_again">Повторить</string>
+    <string name="build_report">Пожаловаться и скрыть</string>
+    <string name="part_switch">Переключатели</string>
+    <string name="part_keycap">Кейкапы</string>
+    <string name="part_case">Корпус</string>
+    <string name="part_plate">Плейт</string>
+    <string name="part_mount">Крепление</string>
+    <string name="part_foam">Пена</string>
+    <string name="part_lube">Смазка</string>
+    <string name="equalizer">Эквалайзер</string>
+    <string name="tone_low">Низкие</string>
+    <string name="tone_mid">Средние</string>
+    <string name="tone_high">Высокие</string>
+    <string name="sound_character">Центр %1$d Гц, затухает за %2$d мс</string>
+    <string name="assemble">Собрать</string>
+    <string name="take_apart">Разобрать</string>
+    <string name="build_default_name">Моя сборка</string>
+    <string name="build_save">Сохранить и включить</string>
+    <string name="build_save_failed">Не удалось сохранить сборку</string>
+    <string name="build_share">Поделиться</string>
+    <string name="build_share_text">Моя сборка в Keytone: %1$s\nСкопируйте это сообщение и выберите в Keytone «Вставить чужую сборку».\n%2$s</string>
+    <string name="build_publish">Опубликовать</string>
+    <string name="build_publish_note">Название и детали видны всем. Не указывайте в названии личные данные.</string>
+    <string name="build_published">Опубликовано</string>
+    <string name="build_publish_failed">Сейчас не удаётся опубликовать</string>
+    <string name="build_model_note">Моделируется по записям настоящих переключателей и физике деталей. Реальная клавиатура может звучать иначе.</string>
+    <string name="material_plastic">Пластик</string>
+    <string name="material_acrylic">Акрил</string>
+    <string name="material_wood">Дерево</string>
+    <string name="material_aluminium">Алюминий</string>
+    <string name="material_brass">Латунь</string>
+    <string name="material_steel">Сталь</string>
+    <string name="material_carbon">Карбон</string>
+    <string name="material_ceramic">Керамика</string>
+</resources>

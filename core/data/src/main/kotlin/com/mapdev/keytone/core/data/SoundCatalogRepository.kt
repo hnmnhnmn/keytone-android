@@ -3,6 +3,7 @@ package com.mapdev.keytone.core.data
 import android.content.Context
 import com.mapdev.keytone.core.model.AmbienceLoop
 import com.mapdev.keytone.core.model.CustomSound
+import com.mapdev.keytone.core.model.KeyboardBuild
 import com.mapdev.keytone.core.model.SoundCatalog
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sautao.productbase.core.common.log.Logger
@@ -29,9 +30,10 @@ class SoundCatalogRepository @Inject constructor(
     private val index = File(folder, "index.json")
     private val json = Json { ignoreUnknownKeys = true }
     private val mutex = Mutex()
-    private var customSounds = readIndex()
+    private val _customSounds = MutableStateFlow(readIndex())
+    val customSounds: StateFlow<List<CustomSound>> = _customSounds.asStateFlow()
 
-    private val _catalog by lazy { MutableStateFlow(base.withCustomSounds(customSounds)) }
+    private val _catalog by lazy { MutableStateFlow(base.withCustomSounds(customSounds.value)) }
     val catalog: StateFlow<SoundCatalog> by lazy { _catalog.asStateFlow() }
 
     val ambience: List<AmbienceLoop> by lazy {
@@ -54,6 +56,24 @@ class SoundCatalogRepository @Inject constructor(
         return sound
     }
 
+    suspend fun saveBuild(
+        name: String,
+        build: KeyboardBuild,
+        wav: ByteArray,
+        replacedId: String? = null,
+    ): CustomSound {
+        val sound = CustomSound(CustomSound.newId(), name, KeyboardBuild.Picture, build)
+        edit { sounds ->
+            soundFile(sound.id).writeBytes(wav)
+            if (sounds.any { it.id == replacedId }) {
+                sounds.map { if (it.id == replacedId) sound else it }
+            } else {
+                listOf(sound) + sounds
+            }
+        }
+        return sound
+    }
+
     suspend fun renameSound(id: String, name: String) = edit { sounds ->
         sounds.map { if (it.id == id) it.copy(name = name) else it }
     }
@@ -67,11 +87,11 @@ class SoundCatalogRepository @Inject constructor(
         withContext(Dispatchers.IO) {
             mutex.withLock {
                 folder.mkdirs()
-                val sounds = transform(customSounds)
+                val sounds = transform(customSounds.value)
                 val draft = File(folder, "index.json.new")
                 draft.writeText(json.encodeToString(sounds))
                 if (!draft.renameTo(index)) throw IOException("Cannot save the sound list")
-                customSounds = sounds
+                _customSounds.value = sounds
                 _catalog.value = base.withCustomSounds(sounds)
             }
         }

@@ -2,6 +2,7 @@
 <resources>
     <string name="keyboards">Bàn phím</string>
     <string name="background">Âm nền</string>
+    <string name="community">Cộng đồng</string>
     <string name="settings">Cài đặt</string>
     <string name="back">Quay lại</string>
     <string name="listen">Nghe thử</string>
@@ -13,7 +14,7 @@
     <string name="setup_select">2. Chuyển sang Keytone</string>
     <string name="setup_select_description">Chọn Keytone làm bàn phím đang dùng.</string>
     <string name="setup_select_action">Chọn</string>
-    <string name="privacy_note">Nội dung bạn gõ không rời khỏi máy này. Chỉ tim và đánh giá bạn gửi mới lên mạng.</string>
+    <string name="privacy_note">Nội dung bạn gõ không rời khỏi máy này. Chỉ tim, đánh giá và bản build bạn gửi mới lên mạng.</string>
     <string name="try_placeholder">Gõ gì đó vào đây</string>
     <string name="volume">Âm lượng</string>
     <string name="clear_search">Xóa tìm kiếm</string>

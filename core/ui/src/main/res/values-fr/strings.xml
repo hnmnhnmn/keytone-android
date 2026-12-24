@@ -2,6 +2,7 @@
 <resources>
     <string name="keyboards">Claviers</string>
     <string name="background">Ambiance</string>
+    <string name="community">Communauté</string>
     <string name="settings">Réglages</string>
     <string name="back">Retour</string>
     <string name="listen">Écouter</string>
@@ -13,7 +14,7 @@
     <string name="setup_select">2. Passez à Keytone</string>
     <string name="setup_select_description">Choisissez Keytone comme clavier actuel.</string>
     <string name="setup_select_action">Choisir</string>
-    <string name="privacy_note">Ce que vous tapez ne quitte jamais cet appareil. Seuls les cœurs et les avis que vous envoyez vont en ligne.</string>
+    <string name="privacy_note">Ce que vous tapez ne quitte jamais cet appareil. Seuls les cœurs, les avis et les montages que vous envoyez vont en ligne.</string>
     <string name="try_placeholder">Tapez quelque chose ici</string>
     <string name="volume">Volume</string>
     <string name="clear_search">Effacer la recherche</string>

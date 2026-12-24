@@ -7,11 +7,14 @@ import com.mapdev.keytone.core.data.AppSettingsRepository
 import com.mapdev.keytone.core.data.Appearance
 import com.mapdev.keytone.core.data.AppearanceRepository
 import com.mapdev.keytone.core.model.AppSettings
+import com.mapdev.keytone.core.model.NamedBuild
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sautao.productbase.core.datastore.AppPreferences
 import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
@@ -31,6 +34,17 @@ class MainViewModel @Inject constructor(
         appearanceRepository.awaitLoaded()
         emitAll(appPreferences.onboardingCompleted)
     }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    private val _sharedBuild = MutableStateFlow<NamedBuild?>(null)
+    val sharedBuild: StateFlow<NamedBuild?> = _sharedBuild.asStateFlow()
+
+    fun openLink(link: String) {
+        NamedBuild.parse(link)?.let { _sharedBuild.value = it }
+    }
+
+    fun onLinkOpened() {
+        _sharedBuild.value = null
+    }
 
     fun togglePlay() = soundController.toggleDemo()
 

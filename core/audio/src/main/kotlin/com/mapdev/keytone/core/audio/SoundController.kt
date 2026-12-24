@@ -126,17 +126,29 @@ class SoundController @Inject constructor(
                 .onFailure { logger.w("SoundController", "Cannot load bank $bankId", it) }
                 .getOrNull()
         }
-        if (samples != null) playWith(samples, text)
+        if (samples != null) playWith(samples) { typeOut(text) }
     }
 
-    fun playRecording(samples: ShortArray) = startDemo {
-        playWith(BankSamples(samples, SoundBank.DefaultGain), DemoText)
+    fun playRecording(samples: ShortArray, text: String = DemoText) = startDemo {
+        playWith(samples.asBank()) { typeOut(text) }
     }
 
-    private suspend fun playWith(samples: BankSamples, text: String) {
+    fun playSteps(samples: ShortArray, count: Int, intervalMs: Long) = startDemo {
+        playWith(samples.asBank()) {
+            engine.warmUp()
+            repeat(count) {
+                delay(intervalMs)
+                engine.press(KeyMap.sound(KeyMap.codeForChar(' ')), up = false)
+            }
+        }
+    }
+
+    private fun ShortArray.asBank() = BankSamples(this, SoundBank.DefaultGain)
+
+    private suspend fun playWith(samples: BankSamples, play: suspend () -> Unit) {
         try {
             engine.setBank(samples)
-            typeOut(text)
+            play()
             delay(TailMs)
         } finally {
             currentBank?.let(engine::setBank)
@@ -206,7 +218,7 @@ class SoundController @Inject constructor(
     companion object {
         private const val WarmUpMs = 120L
         private const val TailMs = 150L
-        private const val PreviewText = "hello world"
+        const val PreviewText = "hello world"
         const val DemoText = "the quick brown fox jumps over the lazy dog\n"
     }
 }

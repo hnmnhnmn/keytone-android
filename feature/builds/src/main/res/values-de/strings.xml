@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="build_title">Tastatur bauen</string>
+    <string name="build_description">Wähle die Teile und höre, wie sie zusammen klingen</string>
+    <string name="build_paste">Geteilten Build einfügen</string>
+    <string name="build_paste_failed">In der Zwischenablage ist kein Build</string>
+    <string name="my_builds">Meine Builds</string>
+    <string name="build_recipes">Fertige Builds</string>
+    <string name="community_builds">Aus der Community</string>
+    <string name="community_empty">Noch keine Builds. Veröffentliche den ersten.</string>
+    <string name="community_failed">Community-Builds können nicht geladen werden</string>
+    <string name="community_change_failed">Die Änderung wurde nicht gesendet</string>
+    <string name="try_again">Erneut versuchen</string>
+    <string name="build_report">Melden und ausblenden</string>
+    <string name="part_switch">Schalter</string>
+    <string name="part_keycap">Tastenkappen</string>
+    <string name="part_case">Gehäuse</string>
+    <string name="part_plate">Platte</string>
+    <string name="part_mount">Montage</string>
+    <string name="part_foam">Schaumstoff</string>
+    <string name="part_lube">Schmierung</string>
+    <string name="equalizer">Equalizer</string>
+    <string name="tone_low">Tiefen</string>
+    <string name="tone_mid">Mitten</string>
+    <string name="tone_high">Höhen</string>
+    <string name="sound_character">Schwerpunkt %1$d Hz, klingt in %2$d ms ab</string>
+    <string name="assemble">Zusammenbauen</string>
+    <string name="take_apart">Zerlegen</string>
+    <string name="build_default_name">Mein Build</string>
+    <string name="build_save">Speichern und verwenden</string>
+    <string name="build_save_failed">Build kann nicht gespeichert werden</string>
+    <string name="build_share">Teilen</string>
+    <string name="build_share_text">Mein Keytone-Build: %1$s\nKopiere diese Nachricht und wähle in Keytone „Geteilten Build einfügen“.\n%2$s</string>
+    <string name="build_publish">Veröffentlichen</string>
+    <string name="build_publish_note">Alle können den Namen und die Teile sehen. Schreibe nichts Persönliches in den Namen.</string>
+    <string name="build_published">Veröffentlicht</string>
+    <string name="build_publish_failed">Veröffentlichen gerade nicht möglich</string>
+    <string name="build_model_note">Simuliert aus echten Schalteraufnahmen und der Physik der Teile. Eine echte Tastatur kann anders klingen.</string>
+    <string name="material_plastic">Kunststoff</string>
+    <string name="material_acrylic">Acryl</string>
+    <string name="material_wood">Holz</string>
+    <string name="material_aluminium">Aluminium</string>
+    <string name="material_brass">Messing</string>
+    <string name="material_steel">Stahl</string>
+    <string name="material_carbon">Carbon</string>
+    <string name="material_ceramic">Keramik</string>
+</resources>
