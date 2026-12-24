@@ -65,4 +65,4 @@ Keyboard names and brands belong to their owners. Keytone is not affiliated with
 
 ## License
 
-No license has been chosen yet. Sounds and pictures from other sources belong to their owners.
+The code is under the [Apache License 2.0](LICENSE). Key sounds, keyboard pictures and fonts are not covered by it and belong to their owners; see [NOTICE](NOTICE). Ask the owners before you reuse them.
