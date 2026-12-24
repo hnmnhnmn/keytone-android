@@ -24,19 +24,35 @@ class FirebaseSharedBuildRepository @Inject constructor(
     private val _builds = MutableStateFlow<List<SharedBuild>?>(null)
     override val builds: StateFlow<List<SharedBuild>?> = _builds.asStateFlow()
 
+    private val _hasMore = MutableStateFlow(false)
+    override val hasMore: StateFlow<Boolean> = _hasMore.asStateFlow()
+
+    private var lastDocument: DocumentSnapshot? = null
+
     override val isAvailable: Boolean
         get() = backend.isAvailable
 
     override suspend fun refresh() {
-        val latest = withTimeoutOrNull(FirebaseBackend.ServerTimeoutMs) {
-            collection()
-                .orderBy(CreatedAt, Query.Direction.DESCENDING)
-                .limit(MaxBuilds)
-                .get(Source.SERVER)
-                .await()
-        } ?: throw IOException("The server did not answer")
-        _builds.value = latest.documents.mapNotNull(::sharedBuild)
+        val size = maxOf(PageSize, _builds.value.orEmpty().size.toLong())
+        _builds.value = load(newest(), size)
     }
+
+    override suspend fun loadMore() {
+        val last = lastDocument ?: return
+        val next = load(newest().startAfter(last), PageSize)
+        _builds.update { (it.orEmpty() + next).distinctBy(SharedBuild::id) }
+    }
+
+    private suspend fun load(query: Query, size: Long): List<SharedBuild> {
+        val page = withTimeoutOrNull(FirebaseBackend.ServerTimeoutMs) {
+            query.limit(size).get(Source.SERVER).await()
+        } ?: throw IOException("The server did not answer")
+        lastDocument = page.documents.lastOrNull()
+        _hasMore.value = page.size() >= size
+        return page.documents.mapNotNull(::sharedBuild)
+    }
+
+    private fun newest() = collection().orderBy(CreatedAt, Query.Direction.DESCENDING)
 
     override suspend fun publish(named: NamedBuild) {
         val user = backend.signIn()
@@ -90,6 +106,6 @@ class FirebaseSharedBuildRepository @Inject constructor(
         const val Name = "name"
         const val Code = "code"
         const val CreatedAt = "createdAt"
-        const val MaxBuilds = 50L
+        const val PageSize = 20L
     }
 }

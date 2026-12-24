@@ -25,7 +25,7 @@ service cloud.firestore {
         return build.keys().hasOnly(['owner', 'name', 'code', 'createdAt'])
           && isOwner(build.owner)
           && build.name is string && build.name.size() >= 1 && build.name.size() <= 40
-          && build.code is string && build.code.matches('^[A-Za-z0-9_-]{16}$')
+          && build.code is string && build.code.matches('^[A-Za-z0-9_-]{48}$')
           && buildId == build.owner + '_' + build.code
           && build.createdAt == request.time;
       }

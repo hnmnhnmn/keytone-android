@@ -44,7 +44,7 @@ class SoundCatalogRepository @Inject constructor(
         if (CustomSound.isCustom(id)) {
             soundFile(id).readBytes()
         } else {
-            context.assets.open("audio/$id.wav").use { it.readBytes() }
+            context.assets.open("audio/$id.m4a").use { it.readBytes() }
         }
 
     suspend fun addSound(name: String, picture: String, wav: ByteArray): CustomSound {

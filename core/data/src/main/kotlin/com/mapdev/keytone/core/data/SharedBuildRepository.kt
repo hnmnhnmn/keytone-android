@@ -9,7 +9,11 @@ interface SharedBuildRepository {
 
     val builds: StateFlow<List<SharedBuild>?>
 
+    val hasMore: StateFlow<Boolean>
+
     suspend fun refresh()
+
+    suspend fun loadMore()
 
     suspend fun publish(named: NamedBuild)
 

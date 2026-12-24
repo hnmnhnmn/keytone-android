@@ -6,7 +6,6 @@ import android.util.LruCache
 import com.mapdev.keytone.core.data.AppSettingsRepository
 import com.mapdev.keytone.core.data.SoundCatalogRepository
 import com.mapdev.keytone.core.model.AppSettings
-import com.mapdev.keytone.core.model.SoundBank
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dev.sautao.productbase.core.common.log.Logger
 import javax.inject.Inject
@@ -42,6 +41,7 @@ class SoundController @Inject constructor(
     @param:ApplicationContext private val context: Context,
     private val engine: SoundEngine,
     private val catalogRepository: SoundCatalogRepository,
+    private val bankReader: BankReader,
     private val ambienceDecoder: AmbienceDecoder,
     private val logger: Logger,
     settingsRepository: AppSettingsRepository,
@@ -129,12 +129,12 @@ class SoundController @Inject constructor(
         if (samples != null) playWith(samples) { typeOut(text) }
     }
 
-    fun playRecording(samples: ShortArray, text: String = DemoText) = startDemo {
-        playWith(samples.asBank()) { typeOut(text) }
+    fun playRecording(bank: BankSamples, text: String = DemoText) = startDemo {
+        playWith(bank) { typeOut(text) }
     }
 
-    fun playSteps(samples: ShortArray, count: Int, intervalMs: Long) = startDemo {
-        playWith(samples.asBank()) {
+    fun playSteps(bank: BankSamples, count: Int, intervalMs: Long) = startDemo {
+        playWith(bank) {
             engine.warmUp()
             repeat(count) {
                 delay(intervalMs)
@@ -143,7 +143,15 @@ class SoundController @Inject constructor(
         }
     }
 
-    private fun ShortArray.asBank() = BankSamples(this, SoundBank.DefaultGain)
+    fun tapRecording(bank: BankSamples, code: String) = startDemo(isShown = false) {
+        playWith(bank) {
+            engine.warmUp()
+            val key = KeyMap.sound(code)
+            engine.press(key, up = false)
+            delay(TapMs)
+            if (settings.value?.releaseSounds == true) engine.press(key, up = true)
+        }
+    }
 
     private suspend fun playWith(samples: BankSamples, play: suspend () -> Unit) {
         try {
@@ -174,12 +182,12 @@ class SoundController @Inject constructor(
         }
     }
 
-    private fun startDemo(play: suspend () -> Unit) {
+    private fun startDemo(isShown: Boolean = true, play: suspend () -> Unit) {
         val previous = demoJob
         demoJob = scope.launch {
             try {
                 previous?.cancelAndJoin()
-                _isDemoPlaying.value = true
+                _isDemoPlaying.value = isShown
                 play()
             } finally {
                 if (demoJob == coroutineContext[Job]) _isDemoPlaying.value = false
@@ -210,14 +218,13 @@ class SoundController @Inject constructor(
 
     private fun loadBank(id: String): BankSamples {
         banks[id]?.let { return it }
-        val bytes = catalogRepository.readBank(id)
-        val gain = catalogRepository.catalog.value.banks[id]?.gain ?: SoundBank.DefaultGain
-        return BankSamples(WavReader.readMono16(bytes), gain).also { banks.put(id, it) }
+        return bankReader.read(id).also { banks.put(id, it) }
     }
 
     companion object {
         private const val WarmUpMs = 120L
         private const val TailMs = 150L
+        private const val TapMs = 90L
         const val PreviewText = "hello world"
         const val DemoText = "the quick brown fox jumps over the lazy dog\n"
     }

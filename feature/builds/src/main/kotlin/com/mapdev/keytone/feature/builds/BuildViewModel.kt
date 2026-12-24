@@ -2,12 +2,15 @@ package com.mapdev.keytone.feature.builds
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mapdev.keytone.core.audio.BankSamples
 import com.mapdev.keytone.core.audio.BuildRenderer
-import com.mapdev.keytone.core.audio.KeyRecording
+import com.mapdev.keytone.core.audio.KeyStroke
 import com.mapdev.keytone.core.audio.RenderedBuild
+import com.mapdev.keytone.core.audio.SaveBuild
 import com.mapdev.keytone.core.audio.SoundCharacter
 import com.mapdev.keytone.core.audio.SoundController
-import com.mapdev.keytone.core.data.AppSettingsRepository
+import com.mapdev.keytone.core.build3d.BuildPhotos
+import com.mapdev.keytone.core.build3d.BuildStage
 import com.mapdev.keytone.core.data.SharedBuildRepository
 import com.mapdev.keytone.core.data.SoundCatalogRepository
 import com.mapdev.keytone.core.model.KeyboardBuild
@@ -21,6 +24,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -42,13 +46,16 @@ class BuildViewModel @Inject constructor(
     private val renderer: BuildRenderer,
     private val soundController: SoundController,
     private val catalogRepository: SoundCatalogRepository,
-    private val settingsRepository: AppSettingsRepository,
+    private val saveBuild: SaveBuild,
     private val sharedBuilds: SharedBuildRepository,
     private val logger: Logger,
+    val stage: BuildStage,
+    val photos: BuildPhotos,
 ) : ViewModel() {
     val canPublish: Boolean = sharedBuilds.isAvailable
     val catalog: StateFlow<SoundCatalog> = catalogRepository.catalog
     val isPlaying: StateFlow<Boolean> = soundController.isDemoPlaying
+    val strokes: SharedFlow<KeyStroke> = soundController.demoStrokes
 
     private val _state = MutableStateFlow<BuildState?>(null)
     val state: StateFlow<BuildState?> = _state.asStateFlow()
@@ -96,7 +103,7 @@ class BuildViewModel @Inject constructor(
         renderJob?.cancel()
         renderJob = viewModelScope.launch {
             delay(SettleMs)
-            soundController.playRecording(render(build).samples, SoundController.PreviewText)
+            soundController.playRecording(render(build).bank, SoundController.PreviewText)
         }
     }
 
@@ -107,6 +114,8 @@ class BuildViewModel @Inject constructor(
             play { soundController.playRecording(it) }
         }
     }
+
+    fun tap(code: String) = play { soundController.tapRecording(it, code) }
 
     fun playAssembly(steps: Int, intervalMs: Long) =
         play { soundController.playSteps(it, steps, intervalMs) }
@@ -125,11 +134,8 @@ class BuildViewModel @Inject constructor(
         _state.value = current.copy(isSaving = true, hasSaveError = false)
         viewModelScope.launch {
             try {
-                val wav = KeyRecording.toWav(render(current.build).samples)
-                val sound = catalogRepository.saveBuild(name, current.build, wav, replacedId)
-                soundId = sound.id
-                settingsRepository.update { it.copy(boardId = sound.id, bankId = sound.id) }
-                replacedId?.let { catalogRepository.deleteSound(it) }
+                val sound = render(current.build)
+                soundId = saveBuild(NamedBuild(name, current.build), sound, replacedId).id
                 onSaved()
             } catch (error: IOException) {
                 logger.w("BuildViewModel", "Cannot save the build", error)
@@ -161,10 +167,10 @@ class BuildViewModel @Inject constructor(
         }
     }
 
-    private fun play(action: (ShortArray) -> Unit) {
+    private fun play(action: (BankSamples) -> Unit) {
         val build = _state.value?.build ?: return
         renderJob?.cancel()
-        renderJob = viewModelScope.launch { action(render(build).samples) }
+        renderJob = viewModelScope.launch { action(render(build).bank) }
     }
 
     private suspend fun render(build: KeyboardBuild): RenderedBuild {

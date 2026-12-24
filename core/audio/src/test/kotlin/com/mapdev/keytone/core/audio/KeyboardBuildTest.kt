@@ -13,12 +13,12 @@ import org.junit.Test
 class KeyboardBuildTest {
     private val named = NamedBuild(
         name = "Bàn phím & trà 100%",
-        build = KeyboardBuild(switchId = "kbs-topre", foam = 10, low = -6, high = 6),
+        build = KeyboardBuild(switchId = "kbs-topre", foam = 10, low = -6, high = 6, blankCaps = true),
     )
 
     @Test
     fun linksKeepTheNameAndEveryPart() {
-        BuildRecipes.all.plus(named).forEach {
+        BuildRecipes.all.map { it.named }.plus(named).forEach {
             assertEquals(it, NamedBuild.parse("Try this:\n${it.toLink()}\nbye"))
         }
         assertEquals(named.build, NamedBuild.parse(" ${named.build.toCode()} ")?.build)
@@ -26,7 +26,7 @@ class KeyboardBuildTest {
 
     @Test
     fun oldCodesKeepTheirMeaning() {
-        assertEquals("AQAEBQIBBQUGBgaA", KeyboardBuild().toCode())
+        assertEquals("AgAyBQAIAQQFAAYCBQ8AEAAFAAAAAQ8FAAAGBgYGBgAAAADW", KeyboardBuild().toCode())
     }
 
     @Test
@@ -36,7 +36,7 @@ class KeyboardBuildTest {
             val other = if (code[index] == 'A') 'B' else 'A'
             assertNull(KeyboardBuild.fromCode(code.replaceRange(index, index + 1, "$other")))
         }
-        listOf("", "hello", "keytone://build/", "keytone://build/AAAAAAAAAAAAAAAA").forEach {
+        listOf("", "hello", "keytone://build/", "keytone://build/${"A".repeat(KeyboardBuild.CodeLength)}").forEach {
             assertNull(NamedBuild.parse(it))
         }
     }

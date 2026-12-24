@@ -3,17 +3,13 @@ package com.mapdev.keytone.feature.builds
 import android.content.Intent
 import androidx.activity.compose.LocalActivity
 import androidx.annotation.StringRes
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,10 +25,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -40,10 +34,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -55,30 +51,28 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mapdev.keytone.core.audio.SoundCharacter
-import com.mapdev.keytone.core.model.CasePart
-import com.mapdev.keytone.core.model.KeyboardBuild
-import com.mapdev.keytone.core.model.KeycapPart
-import com.mapdev.keytone.core.model.MountPart
+import com.mapdev.keytone.core.build3d.BuildPhoto
+import com.mapdev.keytone.core.build3d.BuildPhotos
+import com.mapdev.keytone.core.build3d.BuildStage
+import com.mapdev.keytone.core.build3d.BuildStageView
 import com.mapdev.keytone.core.model.NamedBuild
-import com.mapdev.keytone.core.model.PlatePart
-import com.mapdev.keytone.core.model.SoundCatalog
 import com.mapdev.keytone.core.ui.R as UiR
 import com.mapdev.keytone.core.ui.components.DetailScaffold
 import com.mapdev.keytone.core.ui.components.SoundNameField
 import com.mapdev.keytone.core.ui.components.bouncySpring
 import com.mapdev.keytone.core.ui.components.isShortWindow
-import com.mapdev.keytone.core.ui.components.smoothSpring
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
-private const val StepMs = 320L
+private const val StepMs = 240L
+private const val AssemblySteps = 7
 
 @Composable
 fun BuildScreen(
@@ -95,6 +89,11 @@ fun BuildScreen(
     val defaultName = stringResource(R.string.build_default_name)
 
     LaunchedEffect(soundId, code, name) { viewModel.open(soundId, code, name, defaultName) }
+    LaunchedEffect(viewModel) { viewModel.strokes.collect(viewModel.stage::play) }
+    DisposableEffect(viewModel) {
+        viewModel.stage.onTap = viewModel::tap
+        onDispose { viewModel.stage.onTap = {} }
+    }
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) { viewModel.stop() }
     DisposableEffect(soundId, code, name) {
         onDispose { if (activity?.isChangingConfigurations != true) viewModel.close(soundId, code, name) }
@@ -104,14 +103,16 @@ fun BuildScreen(
         val current = state ?: return@DetailScaffold
         val art: @Composable () -> Unit = {
             AssemblyPanel(
+                stage = viewModel.stage,
+                photos = viewModel.photos,
                 state = current,
-                catalog = catalog,
                 isPlaying = isPlaying,
                 onToggleListen = viewModel::toggleListen,
                 onAssemble = viewModel::playAssembly,
             )
         }
         val isShort = isShortWindow()
+        var section by rememberSaveable { mutableStateOf(BuildSection.Switch) }
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -119,17 +120,22 @@ fun BuildScreen(
                 .padding(padding)
                 .padding(horizontal = 16.dp),
         ) {
-            if (!isShort) art()
+            if (!isShort) {
+                art()
+                SectionTabs(section, onSelect = { section = it })
+            }
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 modifier = Modifier
                     .weight(1f)
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(key(section) { rememberScrollState() })
                     .padding(vertical = 12.dp),
             ) {
-                if (isShort) art()
-                PartPickers(current.build, catalog, viewModel::setBuild)
-                Tuning(current.build, viewModel::setBuild)
+                if (isShort) {
+                    art()
+                    SectionTabs(section, onSelect = { section = it })
+                }
+                BuildOptions(section, current, catalog, viewModel::setBuild)
                 Finish(
                     state = current,
                     canPublish = viewModel.canPublish,
@@ -144,56 +150,51 @@ fun BuildScreen(
 
 @Composable
 private fun AssemblyPanel(
+    stage: BuildStage,
+    photos: BuildPhotos,
     state: BuildState,
-    catalog: SoundCatalog,
     isPlaying: Boolean,
     onToggleListen: () -> Unit,
     onAssemble: (Int, Long) -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
     var isApart by rememberSaveable { mutableStateOf(false) }
-    val lifts = remember {
-        List(BuildLayer.Count) { Animatable(if (isApart) it * BuildLayer.Spread else 0f) }
-    }
-    var shownBuild by remember { mutableStateOf(state.build) }
     var shownApart by remember { mutableStateOf(isApart) }
 
     LaunchedEffect(isApart) {
         if (shownApart == isApart) return@LaunchedEffect
         shownApart = isApart
-        if (isApart) {
-            lifts.forEachIndexed { layer, lift ->
-                launch { lift.animateTo(layer * BuildLayer.Spread, smoothSpring()) }
-            }
-        } else {
-            for (layer in 1 until BuildLayer.Count) {
-                delay(StepMs)
-                launch { lifts[layer].animateTo(0f, landingSpring()) }
-                haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
-            }
+        if (isApart) return@LaunchedEffect
+        repeat(AssemblySteps) {
+            delay(StepMs)
+            haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
         }
-    }
-    LaunchedEffect(state.build) {
-        val changed = changedLayer(shownBuild, state.build)
-        shownBuild = state.build
-        if (changed == null || isApart) return@LaunchedEffect
-        val moving = lifts.drop(changed)
-        moving.forEach { launch { it.animateTo(BuildLayer.Spread, smoothSpring()) } }
-        delay(StepMs / 2)
-        moving.forEach { launch { it.animateTo(0f, landingSpring()) } }
-        haptics.performHapticFeedback(HapticFeedbackType.SegmentTick)
     }
 
     Panel {
-        BuildArt(
-            build = state.build,
-            switchColor = switchColor(state.build, catalog),
-            spread = BuildLayer.Spread * (BuildLayer.Count - 1),
-            lift = { lifts[it].value },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(210.dp),
-        )
+        Box {
+            BuildStageView(
+                stage = stage,
+                build = state.build,
+                isApart = isApart,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(230.dp),
+            ) {
+                BuildPhoto(photos, state.build, canTake = false)
+            }
+            if (stage.isShown && !stage.isTouched) {
+                Text(
+                    text = stringResource(R.string.spin_hint),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .fillMaxWidth(),
+                )
+            }
+        }
         CharacterMeter(state.character)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilledTonalButton(onClick = onToggleListen, modifier = Modifier.weight(1f)) {
@@ -202,7 +203,7 @@ private fun AssemblyPanel(
             OutlinedButton(
                 onClick = {
                     isApart = !isApart
-                    if (!isApart) onAssemble(BuildLayer.Count - 1, StepMs)
+                    if (!isApart) onAssemble(AssemblySteps, StepMs)
                 },
                 modifier = Modifier.weight(1f),
             ) {
@@ -210,20 +211,6 @@ private fun AssemblyPanel(
             }
         }
     }
-}
-
-private fun landingSpring() = spring<Float>(
-    dampingRatio = 0.7f,
-    stiffness = Spring.StiffnessMedium,
-)
-
-private fun changedLayer(old: KeyboardBuild, new: KeyboardBuild): Int? = when {
-    old.case != new.case || old.mount != new.mount -> BuildLayer.Foam
-    old.foam != new.foam -> BuildLayer.Foam
-    old.plate != new.plate -> BuildLayer.Plate
-    old.switchId != new.switchId || old.lube != new.lube -> BuildLayer.Switches
-    old.keycap != new.keycap -> BuildLayer.Keycaps
-    else -> null
 }
 
 @Composable
@@ -280,99 +267,6 @@ private fun CharacterMeter(character: SoundCharacter?) {
             text = description,
             style = MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant,
-        )
-    }
-}
-
-@Composable
-private fun PartPickers(
-    build: KeyboardBuild,
-    catalog: SoundCatalog,
-    onChange: (KeyboardBuild) -> Unit,
-) {
-    Picker(R.string.part_switch, KeyboardBuild.SwitchIds, build.switchId, {
-        catalog.banks[it]?.name.orEmpty()
-    }) { onChange(build.copy(switchId = it)) }
-    Picker(R.string.part_keycap, KeycapPart.entries, build.keycap, { stringResource(it.label) }) {
-        onChange(build.copy(keycap = it))
-    }
-    Picker(R.string.part_case, CasePart.entries, build.case, { stringResource(it.label) }) {
-        onChange(build.copy(case = it))
-    }
-    Picker(R.string.part_plate, PlatePart.entries, build.plate, { stringResource(it.label) }) {
-        onChange(build.copy(plate = it))
-    }
-    Picker(R.string.part_mount, MountPart.entries, build.mount, { stringResource(it.label) }) {
-        onChange(build.copy(mount = it))
-    }
-}
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun <T> Picker(
-    @StringRes title: Int,
-    options: List<T>,
-    selected: T,
-    label: @Composable (T) -> String,
-    onSelect: (T) -> Unit,
-) {
-    Panel {
-        Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            options.forEach { option ->
-                FilterChip(
-                    selected = option == selected,
-                    onClick = { onSelect(option) },
-                    label = { Text(label(option)) },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun Tuning(build: KeyboardBuild, onChange: (KeyboardBuild) -> Unit) {
-    val levels = 0..KeyboardBuild.MaxLevel
-    val tones = -KeyboardBuild.MaxTone..KeyboardBuild.MaxTone
-    Panel {
-        Level(R.string.part_foam, build.foam, levels) { onChange(build.copy(foam = it)) }
-        Level(R.string.part_lube, build.lube, levels) { onChange(build.copy(lube = it)) }
-    }
-    Panel {
-        Text(stringResource(R.string.equalizer), style = MaterialTheme.typography.titleMedium)
-        Level(R.string.tone_low, build.low, tones) { onChange(build.copy(low = it)) }
-        Level(R.string.tone_mid, build.mid, tones) { onChange(build.copy(mid = it)) }
-        Level(R.string.tone_high, build.high, tones) { onChange(build.copy(high = it)) }
-    }
-}
-
-@Composable
-private fun Level(
-    @StringRes title: Int,
-    value: Int,
-    range: IntRange,
-    onChange: (Int) -> Unit,
-) {
-    val name = stringResource(title)
-    Column {
-        Row {
-            Text(
-                text = name,
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                text = if (range.first < 0) (if (value > 0) "+%d dB" else "%d dB").format(value) else "$value",
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Slider(
-            value = value.toFloat(),
-            onValueChange = { onChange(it.roundToInt()) },
-            valueRange = range.first.toFloat()..range.last.toFloat(),
-            steps = range.last - range.first - 1,
-            modifier = Modifier.semantics { contentDescription = name },
         )
     }
 }
@@ -467,7 +361,7 @@ private fun StatusText(@StringRes text: Int, isError: Boolean = false) {
 }
 
 @Composable
-private fun Panel(content: @Composable ColumnScope.() -> Unit) {
+internal fun Panel(content: @Composable ColumnScope.() -> Unit) {
     Surface(
         shape = MaterialTheme.shapes.extraLarge,
         color = MaterialTheme.colorScheme.surfaceContainer,

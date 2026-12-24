@@ -1,15 +1,18 @@
 package com.mapdev.keytone
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.google.firebase.FirebaseApp
 import org.junit.Rule
@@ -20,7 +23,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w411dp-h891dp-420dpi")
+@Config(qualifiers = "w411dp-h891dp-420dpi", shadows = [MasterBankReader::class])
 class ScreensTest {
     @get:Rule(order = 0)
     val offline = object : ExternalResource() {
@@ -38,6 +41,10 @@ class ScreensTest {
 
     private fun openTab(name: String) {
         rule.onAllNodes(hasContentDescription(name) and hasClickAction()).onFirst().performClick()
+    }
+
+    private fun openSection(name: String) {
+        rule.onNode(hasText(name) and isSelectable()).performSemanticsAction(SemanticsActions.OnClick)
     }
 
     private fun waitFor(text: String) = rule.waitUntil(10_000) {
@@ -69,9 +76,9 @@ class ScreensTest {
         openTab("Background")
         capture("4-background")
         openTab("Community")
-        waitFor("Deep Thock")
+        waitFor("Norbauer Seneca")
         capture("9-community")
-        rule.onNodeWithText("Deep Thock").performClick()
+        rule.onNodeWithText("Norbauer Seneca").performClick()
         waitFor("Take apart")
         rule.waitUntil(20_000) {
             rule.onAllNodes(hasContentDescription("Centered at", substring = true))
@@ -86,6 +93,11 @@ class ScreensTest {
             ?.config?.get(SemanticsProperties.ContentDescription)
         val before = character()
         rule.onNodeWithText("Assemble").performClick()
+        listOf("Keycaps", "Plate & PCB", "Foam", "Sound").forEach { section ->
+            openSection(section)
+            capture("9-build-${section.lowercase().filter(Char::isLetter)}")
+        }
+        openSection("Case")
         rule.onNodeWithText("Wood").performScrollTo().performClick()
         rule.waitUntil(20_000) { character().let { it != null && it != before } }
         capture("9-build-parts")

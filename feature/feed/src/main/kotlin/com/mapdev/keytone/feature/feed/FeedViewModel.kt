@@ -3,26 +3,35 @@ package com.mapdev.keytone.feature.feed
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mapdev.keytone.core.audio.BuildRenderer
+import com.mapdev.keytone.core.audio.RenderedBuild
+import com.mapdev.keytone.core.audio.SaveBuild
 import com.mapdev.keytone.core.audio.SelectBoard
 import com.mapdev.keytone.core.audio.SoundController
+import com.mapdev.keytone.core.build3d.BuildPhotos
+import com.mapdev.keytone.core.build3d.BuildStage
 import com.mapdev.keytone.core.data.AppSettingsRepository
 import com.mapdev.keytone.core.data.CommunityRepository
 import com.mapdev.keytone.core.data.SoundCatalogRepository
 import com.mapdev.keytone.core.model.AppSettings
 import com.mapdev.keytone.core.model.Board
+import com.mapdev.keytone.core.model.KeyboardBuild
 import com.mapdev.keytone.core.model.SoundCatalog
 import com.mapdev.keytone.core.model.SoundReview
 import com.mapdev.keytone.core.model.SoundStats
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.sautao.productbase.core.common.log.Logger
+import java.io.IOException
 import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -43,11 +52,22 @@ class FeedViewModel @Inject constructor(
     private val soundController: SoundController,
     catalogRepository: SoundCatalogRepository,
     private val selectBoard: SelectBoard,
+    private val saveBuild: SaveBuild,
+    private val renderer: BuildRenderer,
     private val logger: Logger,
     val stage: BoardStage,
+    val buildStage: BuildStage,
+    val photos: BuildPhotos,
 ) : ViewModel() {
     val settings: StateFlow<AppSettings> = settingsRepository.settings
     val catalog: StateFlow<SoundCatalog> = catalogRepository.catalog
+    val items: StateFlow<List<FeedItem>> =
+        combine(catalogRepository.catalog, catalogRepository.customSounds, ::feedItems)
+            .stateIn(
+                viewModelScope,
+                SharingStarted.Eagerly,
+                feedItems(catalogRepository.catalog.value, catalogRepository.customSounds.value),
+            )
     val isPlaying: StateFlow<Boolean> = soundController.isDemoPlaying
     val presses: StateFlow<Int> = soundController.demoPresses
     val isCommunityAvailable: Boolean get() = community.isAvailable
@@ -59,14 +79,54 @@ class FeedViewModel @Inject constructor(
     val reviews: StateFlow<ReviewsState> = _reviews.asStateFlow()
 
     private var reviewsJob: Job? = null
+    private var playJob: Job? = null
+    private var saveJob: Job? = null
+    private var rendered: Pair<KeyboardBuild, RenderedBuild>? = null
 
     init {
-        viewModelScope.launch { soundController.demoStrokes.collect(stage::play) }
+        viewModelScope.launch {
+            soundController.demoStrokes.collect {
+                stage.play(it)
+                buildStage.play(it)
+            }
+        }
     }
 
-    fun play(bankId: String) = soundController.previewBank(bankId, SoundController.DemoText)
+    fun play(bankId: String) {
+        playJob?.cancel()
+        soundController.previewBank(bankId, SoundController.DemoText)
+    }
 
-    fun stop() = soundController.stopDemo()
+    fun play(build: KeyboardBuild) {
+        playJob?.cancel()
+        playJob = viewModelScope.launch { soundController.playRecording(render(build).bank) }
+    }
+
+    fun stop() {
+        playJob?.cancel()
+        soundController.stopDemo()
+    }
+
+    fun useBuild(item: FeedItem.Build) {
+        if (saveJob?.isActive == true) return
+        saveJob = viewModelScope.launch {
+            val savedId = item.savedId
+            if (savedId != null) {
+                selectBoard(catalog.value.board(savedId))
+                return@launch
+            }
+            try {
+                saveBuild(item.named, render(item.named.build))
+            } catch (error: IOException) {
+                logger.w("FeedViewModel", "Cannot save the build", error)
+            }
+        }
+    }
+
+    private suspend fun render(build: KeyboardBuild): RenderedBuild {
+        rendered?.let { (loadedBuild, sound) -> if (loadedBuild == build) return sound }
+        return renderer.render(build).also { rendered = build to it }
+    }
 
     fun selectBoard(board: Board, bankId: String) {
         viewModelScope.launch { selectBoard.invoke(board, bankId) }
@@ -81,20 +141,21 @@ class FeedViewModel @Inject constructor(
         if (canShare(board) && board.id !in _stats.value) refreshStats(board.id)
     }
 
-    fun toggleLike(board: Board) {
+    fun toggleLike(item: FeedItem) {
         viewModelScope.launch {
             var isLiked = false
             settingsRepository.update {
-                isLiked = board.id !in it.likedBoards
+                isLiked = item.id !in it.likedBoards
                 it.copy(
                     likedBoards = if (isLiked) {
-                        it.likedBoards + board.id
+                        it.likedBoards + item.id
                     } else {
-                        it.likedBoards - board.id
+                        it.likedBoards - item.id
                     },
                 )
             }
-            if (!canShare(board)) return@launch
+            val board = (item as? FeedItem.Sound)?.board
+            if (board == null || !canShare(board)) return@launch
             _stats.update { all ->
                 val current = all[board.id] ?: return@update all
                 val likes = (current.likes + if (isLiked) 1 else -1).coerceAtLeast(0)
@@ -179,5 +240,6 @@ class FeedViewModel @Inject constructor(
     override fun onCleared() {
         stop()
         stage.destroy()
+        buildStage.destroy()
     }
 }

@@ -6,6 +6,7 @@
     <string name="build_paste_failed">There is no build on the clipboard</string>
     <string name="my_builds">My builds</string>
     <string name="build_recipes">Ready-made builds</string>
+    <string name="recipes_note">The most expensive keyboards we could find, by highest known price in US dollars (December 2026). Look and sound are approximations.</string>
     <string name="community_builds">From the community</string>
     <string name="community_empty">No builds yet. Publish the first one.</string>
     <string name="community_failed">Cannot load community builds</string>
@@ -20,9 +21,6 @@
     <string name="part_foam">Foam</string>
     <string name="part_lube">Lube</string>
     <string name="equalizer">Equalizer</string>
-    <string name="tone_low">Low</string>
-    <string name="tone_mid">Mid</string>
-    <string name="tone_high">High</string>
     <string name="sound_character">Centered at %1$d Hz, fades in %2$d ms</string>
     <string name="assemble">Assemble</string>
     <string name="take_apart">Take apart</string>
@@ -50,11 +48,48 @@
     <string name="mount_tray" translatable="false">Tray</string>
     <string name="mount_top" translatable="false">Top</string>
     <string name="mount_gasket" translatable="false">Gasket</string>
-    <string name="keycap_abs_cherry" translatable="false">ABS Cherry</string>
-    <string name="keycap_pbt_cherry" translatable="false">PBT Cherry</string>
-    <string name="keycap_pbt_low" translatable="false">PBT Low</string>
-    <string name="keycap_abs_sa" translatable="false">ABS SA</string>
-    <string name="keycap_pbt_sa" translatable="false">PBT SA</string>
     <string name="thock" translatable="false">Thock</string>
     <string name="clack" translatable="false">Clack</string>
+    <string name="section_board">Plate &amp; PCB</string>
+    <string name="section_sound">Sound</string>
+    <string name="spin_hint">Drag to rotate, tap a key to hear it</string>
+    <string name="switch_spring">Spring weight</string>
+    <string name="switch_film">Switch films</string>
+    <string name="stabilizers">Stabilizer tuning</string>
+    <string name="board_size">Size</string>
+    <string name="wall_thickness">Wall thickness</string>
+    <string name="part_weight">Weight</string>
+    <string name="weight_none">None</string>
+    <string name="typing_angle">Typing angle</string>
+    <string name="case_color">Case color</string>
+    <string name="plate_thickness">Plate thickness</string>
+    <string name="flex_cuts">Flex cuts</string>
+    <string name="pcb_thickness">PCB thickness</string>
+    <string name="tape_layers">Tape layers</string>
+    <string name="light">Lighting</string>
+    <string name="foam_case">Case foam</string>
+    <string name="foam_plate">Plate foam</string>
+    <string name="foam_switch">PE sheet under switches</string>
+    <string name="cap_profile">Profile</string>
+    <string name="cap_low">Low</string>
+    <string name="cap_material">Material</string>
+    <string name="cap_color">Color set</string>
+    <string name="blank_caps">Blank keycaps</string>
+    <string name="typing_force">Typing force</string>
+    <string name="desk">Desk surface</string>
+    <string name="desk_mat">Desk mat</string>
+    <string name="room">Room echo</string>
+    <string name="material_glass">Glass</string>
+    <string name="material_copper">Copper</string>
+    <string name="material_titanium">Titanium</string>
+    <string name="mount_sandwich" translatable="false">Sandwich</string>
+    <string name="mount_oring" translatable="false">O-ring</string>
+    <string name="mount_leaf" translatable="false">Leaf spring</string>
+    <string name="material_abs" translatable="false">ABS</string>
+    <string name="material_pbt" translatable="false">PBT</string>
+    <string name="profile_cherry" translatable="false">Cherry</string>
+    <string name="profile_oem" translatable="false">OEM</string>
+    <string name="profile_sa" translatable="false">SA</string>
+    <string name="profile_xda" translatable="false">XDA</string>
+    <string name="profile_dsa" translatable="false">DSA</string>
 </resources>

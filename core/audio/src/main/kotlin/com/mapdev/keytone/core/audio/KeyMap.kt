@@ -7,7 +7,9 @@ data class KeySound(
     val pan: Float,
     val wide: Boolean,
     val space: Boolean,
-)
+) {
+    fun column(columns: Int): Int = KeyMap.column(this, columns)
+}
 
 object KeyMap {
     private const val PanSpread = 0.8f
@@ -52,6 +54,9 @@ object KeyMap {
     )
 
     fun sound(code: String): KeySound = sounds[code] ?: sound(code, 0.5f, false)
+
+    fun column(key: KeySound, columns: Int): Int =
+        ((key.pan / PanSpread + 0.5f) * columns).toInt().coerceIn(0, columns - 1)
 
     fun hash(code: String): Long =
         code.fold(0L) { value, char -> (value * 31 + char.code) and 0xFFFFFFFFL }

@@ -36,15 +36,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.toColorInt
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mapdev.keytone.core.build3d.BuildPhoto
+import com.mapdev.keytone.core.build3d.BuildPhotos
 import com.mapdev.keytone.core.model.BuildRecipes
 import com.mapdev.keytone.core.model.KeyboardBuild
 import com.mapdev.keytone.core.model.NamedBuild
@@ -71,6 +71,7 @@ fun CommunityScreen(
     val catalog by viewModel.catalog.collectAsStateWithLifecycle()
     val myBuilds by viewModel.myBuilds.collectAsStateWithLifecycle()
     val builds by viewModel.builds.collectAsStateWithLifecycle()
+    val hasMore by viewModel.hasMore.collectAsStateWithLifecycle()
     val message by viewModel.message.collectAsStateWithLifecycle()
     val playingId by viewModel.playingId.collectAsStateWithLifecycle()
     var hasPasteError by remember { mutableStateOf(false) }
@@ -83,9 +84,12 @@ fun CommunityScreen(
         id: String,
         named: NamedBuild,
         onClick: () -> Unit,
+        price: String? = null,
         action: @Composable () -> Unit = {},
     ) = BuildCard(
         named = named,
+        price = price,
+        photos = viewModel.photos,
         catalog = catalog,
         isPlaying = playingId == id,
         onListen = { viewModel.toggleListen(id, named.build) },
@@ -147,25 +151,17 @@ fun CommunityScreen(
             }
 
             item { SectionTitle(stringResource(R.string.build_recipes)) }
-            items(BuildRecipes.all, key = { it.name }) { recipe ->
-                Card(id = recipe.name, named = recipe, onClick = { onOpenBuild(recipe) })
+            item { Note(stringResource(R.string.recipes_note), Modifier.padding(bottom = 12.dp)) }
+            items(BuildRecipes.all, key = { it.named.name }) { recipe ->
+                Card(
+                    id = recipe.named.name,
+                    named = recipe.named,
+                    price = recipe.priceText,
+                    onClick = { onOpenBuild(recipe.named) },
+                )
             }
 
             item { SectionTitle(stringResource(R.string.community_builds)) }
-            item {
-                val current = builds
-                when {
-                    !viewModel.isAvailable -> Note(stringResource(R.string.community_failed))
-                    message != null -> Column {
-                        Note(stringResource(message ?: R.string.community_failed))
-                        TextButton(onClick = viewModel::refresh) {
-                            Text(stringResource(R.string.try_again))
-                        }
-                    }
-                    current == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
-                    current.isEmpty() -> Note(stringResource(R.string.community_empty))
-                }
-            }
             items(builds.orEmpty(), key = { it.id }) { shared ->
                 Card(
                     id = shared.id,
@@ -190,6 +186,24 @@ fun CommunityScreen(
                     },
                 )
             }
+            item {
+                val current = builds
+                when {
+                    !viewModel.isAvailable -> Note(stringResource(R.string.community_failed))
+                    message != null -> Column {
+                        Note(stringResource(message ?: R.string.community_failed))
+                        TextButton(onClick = viewModel::retry) {
+                            Text(stringResource(R.string.try_again))
+                        }
+                    }
+                    current == null -> LinearProgressIndicator(Modifier.fillMaxWidth())
+                    hasMore -> {
+                        LaunchedEffect(current.size) { viewModel.loadMore() }
+                        LinearProgressIndicator(Modifier.fillMaxWidth())
+                    }
+                    current.isEmpty() -> Note(stringResource(R.string.community_empty))
+                }
+            }
         }
     }
 }
@@ -197,6 +211,8 @@ fun CommunityScreen(
 @Composable
 private fun BuildCard(
     named: NamedBuild,
+    price: String?,
+    photos: BuildPhotos,
     catalog: SoundCatalog,
     isPlaying: Boolean,
     onListen: () -> Unit,
@@ -216,20 +232,27 @@ private fun BuildCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.padding(12.dp),
         ) {
-            BuildArt(
+            BuildPhoto(
+                photos = photos,
                 build = named.build,
-                switchColor = switchColor(named.build, catalog),
                 modifier = Modifier
-                    .width(96.dp)
-                    .height(60.dp),
+                    .width(112.dp)
+                    .height(79.dp),
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = named.name,
                     style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
+                if (price != null) {
+                    Text(
+                        text = price,
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 Text(
                     text = partsSummary(named.build, catalog),
                     style = MaterialTheme.typography.bodySmall,
@@ -252,15 +275,12 @@ private fun BuildCard(
     }
 }
 
-fun switchColor(build: KeyboardBuild, catalog: SoundCatalog): Color =
-    catalog.banks[build.switchId]?.let { Color(it.color.toColorInt()) } ?: Color.Gray
-
 @Composable
-private fun Note(text: String) {
+private fun Note(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = 16.dp),
+        modifier = modifier.padding(horizontal = 16.dp),
     )
 }

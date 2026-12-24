@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mapdev.keytone.core.audio.BuildRenderer
 import com.mapdev.keytone.core.audio.SoundController
+import com.mapdev.keytone.core.build3d.BuildPhotos
 import com.mapdev.keytone.core.data.AppSettingsRepository
 import com.mapdev.keytone.core.data.SharedBuildRepository
 import com.mapdev.keytone.core.data.SoundCatalogRepository
@@ -33,6 +34,7 @@ class CommunityViewModel @Inject constructor(
     private val soundController: SoundController,
     private val renderer: BuildRenderer,
     private val logger: Logger,
+    val photos: BuildPhotos,
     catalogRepository: SoundCatalogRepository,
 ) : ViewModel() {
     val isAvailable: Boolean = sharedBuilds.isAvailable
@@ -45,6 +47,8 @@ class CommunityViewModel @Inject constructor(
             builds?.filter { it.hiddenKey !in settings.hiddenComments }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    val hasMore: StateFlow<Boolean> = sharedBuilds.hasMore
+
     private val _message = MutableStateFlow<Int?>(null)
     val message: StateFlow<Int?> = _message.asStateFlow()
 
@@ -54,14 +58,20 @@ class CommunityViewModel @Inject constructor(
             id.takeIf { isPlaying }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    private var refreshJob: Job? = null
+    private var loadJob: Job? = null
     private var listenJob: Job? = null
 
-    fun refresh() {
-        if (!isAvailable || refreshJob?.isActive == true) return
-        refreshJob = viewModelScope.launch {
+    fun refresh() = load(sharedBuilds::refresh)
+
+    fun loadMore() = load(sharedBuilds::loadMore)
+
+    fun retry() = if (builds.value == null) refresh() else loadMore()
+
+    private fun load(action: suspend () -> Unit) {
+        if (!isAvailable || loadJob?.isActive == true) return
+        loadJob = viewModelScope.launch {
             _message.value = null
-            attempt(R.string.community_failed) { sharedBuilds.refresh() }
+            attempt(R.string.community_failed, action)
         }
     }
 
@@ -72,9 +82,9 @@ class CommunityViewModel @Inject constructor(
             return
         }
         listenJob = viewModelScope.launch {
-            val samples = renderer.render(build).samples
+            val bank = renderer.render(build).bank
             listeningId.value = id
-            soundController.playRecording(samples)
+            soundController.playRecording(bank)
         }
     }
 
