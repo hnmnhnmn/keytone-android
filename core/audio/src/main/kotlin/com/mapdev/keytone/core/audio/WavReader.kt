@@ -4,9 +4,18 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 object WavReader {
-    fun readMono16(bytes: ByteArray): ShortArray {
+    fun isWav(bytes: ByteArray): Boolean =
+        bytes.size > 12 && ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).getInt(0) == Riff
+
+    fun readBank(bytes: ByteArray, gain: Float): BankSamples {
+        val samples = read16(bytes)
+        val isStereo = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN).getShort(22) == 2.toShort()
+        return BankSamples(samples, gain, if (isStereo) BankLayout.Built else BankLayout.Recorded)
+    }
+
+    fun read16(bytes: ByteArray): ShortArray {
         val buffer = ByteBuffer.wrap(bytes).order(ByteOrder.LITTLE_ENDIAN)
-        require(bytes.size > 12 && buffer.getInt(0) == Riff) { "Not a WAV file" }
+        require(isWav(bytes)) { "Not a WAV file" }
         var offset = 12
         while (offset + 8 <= bytes.size) {
             val id = buffer.getInt(offset)

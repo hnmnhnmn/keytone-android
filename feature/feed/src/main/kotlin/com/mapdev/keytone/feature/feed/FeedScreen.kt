@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -56,6 +57,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -74,6 +76,9 @@ import androidx.core.graphics.toColorInt
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mapdev.keytone.core.build3d.BuildPhoto
+import com.mapdev.keytone.core.build3d.BuildPhotos
+import com.mapdev.keytone.core.build3d.BuildStageView
 import com.mapdev.keytone.core.model.Board
 import com.mapdev.keytone.core.model.SoundCatalog
 import com.mapdev.keytone.core.model.SoundStats
@@ -99,8 +104,9 @@ fun FeedScreen(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     var isLikedOnly by rememberSaveable { mutableStateOf(false) }
     var reviewsBoardId by rememberSaveable { mutableStateOf<String?>(null) }
-    val boards = remember(catalog, isLikedOnly) {
-        if (isLikedOnly) catalog.boards.filter { it.id in settings.likedBoards } else catalog.boards
+    val allItems by viewModel.items.collectAsStateWithLifecycle()
+    val items = remember(allItems, isLikedOnly) {
+        if (isLikedOnly) allItems.filter { it.id in settings.likedBoards } else allItems
     }
 
     Box(
@@ -108,7 +114,7 @@ fun FeedScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background),
     ) {
-        if (boards.isEmpty()) {
+        if (items.isEmpty()) {
             LaunchedEffect(Unit) { viewModel.stop() }
             Text(
                 text = stringResource(R.string.liked_empty),
@@ -122,28 +128,27 @@ fun FeedScreen(
         } else {
             key(isLikedOnly) {
                 val pagerState = rememberPagerState(
-                    initialPage = boards.indexOfFirst { it.id == settings.boardId }.coerceAtLeast(0),
-                    pageCount = boards::size,
+                    initialPage = items.indexOfFirst { it.isFor(settings.boardId) }.coerceAtLeast(0),
+                    pageCount = items::size,
                 )
                 VerticalPager(
                     state = pagerState,
-                    key = { boards.getOrNull(it)?.id ?: it },
+                    key = { items.getOrNull(it)?.id ?: it },
                     beyondViewportPageCount = 1,
                     modifier = Modifier.fillMaxSize(),
                 ) { page ->
-                    val board = boards[page]
+                    val item = items[page]
                     FeedPage(
-                        board = board,
+                        item = item,
                         page = page,
                         pagerState = pagerState,
                         catalog = catalog,
-                        selectedBankId = settings.bankId.takeIf { board.id == settings.boardId },
-                        isLiked = board.id in settings.likedBoards,
+                        selectedBankId = settings.bankId.takeIf { item.isFor(settings.boardId) },
+                        isLiked = item.id in settings.likedBoards,
                         viewModel = viewModel,
                         isCovered = reviewsBoardId != null,
                         contentPadding = contentPadding,
-                        onUse = { viewModel.selectBoard(board, it) },
-                        onOpenReviews = { reviewsBoardId = board.id },
+                        onOpenReviews = { reviewsBoardId = item.id },
                     )
                 }
             }
@@ -214,7 +219,7 @@ private fun FeedTab(text: String, isSelected: Boolean, onClick: () -> Unit) {
 
 @Composable
 private fun FeedPage(
-    board: Board,
+    item: FeedItem,
     page: Int,
     pagerState: PagerState,
     catalog: SoundCatalog,
@@ -223,11 +228,21 @@ private fun FeedPage(
     viewModel: FeedViewModel,
     isCovered: Boolean,
     contentPadding: PaddingValues,
-    onUse: (String) -> Unit,
     onOpenReviews: () -> Unit,
 ) {
-    var bankId by rememberSaveable(board.id) {
-        mutableStateOf(selectedBankId ?: board.banks.first())
+    var bankId by rememberSaveable(item.id) {
+        mutableStateOf(
+            when (item) {
+                is FeedItem.Sound -> selectedBankId ?: item.board.banks.first()
+                is FeedItem.Build -> item.named.build.switchId
+            },
+        )
+    }
+    val play by rememberUpdatedState {
+        when (item) {
+            is FeedItem.Sound -> viewModel.play(bankId)
+            is FeedItem.Build -> viewModel.play(item.named.build)
+        }
     }
     var burst by remember { mutableIntStateOf(0) }
     val isShort = isShortWindow()
@@ -236,26 +251,28 @@ private fun FeedPage(
     val haptics = LocalHapticFeedback.current
     val onLike by rememberUpdatedState {
         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-        viewModel.toggleLike(board)
+        viewModel.toggleLike(item)
     }
     val canLikeByDoubleTap by rememberUpdatedState(!isLiked)
     val onTogglePlay by rememberUpdatedState {
-        if (isCurrent && viewModel.isPlaying.value) viewModel.stop() else viewModel.play(bankId)
+        if (isCurrent && viewModel.isPlaying.value) viewModel.stop() else play()
     }
 
     if (isCurrent) {
-        LifecycleResumeEffect(board.id, bankId) {
-            viewModel.play(bankId)
+        LifecycleResumeEffect(item.id, bankId) {
+            play()
             onPauseOrDispose { viewModel.stop() }
         }
-        LaunchedEffect(board.id) { viewModel.loadStats(board) }
+        if (item is FeedItem.Sound) {
+            LaunchedEffect(item.id) { viewModel.loadStats(item.board) }
+        }
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .pageGlow(catalog.banks.getValue(bankId).color)
-            .pointerInput(board.id) {
+            .pageGlow(catalog.banks[bankId]?.color)
+            .pointerInput(item.id) {
                 detectTapGestures(
                     onTap = { onTogglePlay() },
                     onDoubleTap = {
@@ -273,7 +290,7 @@ private fun FeedPage(
             },
     ) {
         FeedPicture(
-            board = board,
+            item = item,
             isCurrent = isCurrent,
             isCovered = isCovered,
             viewModel = viewModel,
@@ -298,19 +315,29 @@ private fun FeedPage(
                 .fillMaxWidth(paneFraction())
                 .padding(start = 16.dp, end = 8.dp),
         ) {
-            FeedDetails(
-                board = board,
-                catalog = catalog,
-                bankId = bankId,
-                isInUse = bankId == selectedBankId,
-                onSelectBank = { bankId = it },
-                onUse = { onUse(bankId) },
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(bottom = detailsPadding),
-            )
+            val detailsModifier = Modifier
+                .weight(1f)
+                .padding(bottom = detailsPadding)
+            when (item) {
+                is FeedItem.Sound -> FeedDetails(
+                    board = item.board,
+                    catalog = catalog,
+                    bankId = bankId,
+                    isInUse = bankId == selectedBankId,
+                    onSelectBank = { bankId = it },
+                    onUse = { viewModel.selectBoard(item.board, bankId) },
+                    modifier = detailsModifier,
+                )
+                is FeedItem.Build -> BuildDetails(
+                    item = item,
+                    catalog = catalog,
+                    isInUse = selectedBankId != null,
+                    onUse = { viewModel.useBuild(item) },
+                    modifier = detailsModifier,
+                )
+            }
             FeedActions(
-                board = board,
+                item = item,
                 isLiked = isLiked,
                 isCurrent = isCurrent,
                 viewModel = viewModel,
@@ -327,8 +354,8 @@ private fun FeedPage(
     }
 }
 
-private fun Modifier.pageGlow(color: String): Modifier = drawWithCache {
-    val glow = Color(color.toColorInt())
+private fun Modifier.pageGlow(color: String?): Modifier = drawWithCache {
+    val glow = color?.let { Color(it.toColorInt()) } ?: Color.Transparent
     val brush = Brush.radialGradient(
         colors = listOf(glow.copy(alpha = 0.28f), glow.copy(alpha = 0f)),
         center = Offset(size.width / 2, size.height * 0.42f),
@@ -339,7 +366,7 @@ private fun Modifier.pageGlow(color: String): Modifier = drawWithCache {
 
 @Composable
 private fun FeedPicture(
-    board: Board,
+    item: FeedItem,
     isCurrent: Boolean,
     isCovered: Boolean,
     viewModel: FeedViewModel,
@@ -358,25 +385,47 @@ private fun FeedPicture(
         }
     }
     val picture = @Composable {
-        BoardImage(
-            board = board,
-            shape = shape,
-            modifier = Modifier.graphicsLayer {
-                scaleX = bump.value
-                scaleY = bump.value
-            },
-        )
+        val bumped = Modifier.graphicsLayer {
+            scaleX = bump.value
+            scaleY = bump.value
+        }
+        when (item) {
+            is FeedItem.Sound -> BoardImage(item.board, bumped, shape)
+            is FeedItem.Build -> BuildPhoto(viewModel.photos, item.named.build, bumped)
+        }
     }
     Box(modifier = modifier) {
-        if (isCurrent && !isCovered) {
-            BoardStageView(
-                stage = viewModel.stage,
-                board = board,
-                shape = shape,
-                placeholder = picture,
-            )
-        } else {
-            picture()
+        when (item) {
+            is FeedItem.Sound -> if (isCurrent && !isCovered) {
+                BoardStageView(
+                    stage = viewModel.stage,
+                    board = item.board,
+                    shape = shape,
+                    placeholder = picture,
+                )
+            } else {
+                picture()
+            }
+            is FeedItem.Build -> Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .aspectRatio(BuildPhotos.AspectRatio)
+                    .clip(shape)
+                    .background(MaterialTheme.colorScheme.surfaceContainer),
+                propagateMinConstraints = true,
+            ) {
+                if (isCurrent) {
+                    BuildStageView(
+                        stage = viewModel.buildStage,
+                        build = item.named.build,
+                        isApart = false,
+                        canTouch = false,
+                        placeholder = picture,
+                    )
+                } else {
+                    picture()
+                }
+            }
         }
     }
 }
@@ -445,21 +494,54 @@ private fun FeedDetails(
                 }
             }
         }
-        val interactionSource = remember { MutableInteractionSource() }
-        Button(
-            onClick = onUse,
-            enabled = !isInUse,
-            interactionSource = interactionSource,
-            modifier = Modifier.pressScale(interactionSource),
-        ) {
-            AnimatedContent(targetState = isInUse, label = "UseSound") { inUse ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (inUse) Icon(Icons.Rounded.Check, contentDescription = null)
-                    Text(stringResource(if (inUse) R.string.in_use else R.string.use_sound))
-                }
+        UseButton(isInUse, onUse)
+    }
+}
+
+@Composable
+private fun BuildDetails(
+    item: FeedItem.Build,
+    catalog: SoundCatalog,
+    isInUse: Boolean,
+    onUse: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val build = item.named.build
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column {
+            Text(
+                text = item.price ?: stringResource(UiR.string.my_sounds),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Text(text = item.named.name, style = MaterialTheme.typography.headlineSmall)
+            Text(
+                text = listOfNotNull(build.layout.label, catalog.banks[build.switchId]?.name)
+                    .joinToString(" · "),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        UseButton(isInUse, onUse)
+    }
+}
+
+@Composable
+private fun UseButton(isInUse: Boolean, onUse: () -> Unit) {
+    val interactionSource = remember { MutableInteractionSource() }
+    Button(
+        onClick = onUse,
+        enabled = !isInUse,
+        interactionSource = interactionSource,
+        modifier = Modifier.pressScale(interactionSource),
+    ) {
+        AnimatedContent(targetState = isInUse, label = "UseSound") { inUse ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                if (inUse) Icon(Icons.Rounded.Check, contentDescription = null)
+                Text(stringResource(if (inUse) R.string.in_use else R.string.use_sound))
             }
         }
     }
@@ -467,7 +549,7 @@ private fun FeedDetails(
 
 @Composable
 private fun FeedActions(
-    board: Board,
+    item: FeedItem,
     isLiked: Boolean,
     isCurrent: Boolean,
     viewModel: FeedViewModel,
@@ -478,7 +560,7 @@ private fun FeedActions(
 ) {
     val allStats by viewModel.stats.collectAsStateWithLifecycle()
     val isPlaying by viewModel.isPlaying.collectAsStateWithLifecycle()
-    val stats: SoundStats? = allStats[board.id]
+    val stats: SoundStats? = allStats[item.id]
     val colors = MaterialTheme.colorScheme
     val heartColor by animateColorAsState(
         targetValue = if (isLiked) colors.error else colors.onSurface,
@@ -505,7 +587,8 @@ private fun FeedActions(
                 onLike()
             },
         )
-        if (viewModel.isCommunityAvailable && !board.isCustom) {
+        val canReview = item is FeedItem.Sound && !item.board.isCustom
+        if (viewModel.isCommunityAvailable && canReview) {
             FeedAction(
                 icon = Icons.Rounded.ChatBubble,
                 label = stringResource(R.string.reviews),

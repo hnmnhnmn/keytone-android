@@ -1,5 +1,6 @@
 package com.mapdev.keytone
 
+import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
@@ -22,11 +23,22 @@ class MainActivity : AppCompatActivity() {
             window.isNavigationBarContrastEnforced = false
         }
 
+        if (savedInstanceState == null) openLink(intent)
+
         setContent {
             val appearance by viewModel.appearance.collectAsStateWithLifecycle()
             KeytoneTheme(appearance.themeMode, appearance.isPureDark) {
                 KeytoneApp(viewModel)
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openLink(intent)
+    }
+
+    private fun openLink(intent: Intent) {
+        if (intent.action == Intent.ACTION_VIEW) intent.dataString?.let(viewModel::openLink)
     }
 }

@@ -2,6 +2,7 @@
 <resources>
     <string name="keyboards">कीबोर्ड</string>
     <string name="background">बैकग्राउंड</string>
+    <string name="community">कम्युनिटी</string>
     <string name="settings">सेटिंग</string>
     <string name="back">वापस जाएँ</string>
     <string name="listen">सुनें</string>
@@ -13,7 +14,7 @@
     <string name="setup_select">2. Keytone पर जाएँ</string>
     <string name="setup_select_description">Keytone को अपना मौजूदा कीबोर्ड चुनें।</string>
     <string name="setup_select_action">चुनें</string>
-    <string name="privacy_note">आप जो टाइप करते हैं, वह इस डिवाइस से बाहर नहीं जाता। सिर्फ़ आपके भेजे गए लाइक और रिव्यू इंटरनेट पर जाते हैं।</string>
+    <string name="privacy_note">आप जो टाइप करते हैं, वह इस डिवाइस से बाहर नहीं जाता। सिर्फ़ आपके भेजे गए लाइक, रिव्यू और बिल्ड इंटरनेट पर जाते हैं।</string>
     <string name="try_placeholder">यहाँ कुछ टाइप करें</string>
     <string name="volume">वॉल्यूम</string>
     <string name="clear_search">खोज मिटाएँ</string>

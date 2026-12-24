@@ -10,6 +10,7 @@ android {
 
 dependencies {
     implementation(project(":core:audio"))
+    implementation(project(":core:build3d"))
     implementation(project(":core:data"))
     implementation(project(":core:model"))
     implementation(project(":core:ui"))

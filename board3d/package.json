@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "bun build src/main.js --minify --format=iife --target=browser --outfile=../feature/feed/src/main/assets/board3d/board3d.js"
+    "build": "bun run feed && bun run builder",
+    "feed": "bun build src/main.js --minify --format=iife --target=browser --outfile=../feature/feed/src/main/assets/board3d/board3d.js",
+    "builder": "bun build src/builder/main.js --minify --format=iife --target=browser --outfile=../core/build3d/src/main/assets/builder3d/builder3d.js"
   },
   "dependencies": {
     "three": "^0.188.0"

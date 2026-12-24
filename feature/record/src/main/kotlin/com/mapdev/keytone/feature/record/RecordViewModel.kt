@@ -3,6 +3,7 @@ package com.mapdev.keytone.feature.record
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mapdev.keytone.core.audio.BankSamples
 import com.mapdev.keytone.core.audio.KeyRecorder
 import com.mapdev.keytone.core.audio.KeyRecording
 import com.mapdev.keytone.core.audio.RecordingProgress
@@ -93,7 +94,7 @@ class RecordViewModel @Inject constructor(
         if (isPlaying.value) {
             soundController.stopDemo()
         } else {
-            soundController.playRecording(review.samples)
+            soundController.playRecording(BankSamples(review.samples))
         }
     }
 

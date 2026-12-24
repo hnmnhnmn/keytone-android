@@ -10,6 +10,7 @@ data class CustomSound(
     val id: String,
     val name: String,
     val picture: String,
+    val build: KeyboardBuild? = null,
 ) {
     companion object {
         private const val Prefix = "custom-"

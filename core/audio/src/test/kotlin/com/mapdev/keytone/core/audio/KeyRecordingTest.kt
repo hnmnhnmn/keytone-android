@@ -51,7 +51,7 @@ class KeyRecordingTest {
             val peak = (index * slice until (index + 1) * slice).maxOf { abs(bank[it].toInt()) }
             assertTrue("slice $index: $peak", peak in 24_000..32_000)
         }
-        assertArrayEquals(bank, WavReader.readMono16(KeyRecording.toWav(bank)))
+        assertArrayEquals(bank, WavReader.read16(KeyRecording.toWav(bank)))
     }
 
     @Test

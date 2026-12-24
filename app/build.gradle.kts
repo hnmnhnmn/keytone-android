@@ -95,6 +95,7 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":keyboard"))
     implementation(project(":feature:background"))
+    implementation(project(":feature:builds"))
     implementation(project(":feature:feed"))
     implementation(project(":feature:home"))
     implementation(project(":feature:keyboards"))

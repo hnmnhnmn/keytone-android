@@ -1,14 +1,18 @@
 package com.mapdev.keytone
 
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.google.firebase.FirebaseApp
 import org.junit.Rule
@@ -19,7 +23,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w411dp-h891dp-420dpi")
+@Config(qualifiers = "w411dp-h891dp-420dpi", shadows = [MasterBankReader::class])
 class ScreensTest {
     @get:Rule(order = 0)
     val offline = object : ExternalResource() {
@@ -37,6 +41,10 @@ class ScreensTest {
 
     private fun openTab(name: String) {
         rule.onAllNodes(hasContentDescription(name) and hasClickAction()).onFirst().performClick()
+    }
+
+    private fun openSection(name: String) {
+        rule.onNode(hasText(name) and isSelectable()).performSemanticsAction(SemanticsActions.OnClick)
     }
 
     private fun waitFor(text: String) = rule.waitUntil(10_000) {
@@ -67,6 +75,37 @@ class ScreensTest {
         rule.onNodeWithContentDescription("Back").performClick()
         openTab("Background")
         capture("4-background")
+        openTab("Community")
+        waitFor("Norbauer Seneca")
+        capture("9-community")
+        rule.onNodeWithText("Norbauer Seneca").performClick()
+        waitFor("Take apart")
+        rule.waitUntil(20_000) {
+            rule.onAllNodes(hasContentDescription("Centered at", substring = true))
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        capture("9-build")
+        rule.onNodeWithText("Take apart").performClick()
+        waitFor("Assemble")
+        capture("9-build-apart")
+        val reading = hasContentDescription("Centered at", substring = true)
+        fun character() = rule.onAllNodes(reading).fetchSemanticsNodes().firstOrNull()
+            ?.config?.get(SemanticsProperties.ContentDescription)
+        val before = character()
+        rule.onNodeWithText("Assemble").performClick()
+        listOf("Keycaps", "Plate & PCB", "Foam", "Sound").forEach { section ->
+            openSection(section)
+            capture("9-build-${section.lowercase().filter(Char::isLetter)}")
+        }
+        openSection("Case")
+        rule.onNodeWithText("Wood").performScrollTo().performClick()
+        rule.waitUntil(20_000) { character().let { it != null && it != before } }
+        capture("9-build-parts")
+        rule.onNodeWithText("Save and use").performScrollTo()
+        capture("9-build-save")
+        rule.onNodeWithText("Save and use").performClick()
+        waitFor("My builds")
+        capture("9-community-saved")
         openTab("Settings")
         capture("5-settings")
         rule.onNodeWithText("Appearance").performScrollTo().performClick()

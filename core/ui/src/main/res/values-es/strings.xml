@@ -2,6 +2,7 @@
 <resources>
     <string name="keyboards">Teclados</string>
     <string name="background">Fondo</string>
+    <string name="community">Comunidad</string>
     <string name="settings">Ajustes</string>
     <string name="back">Atrás</string>
     <string name="listen">Escuchar</string>
@@ -13,7 +14,7 @@
     <string name="setup_select">2. Cambia a Keytone</string>
     <string name="setup_select_description">Elige Keytone como teclado actual.</string>
     <string name="setup_select_action">Elegir</string>
-    <string name="privacy_note">Lo que escribes nunca sale de este dispositivo. Solo se envían a internet los corazones y las reseñas que publicas.</string>
+    <string name="privacy_note">Lo que escribes nunca sale de este dispositivo. Solo se envían a internet los corazones, las reseñas y los montajes que publicas.</string>
     <string name="try_placeholder">Escribe algo aquí</string>
     <string name="volume">Volumen</string>
     <string name="clear_search">Borrar búsqueda</string>

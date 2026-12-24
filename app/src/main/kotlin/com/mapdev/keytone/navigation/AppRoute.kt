@@ -15,6 +15,13 @@ sealed interface AppRoute : NavKey {
     data object Record : AppRoute
 
     @Serializable
+    data class Build(
+        val soundId: String? = null,
+        val code: String? = null,
+        val name: String = "",
+    ) : AppRoute
+
+    @Serializable
     data object Appearance : AppRoute
 
     @Serializable
@@ -49,6 +56,11 @@ sealed interface MainRoute : NavKey {
     }
 
     @Serializable
+    data object Community : MainRoute {
+        override val routeKey = "community"
+    }
+
+    @Serializable
     data object Settings : MainRoute {
         override val routeKey = "settings"
     }
@@ -59,6 +71,7 @@ sealed interface MainRoute : NavKey {
                 Home.routeKey -> Home
                 Keyboards.routeKey -> Keyboards
                 Background.routeKey -> Background
+                Community.routeKey -> Community
                 Settings.routeKey -> Settings
                 else -> Home
             }

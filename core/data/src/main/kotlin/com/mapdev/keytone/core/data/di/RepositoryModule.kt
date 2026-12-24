@@ -6,6 +6,8 @@ import com.mapdev.keytone.core.data.CommunityRepository
 import com.mapdev.keytone.core.data.DefaultAppSettingsRepository
 import com.mapdev.keytone.core.data.DefaultAppearanceRepository
 import com.mapdev.keytone.core.data.FirebaseCommunityRepository
+import com.mapdev.keytone.core.data.FirebaseSharedBuildRepository
+import com.mapdev.keytone.core.data.SharedBuildRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -22,4 +24,7 @@ interface RepositoryModule {
 
     @Binds
     fun bindCommunity(repository: FirebaseCommunityRepository): CommunityRepository
+
+    @Binds
+    fun bindSharedBuilds(repository: FirebaseSharedBuildRepository): SharedBuildRepository
 }

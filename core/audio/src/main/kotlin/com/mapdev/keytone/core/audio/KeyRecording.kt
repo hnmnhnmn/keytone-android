@@ -138,12 +138,13 @@ object KeyRecording {
         return output
     }
 
-    fun toWav(samples: ShortArray): ByteArray {
+    fun toWav(samples: ShortArray, channels: Int = 1): ByteArray {
         val size = samples.size * 2
         val buffer = ByteBuffer.allocate(44 + size).order(ByteOrder.LITTLE_ENDIAN)
         buffer.put("RIFF".toByteArray()).putInt(36 + size).put("WAVEfmt ".toByteArray())
-        buffer.putInt(16).putShort(1).putShort(1)
-        buffer.putInt(SampleRate).putInt(SampleRate * 2).putShort(2).putShort(16)
+        buffer.putInt(16).putShort(1).putShort(channels.toShort())
+        buffer.putInt(SampleRate).putInt(SampleRate * 2 * channels)
+        buffer.putShort((2 * channels).toShort()).putShort(16)
         buffer.put("data".toByteArray()).putInt(size)
         samples.forEach(buffer::putShort)
         return buffer.array()

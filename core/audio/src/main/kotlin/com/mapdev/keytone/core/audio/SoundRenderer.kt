@@ -1,5 +1,6 @@
 package com.mapdev.keytone.core.audio
 
+import com.mapdev.keytone.core.model.SoundBank
 import java.util.concurrent.ConcurrentLinkedQueue
 import kotlin.math.PI
 import kotlin.math.abs
@@ -15,7 +16,21 @@ import kotlin.random.Random
 
 const val SampleRate = 44_100
 
-class BankSamples(val samples: ShortArray, val gain: Float)
+enum class BankLayout(
+    val channels: Int,
+    val sliceFrames: Int,
+    val playFrames: Int,
+    val columns: Int,
+) {
+    Recorded(channels = 1, sliceFrames = 4_410, playFrames = 4_233, columns = 8),
+    Built(channels = 2, sliceFrames = 11_025, playFrames = 11_020, columns = 8),
+}
+
+class BankSamples(
+    val samples: ShortArray,
+    val gain: Float = SoundBank.DefaultGain,
+    val layout: BankLayout = BankLayout.Recorded,
+)
 
 class LoopSamples(
     val id: String,
@@ -42,6 +57,7 @@ class SoundRenderer(
 
     private class Voice(
         val samples: ShortArray,
+        val isStereo: Boolean,
         var position: Double,
         val end: Double,
         val speed: Double,
@@ -60,19 +76,28 @@ class SoundRenderer(
     private var loopPosition = 0.0
     private var loopGain = 0f
 
+    @Volatile
+    private var lastVariation = 0
+
     val isSilent: Boolean
         get() = voices.isEmpty() && pending.isEmpty() && (currentLoop == null || loopGain == 0f)
 
     fun press(bank: BankSamples, key: KeySound, up: Boolean) {
         if (volume <= 0f || pending.size >= MaxPending) return
-        val index = sliceIndex(key, up)
-        val base = when {
-            key.space -> 0.9
-            key.wide -> 0.952
-            else -> 1.0
+        val layout = bank.layout
+        val isBuilt = layout == BankLayout.Built
+        val index = if (isBuilt) builtSliceIndex(key, up) else sliceIndex(key, up)
+        val speed = if (isBuilt) {
+            1 + (key.hash % 19 - 9) * 0.0008 + random.nextDouble(-0.004, 0.004)
+        } else {
+            val base = when {
+                key.space -> 0.9
+                key.wide -> 0.952
+                else -> 1.0
+            }
+            base + (key.hash % 19 - 9) * 0.004 +
+                random.nextDouble(-0.022, 0.022) + if (up) 0.065 else 0.0
         }
-        val speed = base + (key.hash % 19 - 9) * 0.004 +
-            random.nextDouble(-0.022, 0.022) + if (up) 0.065 else 0.0
         val level = when {
             up -> 0.32f
             key.space -> 1.06f
@@ -80,12 +105,13 @@ class SoundRenderer(
         }
         val gain = bank.gain * level * (0.94f + random.nextFloat() * 0.11f) / Short.MAX_VALUE
         val angle = (key.pan + 1f) * PI.toFloat() / 4f
-        val start = index * SliceSeconds * SampleRate
-        val end = min(start + PlaySeconds * SampleRate, bank.samples.size - 1.0)
+        val start = index * layout.sliceFrames.toDouble()
+        val end = min(start + layout.playFrames, bank.samples.size / layout.channels - 1.0)
         if (start >= end) return
         pending.add(
             Voice(
                 samples = bank.samples,
+                isStereo = layout.channels == 2,
                 position = start,
                 end = end,
                 speed = speed * step,
@@ -100,6 +126,18 @@ class SoundRenderer(
         key.space -> 14 + random.nextInt(2)
         key.wide -> 12 + random.nextInt(2)
         else -> ((key.hash + random.nextInt(3)) % 8).toInt()
+    }
+
+    fun builtSliceIndex(key: KeySound, up: Boolean): Int {
+        val columns = BankLayout.Built.columns
+        if (up) return columns * VariationCount + key.column(columns)
+        lastVariation = (lastVariation + 1 + random.nextInt(VariationCount - 1)) % VariationCount
+        val wide = columns * (VariationCount + 1)
+        return when {
+            key.space -> wide + 4 + lastVariation
+            key.wide -> wide + (if (key.pan > 0) 2 else 0) + lastVariation % 2
+            else -> key.column(columns) * VariationCount + lastVariation
+        }
     }
 
     fun render(output: FloatArray, frames: Int) {
@@ -122,6 +160,16 @@ class SoundRenderer(
             if (voice.position >= voice.end) return true
             val index = voice.position.toInt()
             val fraction = (voice.position - index).toFloat()
+            if (voice.isStereo) {
+                val a = index * 2
+                val samples = voice.samples
+                val left = samples[a] + (samples[a + 2] - samples[a]) * fraction
+                val right = samples[a + 1] + (samples[a + 3] - samples[a + 1]) * fraction
+                output[frame * 2] += left * voice.left
+                output[frame * 2 + 1] += right * voice.right
+                voice.position += voice.speed
+                continue
+            }
             val current = voice.samples[index].toFloat()
             val value = current + (voice.samples[index + 1] - current) * fraction
             output[frame * 2] += value * voice.left
@@ -196,8 +244,7 @@ class SoundRenderer(
     private companion object {
         const val MaxVoices = 64
         const val MaxPending = 32
-        const val SliceSeconds = 0.1
-        const val PlaySeconds = 0.096
+        const val VariationCount = 3
         const val Threshold = 0.398f
         const val PhoneBoost = 2f
         const val LimitKnee = 0.7f
