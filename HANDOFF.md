@@ -21,14 +21,14 @@ Rebuild of `../Keyboard-Keytone` on the shared base `../android-product-base` (t
 1. Reporting a review is not tested: it needs a review written by a second user (another phone or a second anonymous account).
 2. Reports are only stored; nobody is alerted and nothing is hidden for other users.
 3. 100 extra keyboard sounds: the source link is missing. Each needs a picture and a `catalog.json` entry (`core/data/src/main/assets/`).
-4. Rights: only the kbsim sounds are MIT. Other sounds and pictures come from 1weiho/keytone, which has no license.
+4. Rights: only the kbsim sounds are MIT. Other sounds and pictures come from 1weiho/keytone, which has no license. The project owner says all of them gave permission (2026-12-24).
 5. Release signing: no `key.properties` yet.
 6. The 13 new translations have not been reviewed by native speakers. The keyboard itself still types only English and Vietnamese.
 
 ## Notes
 - Share codes store enum positions: add new parts at the end of the enums in `KeyboardBuild.kt`, never reorder them.
 - The base must sit next to this folder. To update it, check out a newer tag there, then copy its `gradle/libs.versions.toml` over ours.
-- GitHub: `hnmnhnmn/keytone-android` (private). `app/google-services.json` is not in git; after a clone, download it from the Firebase console, otherwise hearts and reviews are off.
+- GitHub: `hnmnhnmn/keytone-android` (public). `app/google-services.json` is not in git; after a clone, download it from the Firebase console, otherwise hearts and reviews are off.
 - Firebase `keytone-25ff8` (Spark, Firestore in asia-southeast1, anonymous sign-in). After editing `firestore.rules`, publish it in the Firebase console; the build does not do it. Stay on BoM 34.x unless Kotlin moves up.
 - 3D designs are drawn from the pictures, not exact models. New board pictures need an entry in `board3d/src/boards.js`.
 - Force-stopping or reinstalling the app makes Android switch back to Gboard.
